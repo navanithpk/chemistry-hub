@@ -24,11 +24,11 @@ window.LIBRARY = {
     // 5 · Coordination, Organometallics & Bioinorganic
     gupta_elias: { module: 5, title: "Basic Organometallic Chemistry", author: "B. D. Gupta & A. J. Elias", level: "start", why: "Organometallic reaction types, the 18-electron rule, metal carbonyls, clusters and catalytic cycles at the level CSIR asks.", file: "gupta-elias.pdf", have: true, offset: 22, edition: "2nd edition" },
     // 6 · Organic Mechanisms, Reagents & Stereochemistry
-    clayden: { module: 6, title: "Organic Chemistry", author: "Clayden, Greeves & Warren", level: "start", why: "The best explanation of organic mechanisms for a chemist rebuilding from the ground up.", file: "clayden.djvu", have: true, edition: "1st edition (DjVu)", note: "The full book is a DjVu file: open it with a DjVu viewer. Page links appear in lessons once a reading has page numbers." },
+    clayden: { module: 6, title: "Organic Chemistry", author: "Clayden, Greeves & Warren", level: "start", why: "The best explanation of organic mechanisms for a chemist rebuilding from the ground up.", file: "clayden.djvu", have: true, offsets: [[1, 3], [407, 5], [546, 3], [1200, 1]], edition: "1st edition (DjVu)", note: "The full book is a DjVu file: open it with a DjVu viewer." },
     sykes: { module: 6, title: "A Guidebook to Mechanism in Organic Chemistry", author: "Peter Sykes", level: "alt", why: "Short, direct mechanism chapters: carbocations, substitution/NGP, elimination, symmetry-controlled reactions and Hammett LFER.", file: "sykes.pdf", have: true, offset: 6, edition: "6th edition" },
     carruthers: { module: 6, title: "Modern Methods of Organic Synthesis", author: "W. Carruthers & I. Coldham", level: "ref", why: "Reagents, stereoselective reactions, carbenes, pericyclic reactions and synthetic methods at Part C depth.", file: "carruthers.pdf", have: true, offset: 14, edition: "4th edition" },
     nasipuri: { module: 6, title: "Stereochemistry of Organic Compounds", author: "D. Nasipuri", level: "start", why: "The standard stereochemistry text for Indian MSc courses.", file: "nasipuri.pdf", have: true, offset: 21, edition: "4th edition (New Academic Science, 2013)" },
-    warren_wyatt: { module: 6, title: "Organic Synthesis: The Disconnection Approach", author: "Stuart Warren & Paul Wyatt", level: "start", why: "Retrosynthesis, synthons and protecting groups, one short chapter at a time.", file: "warren-wyatt.djvu", have: true, offsets: [[1, 7], [17, 6], [61, 5], [83, 4], [93, 3], [115, 2], [129, 1], [151, 0], [161, -1], [178, -3], [200, -5], [217, -6], [229, -7], [246, -9], [261, -10], [279, -11], [289, -12], [301, -13]], edition: "2nd edition (DjVu)", note: "No lesson on retrosynthesis yet, so no lesson step links to this book." },
+    warren_wyatt: { module: 6, title: "Organic Synthesis: The Disconnection Approach", author: "Stuart Warren & Paul Wyatt", level: "start", why: "Retrosynthesis, synthons and protecting groups, one short chapter at a time.", file: "warren-wyatt.djvu", have: true, offsets: [[1, 7], [17, 6], [61, 5], [83, 4], [93, 3], [115, 2], [129, 1], [151, 0], [161, -1], [178, -3], [200, -5], [217, -6], [229, -7], [246, -9], [261, -10], [279, -11], [289, -12], [301, -13]], edition: "2nd edition (DjVu)", note: "Lesson 5.08 links to its chapters on synthons and protecting groups." },
     // 7 · Organic Spectroscopy, Pericyclic, Photo & Heterocycles
     silverstein: { module: 7, title: "Spectrometric Identification of Organic Compounds", author: "Silverstein, Webster & Kiemle", level: "start", why: "IR and mass-spectral interpretation with data tables and problems.", file: "silverstein.djvu", have: true, offset: 11, edition: "6th edition (DjVu)", note: "⚠️ This scan contains Chapters 1–3 only (Mass Spectrometry and IR, pp. 1–119); use Atkins Physical Chemistry Ch. 15 for NMR." },
     singh_pericyclic: { module: 7, title: "Photochemistry and Pericyclic Reactions", author: "J. Singh & J. Singh", level: "start", why: "Woodward-Hoffmann rules and photochemistry in the form CSIR tests them.", file: "singh-pericyclic.pdf", have: true, offset: 15, edition: "3rd edition" },
@@ -52,6 +52,54 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "org-03": {
+      3: [{ book: "sykes", where: "§4.1–4.3 Kinetics, solvent and structure in substitution", pages: [77, 87] }],
+      4: [{ book: "sykes", where: "§4.5 Entering and leaving groups", pages: [96, 99] }],
+      5: [{ book: "sykes", where: "Ch. 9 E2, E1 and E1cB mechanisms", pages: [246, 251] },
+           { book: "clayden", where: "Ch. 19 Elimination reactions (opening)", pages: [475, 480] }],
+      6: [{ book: "sykes", where: "§9.9 Pyrolytic syn eliminations", pages: [267, 269] }],
+      7: [{ book: "sykes", where: "§7.1–7.4 Electrophilic addition to C=C", pages: [178, 189] },
+           { book: "clayden", where: "Ch. 20 Electrophilic addition to alkenes", pages: [503, 507] }],
+      8: [{ book: "sykes", where: "§6.7–6.8 Directing effects, kinetic and thermodynamic control", pages: [150, 166] }],
+      9: [{ book: "sykes", where: "§6.10 Nucleophilic attack on aromatic species", pages: [167, 171] }]
+    },
+    "org-04": {
+      3: [{ book: "clayden", where: "Ch. 41 Determining reaction mechanisms (opening)", pages: [1079, 1084] }],
+      4: [{ book: "sykes", where: "§2 Isotope effects in mechanism", pages: [46, 48] }],
+      7: [{ book: "sykes", where: "§13.3 The Hammett equation", pages: [362, 367] }],
+      8: [{ book: "sykes", where: "§13.3–13.4 Meaning of ρ and uses of Hammett plots", pages: [367, 382] },
+           { book: "badgujar", where: "Topic 15 PYQs: Hammett equation & NGP", pages: [525, 530] }],
+      9: [{ book: "sykes", where: "§4.4.6 Neighbouring group participation", pages: [93, 96] }]
+    },
+    "org-05": {
+      3: [{ book: "sykes", where: "§10.1–10.4 Carbanions and enolisation", pages: [271, 283] }],
+      4: [{ book: "carruthers", where: "§1.1.1 Alkylation of enolates and enamines", pages: [1, 10] }],
+      5: [{ book: "carruthers", where: "§1.1.3 The aldol reaction", pages: [27, 36] },
+           { book: "clayden", where: "Ch. 27 The aldol reaction (opening)", pages: [689, 696] }],
+      6: [{ book: "sykes", where: "§7.6 Nucleophilic addition and the Michael reaction", pages: [198, 202] }],
+      7: [{ book: "carruthers", where: "§2.7 The Wittig and related reactions", pages: [132, 140] }],
+      8: [{ book: "sykes", where: "§8.4 Perkin, Knoevenagel, Claisen and benzoin reactions", pages: [227, 233] }]
+    },
+    "org-06": {
+      3: [{ book: "sykes", where: "§11.2–11.4 Radical formation and stability", pages: [303, 313] },
+           { book: "clayden", where: "Ch. 39 Radical reactions (opening)", pages: [1019, 1025] }],
+      4: [{ book: "carruthers", where: "§4.1.2 Radical addition reactions", pages: [280, 288] }],
+      5: [{ book: "sykes", where: "§10.5.4 Rearrangements of carbanions", pages: [292, 294] }]
+    },
+    "org-07": {
+      3: [{ book: "carruthers", where: "§7.3 Reduction by hydride-transfer reagents", pages: [434, 446] }],
+      5: [{ book: "carruthers", where: "§7.2 Reduction by dissolving metals", pages: [429, 433] }],
+      6: [{ book: "carruthers", where: "§7.4.2 Wolff–Kishner reduction", pages: [457, 459] }],
+      7: [{ book: "carruthers", where: "§6.2 Oxidation of alcohols", pages: [378, 390] }],
+      8: [{ book: "carruthers", where: "§5.3 Dihydroxylation", pages: [349, 358] }]
+    },
+    "org-08": {
+      3: [{ book: "carruthers", where: "§1.2.1 Organocopper reagents", pages: [75, 81] }],
+      4: [{ book: "carruthers", where: "§1.2.4 Organopalladium chemistry", pages: [89, 100] }],
+      5: [{ book: "carruthers", where: "§2.10 Alkene metathesis", pages: [151, 158] }],
+      6: [{ book: "warren_wyatt", where: "Ch. 9 Protecting groups", pages: [61, 68] }],
+      8: [{ book: "warren_wyatt", where: "Ch. 2 Synthons illustrated by Friedel–Crafts", pages: [9, 14] }]
+    },
     "phys-06": {
       3: [{ book: "laidler", where: "§7.1 Adsorption", pages: [230, 231] }],
       4: [{ book: "laidler", where: "§7.2 Adsorption isotherms", pages: [231, 235] },

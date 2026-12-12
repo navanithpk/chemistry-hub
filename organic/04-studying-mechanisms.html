@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Studying mechanisms · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="org-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Studying mechanisms</h1>
+  <p class="meta">Module 5 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · How do we know the arrows are right?</h2>
+    <p>A mechanism is a story about events too fast to watch.</p>
+    <div class="idea">We test the story: with rate laws, with isotopes, with substituents and with stereochemistry. One failed test rejects it.</div>
+    <p>CSIR asks what a given isotope effect, label or ρ value tells you.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) Which is broken faster, a C–H bond or a C–D bond? <br>
+      (2) Which reaction defines the Hammett substituent constant σ? <br>
+      (3) What is an isotopic label used for? <br>
+      (4) Does a catalyst appear in the overall equation? <br>
+      (5) What does retention of configuration in a substitution suggest?
+      <div class="walk">
+        <div class="ln">(1) C–H.</div>
+        <div class="ln">(2) Ionisation of substituted benzoic acids in water at 25 °C.</div>
+        <div class="ln">(3) To follow where an atom goes.</div>
+        <div class="ln">(4) No.</div>
+        <div class="ln">(5) Two inversions, often through a neighbouring group.</div>
+      </div>
+    </div>
+    <div class="remember">A mechanism can be disproved, but never finally proved.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Energy profiles">
+    <h2>Step 3 · Where is the transition state?</h2>
+    <p>A transition state cannot be isolated, but we can guess its shape.</p>
+    <div class="idea">Hammond postulate: the transition state resembles whichever neighbour (reactant or product) is closer to it in energy.</div>
+    <p>Endothermic step: a late, product-like transition state.</p>
+    <p>Curtin–Hammett principle: if two conformers interconvert quickly, the product ratio depends on the two transition-state energies, not on the conformer populations.</p>
+    <div class="example"><span class="tagline">Worked example: why does the more stable carbocation form faster?</span>
+      <div class="walk">
+        <div class="ln">Cation formation is endothermic.</div>
+        <div class="ln">The transition state resembles the cation.</div>
+        <div class="ln">What stabilises the cation also lowers the barrier.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Bromine atoms abstract a hydrogen endothermically and chlorine atoms exothermically. Which halogen is more selective between tertiary and primary C–H bonds, and why?
+      <div class="walk">
+        <div class="ln">Bromine.</div>
+        <div class="ln">Its late transition state already resembles the radical, so radical stability matters.</div>
+      </div>
+    </div>
+    <div class="remember">Late transition states are selective; early ones are not.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Primary isotope effects">
+    <h2>Step 4 · Breaking the labelled bond</h2>
+    <p>C–D sits lower in its energy well than C–H, so it needs more energy to break.</p>
+    <div class="idea">If C–H breaks in the slow step, k<sub>H</sub>/k<sub>D</sub> is about 2 to 7 at room temperature. A value near 1 means it does not.</div>
+    <p>Estimate the largest value from the stretching frequencies, $\nu_H \approx 2900$ cm⁻¹ and $\nu_D \approx 2100$ cm⁻¹:</p>
+    <p>$\dfrac{k_H}{k_D} = \exp\!\left[\dfrac{hc(\tilde\nu_H - \tilde\nu_D)}{2kT}\right]$</p>
+    <p>A smaller value suggests a bent or an early or late transition state. A value far above 7 suggests tunnelling.</p>
+    <div class="example"><span class="tagline">Worked example: find the maximum k_H/k_D at 298 K. (hc/k = 1.439 cm K.)</span>
+      <div class="walk">
+        <div class="ln">Difference $= 800$ cm⁻¹.</div>
+        <div class="ln">Exponent $= 1.439 \times 800/(2 \times 298) = 1.93$.</div>
+        <div class="ln">$k_H/k_D = e^{1.93} = 6.9$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The nitration of benzene and of hexadeuteriobenzene have the same rate. State what this shows about the slow step.
+      <div class="walk">
+        <div class="ln">No C–H bond breaks in the slow step.</div>
+        <div class="ln">The slow step is attack of NO₂⁺ on the ring.</div>
+      </div>
+    </div>
+    <div class="remember">Large k<sub>H</sub>/k<sub>D</sub>: that C–H bond breaks in the slow step.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Secondary isotope effects">
+    <h2>Step 5 · The bond that does not break</h2>
+    <p>Even a C–D bond that survives can change the rate a little.</p>
+    <div class="idea">Carbon going sp³ → sp²: k<sub>H</sub>/k<sub>D</sub> &gt; 1 (about 1.1 to 1.2). Going sp² → sp³: k<sub>H</sub>/k<sub>D</sub> &lt; 1 (inverse, about 0.8 to 0.9).</div>
+    <p>The reason: the out-of-plane bending is looser at an sp² carbon than at an sp³ carbon.</p>
+    <div class="example"><span class="tagline">Worked example: a solvolysis with D at the reacting carbon gives k_H/k_D = 1.15. Which mechanism?</span>
+      <div class="walk">
+        <div class="ln">The carbon is becoming sp² in the slow step.</div>
+        <div class="ln">A cation forms: S<sub>N</sub>1.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A nucleophile adds to PhCDO in the slow step. State whether k<sub>H</sub>/k<sub>D</sub> is greater or less than 1.
+      <div class="walk">
+        <div class="ln">sp² → sp³: inverse, less than 1.</div>
+      </div>
+    </div>
+    <div class="remember">sp³ to sp²: normal (&gt;1). sp² to sp³: inverse (&lt;1).</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Labels and crossovers">
+    <h2>Step 6 · Follow the atom</h2>
+    <p>Mark one atom, run the reaction, and see where the mark ends up.</p>
+    <div class="idea">Labels show which bond breaks. A crossover experiment (two differently labelled reactants together) shows whether a migration is intramolecular.</div>
+    <p>Ester hydrolysis in H₂¹⁸O puts ¹⁸O in the acid, not in the alcohol: the acyl–oxygen bond breaks.</p>
+    <p>No mixed product in a crossover: the group never left its partner.</p>
+    <div class="example"><span class="tagline">Worked example: cyclohexene labelled at C1 (an alkene carbon) reacts with NBS. In which ratio do the three bromides form: label on the alkene carbon next to C–Br, label on C–Br, label on the far alkene carbon?</span>
+      <div class="walk">
+        <div class="ln">H is removed from C3 or C6 equally, giving two allylic radicals.</div>
+        <div class="ln">Each radical takes Br at either end: four equal events.</div>
+        <div class="ln">Counting them: 2 : 1 : 1.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Propene labelled with ¹⁴C at C1 undergoes allylic bromination. State where the label appears in allyl bromide.
+      <div class="walk">
+        <div class="ln">The allyl radical is symmetrical.</div>
+        <div class="ln">Half at CH₂Br and half at the =CH₂ carbon.</div>
+      </div>
+    </div>
+    <div class="remember">A symmetrical intermediate spreads a label equally.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="The Hammett equation">
+    <h2>Step 7 · Substituents as probes</h2>
+    <p>A group on a benzene ring, meta or para, changes the electronics without crowding the reaction site.</p>
+    <div class="idea">$\log\dfrac{k_X}{k_H} = \rho\sigma_X$. σ measures the substituent (positive: withdrawing). ρ measures how the reaction responds.</div>
+    <table><tr><th>group</th><th>p-NO₂</th><th>m-NO₂</th><th>p-Cl</th><th>H</th><th>p-Me</th><th>p-OMe</th></tr><tr><td>σ</td><td>+0.78</td><td>+0.71</td><td>+0.23</td><td>0</td><td>−0.17</td><td>−0.27</td></tr></table>
+    <p>ρ = 1 by definition for the ionisation of benzoic acids in water.</p>
+    <div class="example"><span class="tagline">Worked example: the pKa of benzoic acid is 4.20 and ρ = 1. Find the pKa of 4-nitrobenzoic acid.</span>
+      <div class="walk">
+        <div class="ln">$\log(K_X/K_H) = 1 \times 0.78$.</div>
+        <div class="ln">pKa $= 4.20 - 0.78 = 3.42$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The alkaline hydrolysis of ethyl benzoates has ρ = +2.5. Calculate the rate of the p-nitro ester relative to the unsubstituted ester.
+      <div class="walk">
+        <div class="ln">$\log(k_X/k_H) = 2.5 \times 0.78 = 1.95$.</div>
+        <div class="ln">$k_X/k_H = 89$.</div>
+      </div>
+    </div>
+    <div class="remember">log(k<sub>X</sub>/k<sub>H</sub>) = ρσ; ρ for benzoic acid ionisation is 1.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Reading ρ">
+    <h2>Step 8 · Sign and size</h2>
+    <p>ρ tells you what charge builds up at the reaction centre.</p>
+    <div class="idea">ρ &gt; 0: negative charge builds (or positive charge is lost). ρ &lt; 0: positive charge builds. Large |ρ|: a lot of charge, close to the ring.</div>
+    <p>Use σ⁺ when a cation is conjugated with the ring, and σ⁻ when an anion or lone pair is.</p>
+    <p>A bent Hammett plot means a change: concave up, a new mechanism; concave down, a new slow step.</p>
+    <p>A CH₂ between ring and reaction site roughly halves ρ.</p>
+    <div class="example"><span class="tagline">Worked example: the solvolysis of substituted cumyl chlorides has ρ = −4.5. What does this show?</span>
+      <div class="walk">
+        <div class="ln">Negative: positive charge builds.</div>
+        <div class="ln">Large: a benzylic cation forms in the slow step (S<sub>N</sub>1), and σ⁺ is used.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Arrange the ρ values for the ionisation of ArCOOH, ArCH₂COOH and ArCH₂CH₂COOH in water.
+      <div class="walk">
+        <div class="ln">The charge gets farther from the ring.</div>
+        <div class="ln">ArCOOH (1.00) &gt; ArCH₂COOH (about 0.5) &gt; ArCH₂CH₂COOH (about 0.2).</div>
+      </div>
+    </div>
+    <div class="remember">Positive ρ: electron withdrawal speeds the reaction. Negative ρ: donation speeds it.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Neighbouring groups">
+    <h2>Step 9 · Help from next door</h2>
+    <p>Sometimes the molecule supplies its own nucleophile.</p>
+    <div class="idea">A neighbouring group (O⁻, COO⁻, S, N, halogen, C=C, aryl) attacks first from the back. Signs: a fast rate, retention, and sometimes rearrangement.</div>
+    <p>Two inversions give retention.</p>
+    <p>The group must be anti-periplanar to the leaving group.</p>
+    <p>A rate increase from this help is called anchimeric assistance.</p>
+    <div class="example"><span class="tagline">Worked example: (S)-2-bromopropanoate reacts with dilute NaOH. Predict the configuration of the 2-hydroxypropanoate.</span>
+      <div class="walk">
+        <div class="ln">COO⁻ displaces Br⁻ (inversion), giving an α-lactone.</div>
+        <div class="ln">OH⁻ opens it (inversion).</div>
+        <div class="ln">Net retention: S.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Explain why ClCH₂CH₂SCH₂CH₂Cl hydrolyses far faster than 1,5-dichloropentane.
+      <div class="walk">
+        <div class="ln">A sulfur lone pair displaces chloride and forms a three-membered sulfonium ion.</div>
+        <div class="ln">Water then opens this strained ion quickly.</div>
+      </div>
+    </div>
+    <div class="remember">Fast rate plus retention: suspect neighbouring group participation.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2015, Part C, Q117</span>
+      Cyclohexene carrying a label on one alkene carbon is treated with NBS and AIBN. Give the ratio of the bromides with the label on the alkene carbon next to C–Br, on the C–Br carbon, and on the other alkene carbon.
+      <div class="walk">
+        <div class="ln">Two allylic radicals, each with two ends.</div>
+        <div class="ln">2 : 1 : 1.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2013 (topic bank)</span>
+      A base-induced elimination of a quaternary ammonium salt has k<sub>H</sub>/k<sub>D</sub> = 4.0 for β-deuteration. Choose between E1, E2 and E1cB with reversible deprotonation.
+      <div class="walk">
+        <div class="ln">E1 and reversible E1cB do not break C–H in the slow step.</div>
+        <div class="ln">E2.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 GATE 2008 (topic bank)</span>
+      On which reaction is the Hammett reaction constant ρ based?
+      <div class="walk">
+        <div class="ln">The dissociation of substituted benzoic acids, for which ρ = 1.</div>
+      </div>
+    </div>
+    <div class="remember">For label questions, draw every intermediate and count equal paths.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Which substituent has the larger σ value, p-CN or p-CH₃?
+      <div class="walk">
+        <div class="ln">p-CN, because it withdraws electrons.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) A reaction has ρ = 0 within error. What does this suggest?
+      <div class="walk">
+        <div class="ln">Little change of charge at the centre, as in a radical or concerted step.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) A reaction of substituted anilines with benzoyl chloride has ρ = −2.7. Which aniline reacts faster, p-methoxy or p-nitro?
+      <div class="walk">
+        <div class="ln">p-Methoxy: donation stabilises the developing positive charge.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) trans-2-Acetoxycyclohexyl tosylate reacts with acetate about 700 times faster than the cis isomer. Explain.
+      <div class="walk">
+        <div class="ln">Only the trans acetate can reach the back of the C–OTs bond.</div>
+        <div class="ln">It forms an acetoxonium ion and gives the trans diacetate.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Calculate the maximum k<sub>H</sub>/k<sub>D</sub> at 400 K for a C–H bond (difference in stretching wavenumber 800 cm⁻¹, hc/k = 1.439 cm K).
+      <div class="walk">
+        <div class="ln">Exponent $= 1.439 \times 800/800 = 1.44$.</div>
+        <div class="ln">$k_H/k_D = 4.2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why does a C–D bond need more energy to break than a C–H bond? (2) How can a substituent on a distant ring report on the transition state?
+      <div class="walk">
+        <div class="ln">(1) Its zero-point energy is lower because D is heavier.</div>
+        <div class="ln">(2) It stabilises or destabilises any charge that is building up, and the rate shows by how much.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

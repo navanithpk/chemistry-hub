@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Substitution, elimination &amp; addition · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="org-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Substitution, elimination &amp; addition</h1>
+  <p class="meta">Module 5 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Three moves that build most of organic chemistry</h2>
+    <p>A group can be swapped, two groups can be removed, or two groups can be added.</p>
+    <div class="idea">Substitution, elimination and addition are the common reactions. In each, ask which bond breaks, which forms, and in what order.</div>
+    <p>CSIR asks which product forms, with which stereochemistry, and through which intermediate.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) Which substitution mechanism inverts the configuration? <br>
+      (2) What does the letter E stand for in E2? <br>
+      (3) Which side of an alkene does bromine add to: the same side or opposite sides? <br>
+      (4) Is the nitro group activating or deactivating in electrophilic aromatic substitution? <br>
+      (5) Which leaving group is better, iodide or fluoride, in an S<sub>N</sub>2 reaction?
+      <div class="walk">
+        <div class="ln">(1) S<sub>N</sub>2.</div>
+        <div class="ln">(2) Elimination.</div>
+        <div class="ln">(3) Opposite sides (anti).</div>
+        <div class="ln">(4) Deactivating, and meta-directing.</div>
+        <div class="ln">(5) Iodide.</div>
+      </div>
+    </div>
+    <div class="remember">Ask of every mechanism: which bond breaks, which forms, and in what order.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="S<sub>N</sub>1 and S<sub>N</sub>2">
+    <h2>Step 3 · One step or two</h2>
+    <p>The leaving group can be pushed out, or it can leave first.</p>
+    <div class="idea">S<sub>N</sub>2: one step, rate = k[RX][Nu], inversion. S<sub>N</sub>1: a cation first, rate = k[RX], largely racemisation.</div>
+    <table><tr><th></th><th>favours S<sub>N</sub>2</th><th>favours S<sub>N</sub>1</th></tr>
+    <tr><td>substrate</td><td>methyl &gt; 1° &gt; 2°</td><td>3°, benzylic, allylic</td></tr>
+    <tr><td>solvent</td><td>polar aprotic (DMSO, DMF, acetone)</td><td>polar protic (water, alcohols)</td></tr>
+    <tr><td>nucleophile</td><td>strong</td><td>weak is enough</td></tr></table>
+    <p>Neopentyl halides are very slow in S<sub>N</sub>2 because of crowding at the next carbon.</p>
+    <p>Allylic, benzylic and α-carbonyl halides are very fast in S<sub>N</sub>2.</p>
+    <div class="example"><span class="tagline">Worked example: (R)-2-bromooctane is treated with NaN₃ in DMF. Predict the product.</span>
+      <div class="walk">
+        <div class="ln">2° halide, strong nucleophile, aprotic solvent: S<sub>N</sub>2.</div>
+        <div class="ln">The azide enters from the back: (S)-2-azidooctane.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Arrange 1-bromobutane, 2-bromobutane and 2-bromo-2-methylpropane in order of their rate of solvolysis in aqueous ethanol, fastest first.
+      <div class="walk">
+        <div class="ln">Solvolysis in water and ethanol goes through the cation for the 3° halide.</div>
+        <div class="ln">2-bromo-2-methylpropane &gt; 2-bromobutane &gt; 1-bromobutane.</div>
+      </div>
+    </div>
+    <div class="remember">S<sub>N</sub>2 inverts and hates crowding; S<sub>N</sub>1 needs a stable cation.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Leaving groups">
+    <h2>Step 4 · What makes a good one</h2>
+    <p>A group leaves well if it is comfortable with the electron pair it takes away.</p>
+    <div class="idea">Good leaving groups are weak bases: TfO⁻ &gt; I⁻ &gt; TsO⁻ ≈ Br⁻ &gt; Cl⁻ ≫ F⁻. OH⁻ does not leave unless activated.</div>
+    <p>Activate an alcohol by protonation, by making a tosylate, or with PPh₃.</p>
+    <p>Mitsunobu reaction: PPh₃ and DEAD turn OH into a leaving group, and the nucleophile enters with inversion.</p>
+    <div class="example"><span class="tagline">Worked example: how can an (R)-alcohol be converted into the (S)-alcohol?</span>
+      <div class="walk">
+        <div class="ln">Mitsunobu reaction with benzoic acid: an (S)-benzoate.</div>
+        <div class="ln">Hydrolysis of the ester keeps the C–O bond: the (S)-alcohol.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An (S)-alcohol is converted into its tosylate and the tosylate is then treated with sodium acetate in an S<sub>N</sub>2 reaction. State the configuration after each step (assume the priorities do not change their order).
+      <div class="walk">
+        <div class="ln">Tosylation does not touch the C–O bond: retention, S.</div>
+        <div class="ln">S<sub>N</sub>2 inverts: R.</div>
+      </div>
+    </div>
+    <div class="remember">Mitsunobu (PPh₃, DEAD, acid) inverts an alcohol.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="E1, E2, E1cB">
+    <h2>Step 5 · Three timings of elimination</h2>
+    <p>A proton and a leaving group must both go. Which goes first?</p>
+    <div class="idea">E2: together. E1: the leaving group first. E1cB: the proton first, giving a carbanion.</div>
+    <p>E2 needs H and the leaving group anti-periplanar.</p>
+    <p>E1cB needs an acidic proton (next to C=O, NO₂, CN) and often a poor leaving group.</p>
+    <p>A strong bulky base favours elimination over substitution. So does heat.</p>
+    <div class="example"><span class="tagline">Worked example: why does menthyl chloride (all substituents equatorial in the stable chair) give only 2-menthene with NaOEt, and slowly?</span>
+      <div class="walk">
+        <div class="ln">E2 needs Cl axial, so the ring must first flip to the unfavoured chair.</div>
+        <div class="ln">In that chair only one neighbouring H is anti to Cl.</div>
+        <div class="ln">That H leads to 2-menthene.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Name the elimination mechanism for the loss of water from 2-nitro-1-phenylethanol in aqueous KOH, and give the reason.
+      <div class="walk">
+        <div class="ln">E1cB.</div>
+        <div class="ln">The H next to NO₂ is acidic, and OH⁻ is a poor leaving group.</div>
+      </div>
+    </div>
+    <div class="remember">E2 is anti-periplanar; E1cB needs an acidic H and tolerates a poor leaving group.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Which alkene?">
+    <h2>Step 6 · Zaitsev, Hofmann and syn elimination</h2>
+    <p>When two different hydrogens can leave, two alkenes compete.</p>
+    <div class="idea">Zaitsev: the more substituted alkene. Hofmann: the less substituted one, with a bulky base or a bulky leaving group (NMe₃⁺, F⁻).</div>
+    <p>Some eliminations are concerted and <b>syn</b>: amine oxides (Cope), selenoxides, sulfoxides, and ester or xanthate pyrolysis (Chugaev).</p>
+    <div class="example"><span class="tagline">Worked example: give the major alkene from the Hofmann elimination of butan-2-yltrimethylammonium hydroxide.</span>
+      <div class="walk">
+        <div class="ln">The base takes the less hindered CH₃ hydrogen.</div>
+        <div class="ln">Major product: but-1-ene.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A selenide next to a ketone is oxidised with H₂O₂. State the product type and the stereochemistry of the elimination step.
+      <div class="walk">
+        <div class="ln">The selenoxide forms and eliminates.</div>
+        <div class="ln">An α,β-unsaturated ketone, by syn elimination.</div>
+      </div>
+    </div>
+    <div class="remember">Anti: E2. Syn: selenoxide, amine oxide, xanthate.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Addition to alkenes">
+    <h2>Step 7 · Which atom, which face</h2>
+    <p>The π bond is a source of electrons, so electrophiles come first.</p>
+    <div class="idea">HX: Markovnikov, through the more stable cation. Br₂: anti, through a bromonium ion. BH₃: syn, anti-Markovnikov.</div>
+    <p>The first step of bromination is donation from π(C=C) into σ*(Br–Br).</p>
+    <p>HBr with peroxide adds anti-Markovnikov by a radical chain.</p>
+    <p>In water, Br₂ gives a bromohydrin: OH at the more substituted carbon.</p>
+    <div class="example"><span class="tagline">Worked example: what does (E)-but-2-ene give with Br₂?</span>
+      <div class="walk">
+        <div class="ln">Anti addition to an E alkene.</div>
+        <div class="ln">Meso-2,3-dibromobutane.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the major product when 1-methylcyclohexene is treated with BH₃ and then alkaline H₂O₂?
+      <div class="walk">
+        <div class="ln">Syn addition: B at the less substituted carbon.</div>
+        <div class="ln">Oxidation keeps configuration: trans-2-methylcyclohexanol.</div>
+      </div>
+    </div>
+    <div class="remember">Br₂ adds anti; hydroboration adds syn and puts OH on the less substituted carbon.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Aromatic electrophiles">
+    <h2>Step 8 · Where the next group goes</h2>
+    <p>The ring keeps its aromaticity, so it substitutes rather than adds.</p>
+    <div class="idea">Donors (OH, OMe, NR₂, alkyl) direct ortho and para. Electron withdrawers (NO₂, CN, C=O) direct meta. Halogens deactivate yet direct ortho and para.</div>
+    <p>When two groups disagree, the stronger activator decides.</p>
+    <p>Sulfonation is reversible: the faster-formed isomer wins when cold, the more stable one when hot.</p>
+    <p>Naphthalene: 1-sulfonic acid at about 80 °C, 2-sulfonic acid at about 160 °C.</p>
+    <div class="example"><span class="tagline">Worked example: predict the site of mononitration of 4-nitrotoluene.</span>
+      <div class="walk">
+        <div class="ln">CH₃ directs to its ortho positions.</div>
+        <div class="ln">NO₂ directs meta to itself: the same positions.</div>
+        <div class="ln">Product: 2,4-dinitrotoluene.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Predict the major monobromination product of 4-methylphenol.
+      <div class="walk">
+        <div class="ln">OH is the stronger activator; its para position is blocked.</div>
+        <div class="ln">Bromine enters ortho to OH: 2-bromo-4-methylphenol.</div>
+      </div>
+    </div>
+    <div class="remember">Kinetic product when cold, thermodynamic product when hot, if the reaction can reverse.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Aromatic nucleophiles">
+    <h2>Step 9 · Addition, then elimination</h2>
+    <p>An electron-poor ring can accept a nucleophile.</p>
+    <div class="idea">S<sub>N</sub>Ar goes through a Meisenheimer anion, which needs a withdrawing group ortho or para to the leaving group. The addition is slow, so F is faster than Cl.</div>
+    <p>Without such a group, a very strong base acts through benzyne (lesson 5.01).</p>
+    <div class="example"><span class="tagline">Worked example: which reacts faster with NaOMe, 4-fluoronitrobenzene or 4-chloronitrobenzene?</span>
+      <div class="walk">
+        <div class="ln">The slow step is addition to the ring.</div>
+        <div class="ln">F makes that carbon more electron-poor: the fluoride is faster.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Explain why 3-chloronitrobenzene reacts much more slowly with methoxide than 4-chloronitrobenzene.
+      <div class="walk">
+        <div class="ln">From the meta position the negative charge cannot be placed on the nitro group.</div>
+      </div>
+    </div>
+    <div class="remember">S<sub>N</sub>Ar: F is the fastest, and the withdrawing group must be ortho or para.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2016, Part B, Q42</span>
+      Which orbital interaction operates in the first step of the addition of Br₂ to ethene?
+      <div class="walk">
+        <div class="ln">The alkene is the donor, Br–Br the acceptor.</div>
+        <div class="ln">π(C=C) → σ*(Br–Br).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2019 (topic bank)</span>
+      Which of these follows an E1cB mechanism: 2-bromopentane with t-BuOK, or nitromethane with benzaldehyde and KOH giving β-nitrostyrene?
+      <div class="walk">
+        <div class="ln">The second: the dehydration step has an acidic H next to NO₂.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2013 (topic bank)</span>
+      A base-promoted elimination from a quaternary ammonium salt shows a deuterium isotope effect of 4.0 at the β hydrogen. Which mechanism is indicated?
+      <div class="walk">
+        <div class="ln">The C–H bond is breaking in the slow step.</div>
+        <div class="ln">E2.</div>
+      </div>
+    </div>
+    <div class="remember">Orbital questions: name the donor first, then the acceptor.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Which solvent gives the faster S<sub>N</sub>2 reaction of iodomethane with cyanide ion, methanol or DMSO?
+      <div class="walk">
+        <div class="ln">DMSO, because the anion is poorly solvated.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) What is the major product of the reaction of propene with HBr in the presence of a peroxide?
+      <div class="walk">
+        <div class="ln">1-Bromopropane.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) (Z)-But-2-ene reacts with Br₂ in an inert solvent. State the stereochemistry of the product.
+      <div class="walk">
+        <div class="ln">Anti addition to a Z alkene gives the racemic (2R,3R) and (2S,3S) pair.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Why does the vinyl chloride CH₂=CHCl resist both S<sub>N</sub>1 and S<sub>N</sub>2 reactions?
+      <div class="walk">
+        <div class="ln">The C–Cl bond has partial double-bond character.</div>
+        <div class="ln">A vinyl cation is very unstable, and back-side attack is blocked.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) In a base-promoted elimination in D₂O, the starting material recovered after partial reaction has taken up deuterium at the α carbon, and the rate increases when a better leaving group is used. What does this say about the mechanism?
+      <div class="hint">Which step is slow, and can the first step go backwards?</div>
+      <div class="walk">
+        <div class="ln">Exchange shows that a carbanion forms and can take a deuteron back: the first step is reversible.</div>
+        <div class="ln">The leaving group affects the rate, so its departure is the slow step.</div>
+        <div class="ln">This is E1cB with a fast pre-equilibrium.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why does the shape of the starting cyclohexane decide the product of an E2 reaction? (2) Why are halogens deactivating but ortho and para directing?
+      <div class="walk">
+        <div class="ln">(1) H and the leaving group must both be axial to be anti-periplanar.</div>
+        <div class="ln">(2) Induction withdraws from the whole ring; a lone pair donation stabilises the ortho and para intermediates.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

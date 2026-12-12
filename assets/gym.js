@@ -2753,6 +2753,24 @@
     }
   );
 
+  LIST.push(
+    {
+      id: "org-kie", label: "Maximum primary isotope effect", lesson: "org-04",
+      make() {
+        const T = pick([250, 273, 298, 350, 400]), dv = pick([700, 750, 800]), x = 1.439 * dv / (2 * T);
+        return {
+          q: `The stretching wavenumber of a C–H bond exceeds that of the corresponding C–D bond by ${dv} cm$^{-1}$. Estimate the largest primary isotope effect $k_H/k_D$ expected at ${T} K from zero-point energies. ($hc/k = 1.439$ cm K.)`,
+          a: `$k_H/k_D = ${Math.exp(x).toFixed(1)}$`,
+          steps: [
+            `$\\ln(k_H/k_D) = (hc/k)\\,\\Delta\\tilde\\nu/2T$.`,
+            `$= 1.439\\times ${dv}/(2\\times ${T}) = ${x.toFixed(3)}$.`,
+            `$k_H/k_D = e^{${x.toFixed(3)}} = ${Math.exp(x).toFixed(1)}$.`
+          ]
+        };
+      }
+    }
+  );
+
   // ---------- Engine ----------
   const GEN = {};
   // A few texts mark emphasis as **word** or *cis*; turn those into HTML (math such as \pi^* is left alone).

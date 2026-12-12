@@ -573,6 +573,191 @@
           ]
         };
       }
+    },
+    // ---------- spec-03 ----------
+    {
+      id: "spec-rot-trans",
+      label: "Rotational transition wavenumber",
+      lesson: "spec-03",
+      make() {
+        const B = R(2, 12);
+        const J = R(0, 4);
+        const nu = 2 * B * (J + 1);
+        return {
+          q: `A linear diatomic molecule has rotational constant $B = ${B}\\text{ cm}^{-1}$. At what wavenumber does the $J = ${J} \\to ${J + 1}$ rotational absorption line appear?`,
+          a: `$${nu}\\text{ cm}^{-1}$`,
+          steps: [
+            `For a rigid rotor, $\\bar{\\nu}_{J \\to J+1} = 2B(J + 1)$.`,
+            `$\\bar{\\nu}_{${J} \\to ${J + 1}} = 2(${B})(${J} + 1) = ${nu}\\text{ cm}^{-1}$.`
+          ]
+        };
+      }
+    },
+    // ---------- inorg-01 ----------
+    {
+      id: "inorg-vsepr",
+      label: "VSEPR shape & steric number",
+      lesson: "inorg-01",
+      make() {
+        const cases = [
+          { f: "\\mathrm{ClF_3}", sn: 5, lp: 2, g: "T-shaped" },
+          { f: "\\mathrm{SF_4}", sn: 5, lp: 1, g: "see-saw" },
+          { f: "\\mathrm{XeF_4}", sn: 6, lp: 2, g: "square planar" },
+          { f: "\\mathrm{BrF_5}", sn: 6, lp: 1, g: "square pyramidal" },
+          { f: "\\mathrm{I_3^-}", sn: 5, lp: 3, g: "linear" },
+          { f: "\\mathrm{XeF_2}", sn: 5, lp: 3, g: "linear" }
+        ];
+        const c = pick(cases);
+        return {
+          q: `Determine the steric number and molecular geometry of $${c.f}$.`,
+          a: `SN $= ${c.sn}$, ${c.g}`,
+          steps: [
+            `Steric number $\\text{SN} = ${c.sn}$ with ${c.lp} lone pair(s) on the central atom.`,
+            `Removing ${c.lp} lone-pair position(s) gives a <b>${c.g}</b> geometry.`
+          ]
+        };
+      }
+    },
+    // ---------- inorg-02 ----------
+    {
+      id: "inorg-wade",
+      label: "Wade's rules borane classification",
+      lesson: "inorg-02",
+      make() {
+        const n = R(5, 10);
+        const types = [
+          { c: 2, name: "closo", sep: n + 1 },
+          { c: 4, name: "nido", sep: n + 2 },
+          { c: 6, name: "arachno", sep: n + 3 }
+        ];
+        const t = pick(types);
+        return {
+          q: `Classify the borane anion $[\\mathrm{B_{${n}}H_{${n}}}]^{${t.c}-}$ using Wade's rules.`,
+          a: `${t.name} ($${t.sep}$ SEPs)`,
+          steps: [
+            `Total valence $e^- = 3(${n}) + ${n} + ${t.c} = ${4 * n + t.c}$.`,
+            `Subtract $2n = ${2 * n}$ for radial B–H bonds: skeletal $e^- = ${2 * n + t.c}$, so $\\text{SEPs} = ${t.sep}$.`,
+            `Since $n = ${n}$ and $\\text{SEPs} = n + ${t.sep - n}$, the structure is <b>${t.name}</b>.`
+          ]
+        };
+      }
+    },
+    // ---------- coord-01 ----------
+    {
+      id: "coord-cfse",
+      label: "Octahedral CFSE",
+      lesson: "coord-01",
+      make() {
+        const cases = [
+          { d: 3, spin: "high-spin", t2g: 3, eg: 0, cfse: "-1.2" },
+          { d: 4, spin: "high-spin", t2g: 3, eg: 1, cfse: "-0.6" },
+          { d: 5, spin: "high-spin", t2g: 3, eg: 2, cfse: "0.0" },
+          { d: 6, spin: "low-spin", t2g: 6, eg: 0, cfse: "-2.4" },
+          { d: 7, spin: "high-spin", t2g: 5, eg: 2, cfse: "-0.8" },
+          { d: 8, spin: "high-spin", t2g: 6, eg: 2, cfse: "-1.2" }
+        ];
+        const c = pick(cases);
+        return {
+          q: `Calculate the Crystal Field Stabilization Energy (CFSE, in $\\Delta_o$, ignoring pairing energy) for a ${c.spin} $d^{${c.d}}$ octahedral complex.`,
+          a: `$${c.cfse}\\Delta_o$`,
+          steps: [
+            `Configuration: $t_{2g}^{${c.t2g}} e_g^{${c.eg}}$.`,
+            `$\\text{CFSE} = ${c.t2g}(-0.4\\Delta_o) + ${c.eg}(+0.6\\Delta_o) = ${c.cfse}\\Delta_o$.`
+          ]
+        };
+      }
+    },
+    // ---------- coord-02 ----------
+    {
+      id: "coord-18e",
+      label: "18-electron rule & M–M bonds",
+      lesson: "coord-02",
+      make() {
+        const cases = [
+          { f: "\\mathrm{Mn_2(CO)_{10}}", n: 2, ve: 34, b: 1 },
+          { f: "\\mathrm{Fe_2(CO)_9}", n: 2, ve: 34, b: 1 },
+          { f: "\\mathrm{Co_2(CO)_8}", n: 2, ve: 34, b: 1 },
+          { f: "\\mathrm{Fe_3(CO)_{12}}", n: 3, ve: 48, b: 3 },
+          { f: "\\mathrm{Co_4(CO)_{12}}", n: 4, ve: 60, b: 6 }
+        ];
+        const c = pick(cases);
+        return {
+          q: `Using the 18-electron rule, find the total number of M–M bonds in $${c.f}$.`,
+          a: `$${c.b}$`,
+          steps: [
+            `Total valence electrons $= ${c.ve}$.`,
+            `Electrons needed for ${c.n} independent $18\\ e^-$ centers $= 18 \\times ${c.n} = ${18 * c.n}$.`,
+            `Number of M–M bonds $= \\dfrac{${18 * c.n} - ${c.ve}}{2} = ${c.b}$.`
+          ]
+        };
+      }
+    },
+    // ---------- org-01 ----------
+    {
+      id: "org-huckel",
+      label: "Hückel aromaticity",
+      lesson: "org-01",
+      make() {
+        const cases = [
+          { f: "\\mathrm{C_5H_5^-}", pi: 6, res: "aromatic" },
+          { f: "\\mathrm{C_5H_5^+}", pi: 4, res: "antiaromatic" },
+          { f: "\\mathrm{C_7H_7^+}", pi: 6, res: "aromatic" },
+          { f: "\\mathrm{C_3H_3^+}", pi: 2, res: "aromatic" },
+          { f: "\\mathrm{C_4H_4}", pi: 4, res: "antiaromatic" }
+        ];
+        const c = pick(cases);
+        return {
+          q: `Classify the planar cyclic conjugated species $${c.f}$ as aromatic or antiaromatic.`,
+          a: `${c.res}`,
+          steps: [
+            `Count $\\pi$ electrons: $${c.pi}\\ \\pi\\ e^-$.`,
+            `$${c.pi}$ fits $${c.res === "aromatic" ? "4n + 2" : "4n"}$ $\\implies$ <b>${c.res}</b>.`
+          ]
+        };
+      }
+    },
+    // ---------- ospec-01 ----------
+    {
+      id: "ospec-dbe",
+      label: "Double Bond Equivalent (DBE)",
+      lesson: "ospec-01",
+      make() {
+        const C = R(4, 10);
+        const N = R(0, 2);
+        const dbe = R(1, 5);
+        const H = 2 * C + 2 + N - 2 * dbe;
+        return {
+          q: `Calculate the Double Bond Equivalent (DBE / IHD) for the molecular formula $\\mathrm{C_{${C}}H_{${H}}${N ? `N_{${N}}` : ""}O}$.`,
+          a: `$${dbe}$`,
+          steps: [
+            `$\\text{DBE} = C - \\dfrac{H + X}{2} + \\dfrac{N}{2} + 1$.`,
+            `$\\text{DBE} = ${C} - \\dfrac{${H}}{2} + \\dfrac{${N}}{2} + 1 = ${dbe}$.`
+          ]
+        };
+      }
+    },
+    // ---------- ospec-02 ----------
+    {
+      id: "ospec-wh",
+      label: "Woodward–Hoffmann electrocyclic rule",
+      lesson: "ospec-02",
+      make() {
+        const cases = [
+          { pi: 4, cond: "thermal (\\Delta)", mode: "conrotatory" },
+          { pi: 4, cond: "photochemical (h\\nu)", mode: "disrotatory" },
+          { pi: 6, cond: "thermal (\\Delta)", mode: "disrotatory" },
+          { pi: 6, cond: "photochemical (h\\nu)", mode: "conrotatory" }
+        ];
+        const c = pick(cases);
+        return {
+          q: `Predict the stereochemical mode (conrotatory or disrotatory) for an electrocyclic ring closure of a $${c.pi}\\pi$-electron polyene under $${c.cond}$ conditions.`,
+          a: `${c.mode}`,
+          steps: [
+            `A $${c.pi}\\pi$ system has $${c.pi === 4 ? "4n" : "4n+2"}$ electrons.`,
+            `Under $${c.cond}$, Woodward–Hoffmann rules predict a <b>${c.mode}</b> ring closure.`
+          ]
+        };
+      }
     }
   ];
 

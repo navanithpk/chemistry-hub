@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Data analysis · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="phys-07" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Data analysis</h1>
+  <p class="meta">Module 8 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · How sure are you?</h2>
+    <p>One laboratory reports 5.2 ppb of lead in a lake. Another reports 5.6 ppb. Do they disagree?</p>
+    <div class="idea">A measurement is incomplete without its uncertainty. Statistics tells you how large that uncertainty is.</div>
+    <p>CSIR asks for standard deviation, propagation of error, significant figures, confidence limits and straight-line fits.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) What is the difference between accuracy and precision? <br>
+      (2) What is the divisor under the square root in the sample standard deviation? <br>
+      (3) How many significant figures has 0.00450? <br>
+      (4) How do independent random errors combine in a sum? <br>
+      (5) Which quantity does the method of least squares minimise?
+      <div class="walk">
+        <div class="ln">(1) Closeness to the true value, against closeness of repeats to each other.</div>
+        <div class="ln">(2) $n - 1$.</div>
+        <div class="ln">(3) Three.</div>
+        <div class="ln">(4) In quadrature.</div>
+        <div class="ln">(5) The sum of the squared residuals.</div>
+      </div>
+    </div>
+    <div class="remember">Accuracy is about the truth; precision is about repeatability.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Kinds of error">
+    <h2>Step 3 · Random and systematic</h2>
+    <p>A dart player can hit the same wrong spot every time.</p>
+    <div class="idea">A systematic error shifts all results one way. A random error scatters them about the mean.</div>
+    <p>Repeating the measurement reduces the effect of random error only.</p>
+    <p>Systematic error is found with a standard, a blank or a second method.</p>
+    <div class="example"><span class="tagline">Worked example: a balance reads 0.0020 g high. Classify the error.</span>
+      <div class="walk">
+        <div class="ln">Every mass is shifted the same way.</div>
+        <div class="ln">Systematic: it lowers accuracy, not precision.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Five readings of a burette volume differ slightly from each other because the meniscus is judged by eye. Classify the error and state how its effect can be reduced.
+      <div class="walk">
+        <div class="ln">Random error.</div>
+        <div class="ln">Average more readings.</div>
+      </div>
+    </div>
+    <div class="remember">Averaging reduces random error. It never removes systematic error.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Mean and standard deviation">
+    <h2>Step 4 · The centre and the spread</h2>
+    <p>Two numbers summarise a set of repeats.</p>
+    <div class="idea">$\bar x = \sum x_i/n$ and $s = \sqrt{\dfrac{\sum(x_i - \bar x)^2}{n-1}}$.</div>
+    <p>Relative standard deviation: $100s/\bar x$ per cent.</p>
+    <p>Standard error of the mean: $s/\sqrt n$. The variance is $s^2$.</p>
+    <div class="example"><span class="tagline">Worked example: find $\bar x$ and $s$ of 10.0, 10.2, 10.4, 10.2, 10.2.</span>
+      <div class="walk">
+        <div class="ln">$\bar x = 51.0/5 = 10.2$.</div>
+        <div class="ln">Squared deviations: $0.04 + 0 + 0.04 + 0 + 0 = 0.08$.</div>
+        <div class="ln">$s = \sqrt{0.08/4} = 0.14$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Four titrations give volumes of 24.2, 24.5, 24.3 and 24.6 mL. Calculate the mean and the sample standard deviation.
+      <div class="walk">
+        <div class="ln">$\bar x = 97.6/4 = 24.4$ mL.</div>
+        <div class="ln">Squared deviations: $0.04 + 0.01 + 0.01 + 0.04 = 0.10$.</div>
+        <div class="ln">$s = \sqrt{0.10/3} = 0.18$ mL.</div>
+      </div>
+    </div>
+    <div class="remember">Sample standard deviation: divide the sum of squared deviations by $n-1$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Significant figures">
+    <h2>Step 5 · Do not claim more than you know</h2>
+    <p>A calculator will happily give ten digits from a three-digit measurement.</p>
+    <div class="idea">In × and ÷ keep the fewest significant figures. In + and − keep the fewest decimal places.</div>
+    <p>Leading zeros do not count. Zeros after the decimal point at the end do.</p>
+    <p>In a logarithm, the number of decimal places equals the significant figures of the number.</p>
+    <div class="example"><span class="tagline">Worked example: report $4.52 \times 1.2$ and $12.11 + 18.0 + 1.013$.</span>
+      <div class="walk">
+        <div class="ln">$5.424 \to 5.4$ (two figures).</div>
+        <div class="ln">$31.123 \to 31.1$ (one decimal place).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The hydrogen ion concentration of a solution is $2.0\times10^{-5}$ mol L⁻¹. Report its pH with the correct number of significant figures.
+      <div class="walk">
+        <div class="ln">Two significant figures give two decimal places.</div>
+        <div class="ln">pH $= 4.70$.</div>
+      </div>
+    </div>
+    <div class="remember">× ÷: fewest figures. + −: fewest decimal places.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Propagation of error">
+    <h2>Step 6 · Errors add in squares</h2>
+    <p>Two random errors rarely push the same way at full strength.</p>
+    <div class="idea">For $z = x \pm y$: $s_z^2 = s_x^2 + s_y^2$. For $z = xy$ or $x/y$: $(s_z/z)^2 = (s_x/x)^2 + (s_y/y)^2$.</div>
+    <p>Power $z = x^a$: $s_z/z = |a|\,s_x/x$.</p>
+    <p>Logarithm $z = \ln x$: $s_z = s_x/x$.</p>
+    <div class="example"><span class="tagline">Worked example: a mass of 0.5000 ± 0.0002 g is made up to 100.0 ± 0.1 mL. Find the relative uncertainty of the concentration.</span>
+      <div class="walk">
+        <div class="ln">Mass: $0.04$ %. Volume: $0.10$ %.</div>
+        <div class="ln">$\sqrt{0.04^2 + 0.10^2} = 0.11$ %.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A concentration is found from $c = A/\varepsilon b$. The relative uncertainty is 1.0 % in $A$ and 2.0 % in $\varepsilon$, and that in $b$ is negligible. Calculate the percentage uncertainty in $c$.
+      <div class="walk">
+        <div class="ln">$\sqrt{1.0^2 + 2.0^2} = 2.2$ %.</div>
+      </div>
+    </div>
+    <div class="remember">Sum or difference: add absolute errors in quadrature. Product or quotient: add relative errors in quadrature.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Confidence limits">
+    <h2>Step 7 · How far can the mean be wrong?</h2>
+    <p>Random errors pile into a bell-shaped curve.</p>
+    <div class="idea">Gaussian: about 68 % of results lie within $\pm1\sigma$, 95 % within $\pm2\sigma$, 99.7 % within $\pm3\sigma$. For a small sample, $\mu = \bar x \pm ts/\sqrt n$.</div>
+    <table><tr><th>$n$</th><th>3</th><th>4</th><th>5</th><th>6</th><th>∞</th></tr><tr><td>$t$ (95 %)</td><td>4.30</td><td>3.18</td><td>2.78</td><td>2.57</td><td>1.96</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: $\bar x = 10.2$, $s = 0.14$, $n = 5$. Give the 95 % confidence limits.</span>
+      <div class="walk">
+        <div class="ln">$ts/\sqrt n = 2.78 \times 0.14/2.236 = 0.17$.</div>
+        <div class="ln">$\mu = 10.2 \pm 0.2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Four measurements have a mean of 24.4 mL and a standard deviation of 0.18 mL. Calculate the 95 % confidence limits of the mean. ($t = 3.18$ for four measurements.)
+      <div class="walk">
+        <div class="ln">$3.18 \times 0.18/\sqrt4 = 0.29$ mL.</div>
+        <div class="ln">$\mu = 24.4 \pm 0.3$ mL.</div>
+      </div>
+    </div>
+    <div class="remember">Confidence limits: $\bar x \pm ts/\sqrt n$. More measurements narrow them.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Testing data">
+    <h2>Step 8 · Outliers and comparisons</h2>
+    <p>One result stands far from the rest. May you throw it away?</p>
+    <div class="idea">Q test: $Q = \text{gap}/\text{range}$. Reject the doubtful value only if $Q$ exceeds the table value.</div>
+    <p>Critical $Q$ (90 %): $n = 4$, 0.76; $n = 5$, 0.64.</p>
+    <p>The $F$ test ($F = s_1^2/s_2^2$) compares two precisions. The $t$ test compares two means.</p>
+    <div class="example"><span class="tagline">Worked example: should 11.0 be rejected from 10.1, 10.2, 10.3, 10.2, 11.0?</span>
+      <div class="walk">
+        <div class="ln">Gap $= 11.0 - 10.3 = 0.7$. Range $= 0.9$.</div>
+        <div class="ln">$Q = 0.78 &gt; 0.64$: reject.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Apply the Q test at 90 % confidence to the value 20.9 in the set 20.1, 20.3, 20.4, 20.9.
+      <div class="walk">
+        <div class="ln">$Q = 0.5/0.8 = 0.63$.</div>
+        <div class="ln">$0.63 &lt; 0.76$: keep it.</div>
+      </div>
+    </div>
+    <div class="remember">Q test: gap over range. $F$ compares variances, $t$ compares means.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Least squares">
+    <h2>Step 9 · The best straight line</h2>
+    <p>Which line through scattered points is the best one?</p>
+    <div class="idea">For $y = mx + c$: $m = \dfrac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}$ and $c = \bar y - m\bar x$.</div>
+    <p>It minimises $\sum(y_i - mx_i - c)^2$, taking all the error to be in $y$.</p>
+    <p>The line always passes through $(\bar x, \bar y)$.</p>
+    <div class="example"><span class="tagline">Worked example: fit (1, 3), (2, 5), (3, 8), (4, 10).</span>
+      <div class="walk">
+        <div class="ln">$\sum x = 10$, $\sum y = 26$, $\sum xy = 77$, $\sum x^2 = 30$.</div>
+        <div class="ln">$m = (4 \times 77 - 10 \times 26)/(4 \times 30 - 100) = 48/20 = 2.4$.</div>
+        <div class="ln">$c = 6.5 - 2.4 \times 2.5 = 0.5$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the least-squares straight line through the points (0, 1), (1, 3) and (2, 8).
+      <div class="walk">
+        <div class="ln">$\sum x = 3$, $\sum y = 12$, $\sum xy = 19$, $\sum x^2 = 5$.</div>
+        <div class="ln">$m = (57 - 36)/(15 - 9) = 3.5$.</div>
+        <div class="ln">$c = 4 - 3.5 = 0.5$.</div>
+      </div>
+    </div>
+    <div class="remember">Slope first, then $c = \bar y - m\bar x$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Calibration">
+    <h2>Step 10 · Correlation and detection limit</h2>
+    <p>A calibration line turns a signal into a concentration.</p>
+    <div class="idea">The correlation coefficient $r$ lies between −1 and +1. Detection limit $= 3s_{blank}/m$; quantitation limit $= 10s_{blank}/m$, with $m$ the calibration slope.</div>
+    <p>Standard addition corrects for matrix effects: add known amounts to the sample itself.</p>
+    <div class="example"><span class="tagline">Worked example: $s_{blank} = 0.0020$ absorbance units and the slope is 0.050 per ppm. Find both limits.</span>
+      <div class="walk">
+        <div class="ln">LOD $= 3 \times 0.0020/0.050 = 0.12$ ppm.</div>
+        <div class="ln">LOQ $= 10 \times 0.0020/0.050 = 0.40$ ppm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A sample gives a signal of 0.20. After the concentration has been raised by 3.0 ppm with a standard (without appreciable dilution), the signal is 0.50. Assuming the signal is proportional to concentration, find the concentration in the sample.
+      <div class="walk">
+        <div class="ln">3.0 ppm gives 0.30 signal units.</div>
+        <div class="ln">$c = 0.20 \times 3.0/0.30 = 2.0$ ppm.</div>
+      </div>
+    </div>
+    <div class="remember">LOD $= 3s/m$, LOQ $= 10s/m$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2017, Part B, Q54</span>
+      Repeated measurements of lead in lake water gave 3.2, 5.2 and 7.2 ppb. Find the standard deviation.
+      <div class="walk">
+        <div class="ln">Mean 5.2; deviations −2, 0, +2.</div>
+        <div class="ln">$s = \sqrt{8/2} = 2$ ppb.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2015, Part C, Q144</span>
+      Four values of the dissociation constant of acetic acid are 1.71, 1.77, 1.79 and 1.73 (each $\times10^{-5}$). Find their standard deviation.
+      <div class="walk">
+        <div class="ln">Mean $= 1.75$.</div>
+        <div class="ln">Squared deviations sum to $0.0040$.</div>
+        <div class="ln">$s = \sqrt{0.0040/3} = 0.037$, that is $0.037\times10^{-5}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2016, Part B, Q65</span>
+      The percentage uncertainties in an aliquot volume and a titre volume are $\pm x$ and $\pm y$. What is the percentage error in the calculated concentration?
+      <div class="walk">
+        <div class="ln">The concentration is a quotient of the two volumes.</div>
+        <div class="ln">Error $= (x^2 + y^2)^{1/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">If the options look alike, keep one extra digit until the end.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How many significant figures has the number $6.020\times10^{23}$?
+      <div class="walk">
+        <div class="ln">Four.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) The standard deviation of a single measurement is 0.20 mL. What is the standard error of the mean of 16 such measurements?
+      <div class="walk">
+        <div class="ln">$0.20/\sqrt{16} = 0.05$ mL.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) A volume is the difference of two burette readings, each uncertain by ±0.02 mL. Find the uncertainty of the volume.
+      <div class="walk">
+        <div class="ln">$\sqrt{0.02^2 + 0.02^2} = 0.028$ mL.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) The radius of a sphere is uncertain by 1.0 %. Find the percentage uncertainty of its volume.
+      <div class="walk">
+        <div class="ln">$V \propto r^3$, so 3.0 %.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Derive the least-squares slope for a line through the origin, $y = mx$.
+      <div class="hint">Minimise $S = \sum(y_i - mx_i)^2$.</div>
+      <div class="walk">
+        <div class="ln">$dS/dm = -2\sum x_i(y_i - mx_i) = 0$.</div>
+        <div class="ln">$\sum x_iy_i = m\sum x_i^2$.</div>
+        <div class="ln">$m = \sum x_iy_i/\sum x_i^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Can a set of results be very precise and still wrong? (2) Why does the uncertainty of a mean fall as $1/\sqrt n$ and not as $1/n$?
+      <div class="walk">
+        <div class="ln">(1) Yes: a systematic error shifts all of them together.</div>
+        <div class="ln">(2) Random errors partly cancel: their squares add, so the total grows as $\sqrt n$ and the mean divides it by $n$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

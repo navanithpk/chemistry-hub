@@ -37,7 +37,9 @@ window.LESSONS = [
   { id: "phys-02", module: 8, n: "02", title: "Statistical mechanics", file: "physical/02-statistical-mechanics.html", ready: true },
   { id: "phys-03", module: 8, n: "03", title: "Chemical kinetics", file: "physical/03-kinetics.html", ready: true },
   { id: "phys-04", module: 8, n: "04", title: "Electrochemistry", file: "physical/04-electrochemistry.html", ready: true },
-  { id: "phys-05", module: 8, n: "05", title: "Polymer chemistry", file: "physical/05-polymers.html", ready: true }
+  { id: "phys-05", module: 8, n: "05", title: "Polymer chemistry", file: "physical/05-polymers.html", ready: true },
+  { id: "phys-06", module: 8, n: "06", title: "Surface chemistry & colloids", file: "physical/06-surfaces-colloids.html", ready: true },
+  { id: "phys-07", module: 8, n: "07", title: "Data analysis: errors, statistics & least squares", file: "physical/07-data-analysis.html", ready: true }
 ];
 window.MODULES = [
   "Mathematical Methods",

@@ -2671,6 +2671,88 @@
     }
   );
 
+  LIST.push(
+    {
+      id: "sur-langmuir", label: "Competitive Langmuir adsorption", lesson: "phys-06",
+      make() {
+        const a = R(1, 6), b = R(1, 4), d = 1 + a + b;
+        return {
+          q: `Two gases A and B compete for the same sites on a surface. Under the conditions used, $K_Ap_A = ${a}$ and $K_Bp_B = ${b}$. Calculate the fraction of sites occupied by each gas and the fraction left empty.`,
+          a: `$\\theta_A = ${fr(a, d)}$, $\\theta_B = ${fr(b, d)}$, empty $${fr(1, d)}$`,
+          steps: [
+            `Denominator $= 1 + K_Ap_A + K_Bp_B = ${d}$.`,
+            `$\\theta_A = ${a}/${d} = ${(a / d).toFixed(3)}$.`,
+            `$\\theta_B = ${b}/${d} = ${(b / d).toFixed(3)}$.`,
+            `Empty fraction $= 1/${d} = ${(1 / d).toFixed(3)}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "sur-bet-area", label: "Surface area from the monolayer volume", lesson: "phys-06",
+      make() {
+        const V = pick([11.2, 22.4, 45, 60, 90, 120]), n = V / 22414, area = n * 6.022e23 * 1.62e-19;
+        return {
+          q: `A BET analysis shows that 1.0 g of a solid takes up ${V} cm$^3$ (at STP) of N$_2$ in a monolayer. Calculate the surface area per gram. (One N$_2$ molecule covers $1.62\\times10^{-19}$ m$^2$, $N_A = 6.022\\times10^{23}$ mol$^{-1}$, molar volume at STP 22414 cm$^3$.)`,
+          a: `$${area.toFixed(0)}$ m$^2$ g$^{-1}$`,
+          steps: [
+            `$n = ${V}/22414 = ${sci(n, 3)}$ mol.`,
+            `Molecules $= n N_A = ${sci(n * 6.022e23, 3)}$.`,
+            `Area $= ${sci(n * 6.022e23, 3)}\\times 1.62\\times10^{-19} = ${area.toFixed(0)}$ m$^2$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "da-sd", label: "Mean and standard deviation", lesson: "phys-07",
+      make() {
+        const m = R(15, 40), d = R(1, 4), set = pick([[-1, 0, 1], [-2, -1, 0, 1, 2], [-1, -1, 0, 1, 1], [-3, -1, 1, 3]]);
+        const x = set.map((k) => m + k * d).sort(() => Math.random() - 0.5), n = x.length;
+        const ss = set.reduce((t, k) => t + (k * d) ** 2, 0), sd = Math.sqrt(ss / (n - 1));
+        return {
+          q: `Repeated determinations of an analyte give ${x.join(", ")} ppm. Calculate the mean and the sample standard deviation.`,
+          a: `mean $${m}$ ppm, $s = ${sd.toFixed(2)}$ ppm`,
+          steps: [
+            `$\\bar x = ${x.reduce((t, v) => t + v, 0)}/${n} = ${m}$.`,
+            `Sum of squared deviations $= ${ss}$.`,
+            `$s = \\sqrt{${ss}/${n - 1}} = ${sd.toFixed(2)}$ ppm.`
+          ]
+        };
+      }
+    },
+    {
+      id: "da-least-squares", label: "Least-squares straight line", lesson: "phys-07",
+      make() {
+        const m = R(2, 6), c = R(1, 5), k = pick([1, 2]);
+        const x = [1, 2, 3, 4], e = [k, -k, -k, k], y = x.map((v, i) => m * v + c + e[i]); // e is orthogonal to 1 and x
+        const sx = 10, sy = y.reduce((t, v) => t + v, 0), sxy = x.reduce((t, v, i) => t + v * y[i], 0), sxx = 30;
+        return {
+          q: `Find the least-squares straight line $y = mx + c$ through the points ${x.map((v, i) => `(${v}, ${y[i]})`).join(", ")}.`,
+          a: `$y = ${m}x + ${c}$`,
+          steps: [
+            `$\\sum x = ${sx}$, $\\sum y = ${sy}$, $\\sum xy = ${sxy}$, $\\sum x^2 = ${sxx}$.`,
+            `$m = (4\\times ${sxy} - ${sx}\\times ${sy})/(4\\times ${sxx} - ${sx}^2) = ${4 * sxy - sx * sy}/20 = ${m}$.`,
+            `$c = \\bar y - m\\bar x = ${sy / 4} - ${m}\\times 2.5 = ${c}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "da-propagation", label: "Propagation of error", lesson: "phys-07",
+      make() {
+        const [a, b] = pick([[3, 4], [6, 8], [5, 12], [1, 2], [2, 2]]), u = Math.hypot(a, b) / 10;
+        return {
+          q: `A result is calculated as a mass divided by a volume. The relative uncertainty is ${(a / 10).toFixed(1)} % in the mass and ${(b / 10).toFixed(1)} % in the volume. Calculate the percentage uncertainty in the result.`,
+          a: `$${u.toFixed(2)}$ %`,
+          steps: [
+            `For a quotient, relative errors add in quadrature.`,
+            `$\\sqrt{(${(a / 10).toFixed(1)})^2 + (${(b / 10).toFixed(1)})^2} = ${u.toFixed(2)}$ %.`
+          ]
+        };
+      }
+    }
+  );
+
   // ---------- Engine ----------
   const GEN = {};
   // A few texts mark emphasis as **word** or *cis*; turn those into HTML (math such as \pi^* is left alone).

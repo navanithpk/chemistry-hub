@@ -52,6 +52,21 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "phys-06": {
+      3: [{ book: "laidler", where: "§7.1 Adsorption", pages: [230, 231] }],
+      4: [{ book: "laidler", where: "§7.2 Adsorption isotherms", pages: [231, 235] },
+           { book: "atkins_pc", where: "§25.4 The Langmuir isotherm", pages: [917, 919] },
+           { book: "mcquarrie_simon", where: "§29-6 and 29-7 Physisorption, chemisorption and isotherms", pages: [1205, 1213] }],
+      5: [{ book: "atkins_pc", where: "§25.4 The BET isotherm", pages: [919, 921] }],
+      6: [{ book: "atkins_pc", where: "§25.4 Isosteric enthalpy of adsorption", pages: [919, 920] }],
+      7: [{ book: "laidler", where: "§7.5 and 7.6 Unimolecular and bimolecular surface reactions", pages: [244, 250] },
+           { book: "mcquarrie_simon", where: "§29-8 Langmuir isotherm in surface-catalysed rate laws", pages: [1213, 1216] },
+           { book: "atkins_pc", where: "§25.6 Mechanisms of heterogeneous catalysis", pages: [927, 928] }],
+      8: [{ book: "atkins_pc", where: "§19.15 Surface films and the Gibbs isotherm", pages: [687, 689] }],
+      9: [{ book: "atkins_pc", where: "§19.14 Micelles and biological membranes", pages: [685, 686] }],
+      10: [{ book: "atkins_pc", where: "§19.13 Colloids and the electrical double layer", pages: [682, 685] },
+           { book: "glasstone", where: "Ch. XVI Electrokinetic phenomena and the double layer", pages: [521, 523] }]
+    },
     "phys-01": {
       3: [{ book: "mcquarrie_simon", where: "§19-1 to 19-3 Work, heat and the First Law", pages: [766, 774] }],
       4: [{ book: "mcquarrie_simon", where: "§19-4 and 19-5 Adiabatic processes", pages: [774, 779] }],

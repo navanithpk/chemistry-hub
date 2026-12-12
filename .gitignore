@@ -4,6 +4,7 @@
 *.djv
 *.zip
 library/pages/
+library/mock/
 
 # Personal progress and the private tutor brief
 progress-data.json

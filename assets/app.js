@@ -407,7 +407,7 @@ function setupShell() {
   const main = document.querySelector("main");
   const onLink = side.querySelector(":scope > a.on");
   const onHref = onLink ? onLink.getAttribute("href") : "";
-  const items = [["index.html", "Home"], ["review.html", `Review <span class="pill" id="due-badge"></span>`], ["gym.html", "Gym"], ["library.html", "Library"], ["formulas.html", "Formulas"]];
+  const items = [["index.html", "Home"], ["review.html", `Review <span class="pill" id="due-badge"></span>`], ["gym.html", "Gym"], ["mock.html", "Mock tests"], ["library.html", "Library"], ["formulas.html", "Formulas"]];
   const bar = document.createElement("header");
   bar.className = "topbar";
   bar.innerHTML = `<a class="brand" href="${root}index.html">⚛ Chemistry Study Hub</a>

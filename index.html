@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSIR-NET Chemistry Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚗️ Chemistry Study Hub</a>
+  <a class="on" href="index.html">Home</a>
+  <a href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="gym.html">🏋 Gym</a>
+  <a href="library.html">📚 Library</a>
+  <a href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Coming up</h4>
+  <span class="soon">2 · Symmetry, Spectroscopy &amp; Solid State</span>
+  <span class="soon">3 · Chemical Bonding &amp; Main Group</span>
+  <span class="soon">4 · Coordination &amp; Organometallics</span>
+  <span class="soon">5 · Organic Mechanisms &amp; Stereochemistry</span>
+  <span class="soon">6 · Organic Spec, Pericyclic &amp; Photo</span>
+</nav>
+<main>
+  <h1>Welcome back 👋</h1>
+  <p class="meta">CSIR-UGC NET / JRF · Chemical Sciences · Your rebuild, one lesson at a time</p>
+
+  <h2 style="border-top:0;margin-top:1rem">Today's plan</h2>
+  <p class="meta">Always in this order: <b>remember first, then learn something new, then practise.</b> Old knowledge gets refreshed before new knowledge is added on top.</p>
+  <div class="grid" id="today">
+    <a class="card" href="review.html"><b>① 🧠 Review cards</b><span id="t-review">…</span><div class="st">~5–10 min · pen and paper</div></a>
+    <a class="card" id="c-lesson" href="quantum-chemistry/01-operators-wavefunctions.html"><b>② 📖 Continue the lesson</b><span id="t-lesson">Lesson 01 · Operators, observables &amp; wavefunctions</span><div class="st">One 25-min block · stop whenever you're tired</div></a>
+    <a class="card" href="gym.html"><b>③ 🏋 Gym</b><span id="t-gym">5 mixed problems</span><div class="st">~10 min · locks in today's learning</div></a>
+  </div>
+  <div class="stats" id="homestats"></div>
+
+  <h2>The modules (aligned to Badgujar 4th ed.)</h2>
+  <div class="grid">
+    <a class="card" id="c-mod7" href="higher-secondary/01-atoms-mole-concept.html"><b>HS · Higher Secondary Foundations (JEE / NCERT)</b>Atoms &amp; molecules, chemical energetics, equilibrium, coordination, metallurgy, organic chemistry, chemistry in everyday life<div class="st">🟡 3 lessons ready</div></a>
+    <a class="card" id="c-mod0" href="math-methods/01-matrices-eigenvalues.html"><b>0 · Mathematical Methods</b>Matrices, vector calculus, ODEs, special functions, Fourier &amp; Laplace, complex analysis, PDEs (shared from Physics)<div class="st">🟢 9 lessons ready</div></a>
+    <a class="card" id="c-mod1" href="quantum-chemistry/01-operators-wavefunctions.html"><b>1 · Quantum Chemistry &amp; Atomic Structure</b>Operators, particle in a box, harmonic oscillator, hydrogen atom, variation &amp; perturbation, MO &amp; Hückel theory (Ch. 1, 3)<div class="st" id="s-mod1">🟡 in progress</div></a>
+    <div class="card"><b>2 · Symmetry, Spectroscopy &amp; Solid State</b>Point groups, character tables, solid state, rotational/vibrational/Raman spectroscopy (Ch. 11–13)<div class="st">🔴 rebuild</div></div>
+    <div class="card"><b>3 · Chemical Bonding &amp; Main Group</b>VSEPR, s- &amp; p-block elements, boranes, Wade's rules, silicates &amp; clusters (Ch. 2, 4, 9)<div class="st">🔴 rebuild</div></div>
+    <div class="card"><b>4 · Coordination, Organometallics &amp; Bioinorganic</b>Transition/inner-transition, bioinorganic, term symbols, organometallics, inorganic mechanisms (Ch. 5–8, 10)<div class="st">🔴 rebuild</div></div>
+    <div class="card"><b>5 · Organic Mechanisms, Reagents &amp; Stereochemistry</b>Aromaticity, name reactions, reagents, Hammett/NGP, stereochemistry (Ch. 14–16)<div class="st">🔴 rebuild</div></div>
+    <div class="card"><b>6 · Organic Spec, Pericyclic, Photo &amp; Heterocycles</b>NMR/IR/UV/MS, Woodward-Hoffmann, photochemistry, heterocycles (Ch. 17–20)<div class="st">🔴 rebuild</div></div>
+  </div>
+
+  <h2>How to use a lesson</h2>
+  <p>Each lesson is a path of short steps. <b>One idea per step.</b></p>
+  <ol>
+    <li><b>Read the idea.</b> It's one or two sentences, nothing more.</li>
+    <li><b>Open the worked example one line at a time.</b> Before each click, try to predict the next line. Guessing first, even wrongly, makes it stick far better.</li>
+    <li><b>✍️ Your turn: solve it on paper.</b> Stuck? Ask for the hint. Then check your answer line by line.</li>
+    <li><b>Read the ⚓ Remember line.</b> It becomes a flashcard in your Review deck.</li>
+    <li><b>Move to the next step</b> only when this one feels clear. The hub remembers where you stopped.</li>
+  </ol>
+  <p class="meta">Everything works offline. Your progress is saved in this app on this computer.</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const due = HUB.dueCards(CARDS).length, fresh = HUB.newCards(CARDS).length;
+  document.getElementById("t-review").textContent = due + fresh ? `${due} due · ${fresh} new` : "All caught up ✓";
+  const LS = HUB.S.lessons || {};
+  const ready = LESSONS.filter((l) => l.ready);
+  const open = ready.filter((l) => LS[l.id] && !LS[l.id].finished && LS[l.id].seen).sort((a, b) => LS[b.id].seen - LS[a.id].seen);
+  const next = open[0] || ready.find((l) => !(LS[l.id] && LS[l.id].finished));
+  const tl = document.getElementById("t-lesson"), cl = document.getElementById("c-lesson");
+  if (next) {
+    tl.textContent = `Lesson ${next.n} · ${next.title}`;
+    cl.href = next.file;
+  } else {
+    tl.textContent = "All ready lessons finished ✓";
+  }
+  const doneCount = ready.filter((l) => LS[l.id] && LS[l.id].finished).length;
+  const s1 = document.getElementById("s-mod1");
+  if (s1) s1.textContent = doneCount ? `${doneCount} / ${ready.length} ready lessons done` : "🟡 in progress";
+  const hs = document.getElementById("homestats");
+  if (hs && HUB.statsHtml) hs.innerHTML = HUB.statsHtml();
+});
+</script>
+</div>
+</body>
+</html>

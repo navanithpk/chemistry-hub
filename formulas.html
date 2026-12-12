@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula sheets · Chemistry Study Hub</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+</head>
+<body data-root="">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚗️ Chemistry Study Hub</a>
+  <a href="index.html">Home</a>
+  <a href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="gym.html">🏋 Gym</a>
+  <a href="library.html">📚 Library</a>
+  <a class="on" href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+</nav>
+<main>
+  <h1>Formula sheets</h1>
+  <p class="meta">Printable one-page summaries for CSIR-NET Chemical Sciences.</p>
+  <h2>Module 1 · Quantum Chemistry &amp; Atomic Structure</h2>
+  <ul>
+    <li><b>Hermitian operator:</b> $\int \psi_1^* \hat{A} \psi_2\,d\tau = \int (\hat{A}\psi_1)^* \psi_2\,d\tau$</li>
+    <li><b>Canonical commutator:</b> $[\hat{x}, \hat{p}_x] = i\hbar$, where $\hat{p}_x = -i\hbar \frac{d}{dx}$</li>
+    <li><b>Expectation value:</b> $\langle A \rangle = \frac{\int \psi^* \hat{A} \psi\,d\tau}{\int \psi^* \psi\,d\tau}$</li>
+    <li><b>1D particle in a box ($0 \le x \le L$):</b> $E_n = \frac{n^2 h^2}{8mL^2}$, $\psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)$, internal nodes $= n - 1$</li>
+    <li><b>Conjugated polyene ($N$ $\pi$-electrons, even):</b> $\text{HOMO} = N/2$, $\text{LUMO} = N/2 + 1$, $\Delta E = (N + 1)\frac{h^2}{8m_e L^2}$</li>
+    <li><b>3D cubic box:</b> $E_{n_x,n_y,n_z} = (n_x^2 + n_y^2 + n_z^2)\frac{h^2}{8mL^2}$</li>
+    <li><b>Harmonic oscillator:</b> $E_v = (v + \tfrac{1}{2})\hbar\omega$, $\langle T \rangle = \langle V \rangle = \frac{1}{2}E_v$, nodes $= v$</li>
+    <li><b>3D rigid rotor:</b> $E_J = BJ(J+1)$, degeneracy $= 2J + 1$</li>
+    <li><b>Hydrogenic atom:</b> $E_n = -\frac{Z^2}{n^2}hcR_H$, degeneracy $= n^2$ ($2n^2$ with spin), radial nodes $= n-l-1$, angular nodes $= l$</li>
+  </ul>
+</main>
+</div>
+</body>
+</html>

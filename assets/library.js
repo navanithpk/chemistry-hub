@@ -54,6 +54,27 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "org-09": {
+      3: [{ book: "nasipuri", where: "§7.5 Optical purity and enantiomeric excess", pages: [148, 150] }],
+      4: [{ book: "nasipuri", where: "§7.4 Methods of resolution", pages: [138, 145] },
+           { book: "clayden", where: "Ch. 45 The chiral pool", pages: [1221, 1227] }],
+      5: [{ book: "clayden", where: "Ch. 45 Chiral auxiliaries", pages: [1228, 1235] },
+           { book: "carruthers", where: "§1.1.4 Asymmetric enolates and enamines", pages: [36, 44] }],
+      6: [{ book: "nasipuri", where: "§13.2 Asymmetric synthesis and asymmetric induction", pages: [384, 390] }],
+      7: [{ book: "nasipuri", where: "§13.5.1–13.5.2 Chiral hydrides and hydroboration", pages: [408, 413] },
+           { book: "clayden", where: "Ch. 45 Chiral reagents", pages: [1236, 1237] }],
+      8: [{ book: "clayden", where: "Ch. 45 Asymmetric catalysis", pages: [1238, 1246] },
+           { book: "carruthers", where: "§5.2.2 Asymmetric epoxidation", pages: [337, 345] }]
+    },
+    "org-10": {
+      3: [{ book: "clayden", where: "Ch. 2 Systematic and trivial names", pages: [37, 43] }]
+    },
+    "inter-01": {
+      3: [{ book: "nasipuri", where: "§16.1–16.2 Molecular recognition and DNA", pages: [485, 488] }],
+      4: [{ book: "nasipuri", where: "§16.4.4 Macrocyclic polyethers", pages: [501, 505] }],
+      5: [{ book: "nasipuri", where: "§16.4.6–16.4.7 Calixarenes and cyclodextrins", pages: [505, 509] },
+           { book: "nasipuri", where: "§16.7 Molecular self-assembly", pages: [515, 518] }]
+    },
     "math-01": {
       2:  [{ book: "mcquarrie", where: "MathChapter G Matrices (linear transformations & matrix multiplication)", pages: [367, 372] },
            { book: "atkins_pc", where: "§A2.12 Matrix addition and multiplication", pages: [975, 976] }],

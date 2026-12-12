@@ -36,6 +36,8 @@ window.LESSONS = [
   { id: "org-06", module: 5, n: "06", title: "Rearrangements & radical reactions", file: "organic/06-rearrangements-radicals.html", ready: true },
   { id: "org-07", module: 5, n: "07", title: "Reductions & oxidations", file: "organic/07-reductions-oxidations.html", ready: true },
   { id: "org-08", module: 5, n: "08", title: "Couplings, protecting groups & retrosynthesis", file: "organic/08-coupling-protection-retrosynthesis.html", ready: true },
+  { id: "org-09", module: 5, n: "09", title: "Asymmetric synthesis", file: "organic/09-asymmetric-synthesis.html", ready: true },
+  { id: "org-10", module: 5, n: "10", title: "IUPAC nomenclature", file: "organic/10-iupac-nomenclature.html", ready: true },
   { id: "ospec-01", module: 6, n: "01", title: "Organic spectroscopy (NMR, IR, UV, MS)", file: "organic-spec/01-organic-spectroscopy.html", ready: true },
   { id: "ospec-02", module: 6, n: "02", title: "Pericyclic reactions & photochemistry", file: "organic-spec/02-pericyclic-photochem.html", ready: true },
   { id: "hsc-01", module: 7, n: "01", title: "Atoms, molecules & mole concept", file: "higher-secondary/01-atoms-mole-concept.html", ready: true },
@@ -56,6 +58,10 @@ window.LESSONS = [
   { id: "anal-03", module: 9, n: "03", title: "Characterisation: vibrations, UV-vis, mass, electrons & microscopy", file: "analytical/03-characterisation-vibrational-electronic-mass.html", ready: true },
   { id: "anal-04", module: 9, n: "04", title: "Characterisation: NMR, EPR, Mössbauer & NQR", file: "analytical/04-characterisation-spin-resonance.html", ready: true },
   { id: "anal-05", module: 9, n: "05", title: "Nuclear chemistry & radioanalysis", file: "analytical/05-nuclear-chemistry.html", ready: true },
+  { id: "inter-01", module: 10, n: "01", title: "Supramolecular chemistry", file: "interdisciplinary/01-supramolecular.html", ready: true },
+  { id: "inter-02", module: 10, n: "02", title: "Nanoscience & nanomaterials", file: "interdisciplinary/02-nanoscience.html", ready: true },
+  { id: "inter-03", module: 10, n: "03", title: "Environmental chemistry", file: "interdisciplinary/03-environmental.html", ready: true },
+  { id: "inter-04", module: 10, n: "04", title: "Green & medicinal chemistry", file: "interdisciplinary/04-green-medicinal.html", ready: true }
 ];
 window.MODULES = [
   "Mathematical Methods",
@@ -67,5 +73,6 @@ window.MODULES = [
   "Organic Spec, Pericyclic, Photo & Heterocycles",
   "Higher Secondary Foundations (JEE / NCERT)",
   "Physical Chemistry",
-  "Analytical, Characterisation & Nuclear"
+  "Analytical, Characterisation & Nuclear",
+  "Supramolecular, Nano, Environmental, Green & Medicinal"
 ];

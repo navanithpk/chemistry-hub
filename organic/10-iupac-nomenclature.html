@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · IUPAC nomenclature · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="org-10" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>IUPAC nomenclature</h1>
+  <p class="meta">Module 5 · Lesson 10 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Names that carry structure</h2>
+    <p>Two chemists in different countries must draw the same molecule from the same name.</p>
+    <div class="idea">A systematic name is built from a parent, a suffix for the principal group, and prefixes with the lowest possible positions.</div>
+    <p>CSIR asks for names of bicyclic, spiro and polycyclic compounds, and for priority of groups.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) Name CH₃CH₂CH₂OH. <br>
+      (2) Which has higher priority for the suffix, COOH or OH? <br>
+      (3) What does the prefix oxo mean? <br>
+      (4) What does cyclo mean? <br>
+      (5) How many carbon atoms are in nonane?
+      <div class="walk">
+        <div class="ln">(1) Propan-1-ol.</div>
+        <div class="ln">(2) COOH.</div>
+        <div class="ln">(3) A doubly bonded oxygen (C=O).</div>
+        <div class="ln">(4) A ring.</div>
+        <div class="ln">(5) Nine.</div>
+      </div>
+    </div>
+    <div class="remember">Parent, suffix, prefixes, then stereodescriptors.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Choosing the suffix">
+    <h2>Step 3 · One group names the class</h2>
+    <p>Only one kind of group can be the suffix.</p>
+    <div class="idea">Order of priority: carboxylic acid &gt; sulfonic acid &gt; anhydride &gt; ester &gt; acid halide &gt; amide &gt; nitrile &gt; aldehyde &gt; ketone &gt; alcohol &gt; thiol &gt; amine.</div>
+    <p>Halogens, nitro, alkoxy and alkyl groups are always prefixes.</p>
+    <p>Prefixes are cited in alphabetical order; di and tri are ignored, iso is counted.</p>
+    <div class="example"><span class="tagline">Worked example: name HOCH₂CH₂COOH.</span>
+      <div class="walk">
+        <div class="ln">The acid gives the suffix.</div>
+        <div class="ln">3-Hydroxypropanoic acid.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Name CH₃COCH₂CH₂COOH.
+      <div class="walk">
+        <div class="ln">4-Oxopentanoic acid.</div>
+      </div>
+    </div>
+    <div class="remember">Highest priority group is the suffix and gets the lowest number.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Chain and numbering">
+    <h2>Step 4 · Lowest locants</h2>
+    <p>Numbering is chosen by a fixed order of tests.</p>
+    <div class="idea">Lowest numbers go first to the suffix group, then to multiple bonds, then to prefixes. If ene and yne tie, ene gets the lower number.</div>
+    <p>The 2013 recommendations take the longest chain first; older practice preferred the chain with most multiple bonds.</p>
+    <div class="example"><span class="tagline">Worked example: name CH₂=CH–CH₂–C≡CH.</span>
+      <div class="walk">
+        <div class="ln">Both directions give locants 1 and 4.</div>
+        <div class="ln">The double bond takes 1: pent-1-en-4-yne.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Name CH₃CH(OH)CH=CH₂.
+      <div class="walk">
+        <div class="ln">But-3-en-2-ol.</div>
+      </div>
+    </div>
+    <div class="remember">Suffix first, then multiple bonds, then prefixes.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Bicyclic and spiro">
+    <h2>Step 5 · Counting bridges</h2>
+    <p>Two rings can share two atoms or one.</p>
+    <div class="idea">Bicyclo[x.y.z]: atoms in each bridge between the bridgeheads, largest first; total = x + y + z + 2. Spiro[x.y]: atoms in each ring excluding the spiro atom, smallest first.</div>
+    <p>Bicyclic numbering starts at a bridgehead and follows the longest bridge.</p>
+    <p>Spiro numbering starts next to the spiro atom in the smaller ring.</p>
+    <p>Replacement prefixes oxa, aza, thia and bora show a heteroatom.</p>
+    <div class="example"><span class="tagline">Worked example: name norbornane.</span>
+      <div class="walk">
+        <div class="ln">Bridges have 2, 2 and 1 atoms.</div>
+        <div class="ln">Total 7: bicyclo[2.2.1]heptane.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many carbon atoms are in spiro[4.5]decane?
+      <div class="walk">
+        <div class="ln">$4 + 5 + 1 = 10$.</div>
+      </div>
+    </div>
+    <div class="remember">Bicyclo: largest bridge first; spiro: smallest ring first.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Polycycles and heterocycles">
+    <h2>Step 6 · More rings, more brackets</h2>
+    <p>Each extra ring needs one more bridge with its attachment points.</p>
+    <div class="idea">Number of rings = number of bonds that must be broken to give an open chain. Extra bridges are written with superscript locants.</div>
+    <p>Hantzsch–Widman: prefix (oxa, thia, aza) + ring-size stem (-irane 3, -etane 4, -olane 5, -ane or -inane 6).</p>
+    <p>Retained names: furan, pyrrole, thiophene, pyridine.</p>
+    <div class="example"><span class="tagline">Worked example: name [1.1.1]propellane systematically.</span>
+      <div class="walk">
+        <div class="ln">Three one-atom bridges and a bond between the bridgeheads.</div>
+        <div class="ln">Tricyclo[1.1.1.0¹,³]pentane.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the systematic ring name of ethylene oxide?
+      <div class="walk">
+        <div class="ln">Oxirane.</div>
+      </div>
+    </div>
+    <div class="remember">A zero-atom bridge is a bond; its ends are given as superscripts.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Coordination names">
+    <h2>Step 7 · Inorganic compounds</h2>
+    <p>Complexes follow their own order.</p>
+    <div class="idea">Cation before anion. Ligands alphabetically, then the metal with its oxidation state. An anionic complex ends in -ate.</div>
+    <p>Anionic ligands end in -ido: chlorido, cyanido. Neutral: aqua, ammine, carbonyl.</p>
+    <p>μ marks a bridging ligand; η gives the hapticity; κ the donor atom.</p>
+    <div class="example"><span class="tagline">Worked example: name K₄[Fe(CN)₆].</span>
+      <div class="walk">
+        <div class="ln">Potassium hexacyanidoferrate(II).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Name [Co(NH₃)₅Cl]Cl₂.
+      <div class="walk">
+        <div class="ln">Pentaamminechloridocobalt(III) chloride.</div>
+      </div>
+    </div>
+    <div class="remember">Ligands alphabetically, then metal; anionic complex ends in -ate.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 8 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2017, Part B, Q40</span>
+      A boron bridges the two ends of a cyclooctane ring across carbons 1 and 5. Name the compound.
+      <div class="walk">
+        <div class="ln">Bridges between the carbon bridgeheads: 3, 3 and 1 (B).</div>
+        <div class="ln">9-Borabicyclo[3.3.1]nonane.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2018, Part B, Q44</span>
+      Give the systematic name of [1.1.1]propellane.
+      <div class="walk">
+        <div class="ln">Tricyclo[1.1.1.0¹,³]pentane.</div>
+      </div>
+    </div>
+    <div class="remember">Count the bridge atoms first, then check that the total matches the name.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 9 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Name (CH₃)₂CHCH₂CH₂OH.
+      <div class="walk">
+        <div class="ln">3-Methylbutan-1-ol.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) Which is the suffix group in an aminoalcohol?
+      <div class="walk">
+        <div class="ln">The hydroxyl group.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Name CH₂=CHCH₂COOCH₃.
+      <div class="walk">
+        <div class="ln">Methyl but-3-enoate.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) How many carbon atoms are in bicyclo[4.4.0]decane and what is its common name?
+      <div class="walk">
+        <div class="ln">Ten; decalin.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Name the compound [Cr(en)₂Cl₂]Cl, where en is ethane-1,2-diamine.
+      <div class="walk">
+        <div class="ln">Dichloridobis(ethane-1,2-diamine)chromium(III) chloride.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 10 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why is the suffix group numbered before the double bond? (2) How do you check a bicyclo name quickly?
+      <div class="walk">
+        <div class="ln">(1) The class of the compound decides the parent, so it gets first choice.</div>
+        <div class="ln">(2) Add the bridge numbers and two; it must equal the number of ring atoms.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -2878,6 +2878,113 @@
     }
   );
 
+  LIST.push(
+    {
+      id: "org-ee", label: "Enantiomeric excess and energy", lesson: "org-09",
+      make() {
+        const major = pick([80, 90, 95, 97.5, 99]), T = pick([195, 250, 298]);
+        const ee = 2 * major - 100, ratio = major / (100 - major), ddg = 8.314 * T * Math.log(ratio) / 1000;
+        return {
+          q: `A reaction carried out at ${T} K gives two enantiomers in the ratio ${major} : ${+(100 - major).toFixed(1)}. Calculate the enantiomeric excess and the difference in free energy of activation of the two pathways. ($R = 8.314$ J K$^{-1}$ mol$^{-1}$.)`,
+          a: `ee = ${ee} %, $\\Delta\\Delta G^\\ddagger = ${ddg.toFixed(2)}$ kJ mol$^{-1}$`,
+          steps: [
+            `ee $= ${major} - ${+(100 - major).toFixed(1)} = ${ee}$ %.`,
+            `The ratio is $${major}/${+(100 - major).toFixed(1)} = ${ratio.toFixed(1)}$.`,
+            `$\\Delta\\Delta G^\\ddagger = RT\\ln(\\text{ratio}) = ${ddg.toFixed(2)}$ kJ mol$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "org-bicyclo", label: "Bicyclic names", lesson: "org-10",
+      make() {
+        const x = R(2, 4), y = R(1, x), z = R(0, y), n = x + y + z + 2;
+        const stem = { 5: "pent", 6: "hex", 7: "hept", 8: "oct", 9: "non", 10: "dec", 11: "undec", 12: "dodec", 13: "tridec", 14: "tetradec", 4: "but" }[n];
+        return {
+          q: `A saturated bicyclic hydrocarbon has two bridgehead carbon atoms joined by three bridges containing ${z}, ${x} and ${y} carbon atoms. Write its systematic name.`,
+          a: `bicyclo[${x}.${y}.${z}]${stem}ane`,
+          steps: [
+            `Bridge sizes, largest first: ${x}.${y}.${z}.`,
+            `Total carbon atoms $= ${x} + ${y} + ${z} + 2 = ${n}$.`,
+            `The name is bicyclo[${x}.${y}.${z}]${stem}ane.`
+          ]
+        };
+      }
+    },
+    {
+      id: "supra-dg", label: "Binding constant and ΔG°", lesson: "inter-01",
+      make() {
+        const p = R(2, 8), T = pick([278, 298, 310]), dg = -8.314 * T * p * Math.LN10 / 1000;
+        return {
+          q: `A host binds a guest with an association constant $K = 10^{${p}}$ (standard state 1 mol L$^{-1}$) at ${T} K. Calculate the standard free energy of binding. ($R = 8.314$ J K$^{-1}$ mol$^{-1}$.)`,
+          a: `$\\Delta G^\\circ = ${dg.toFixed(1)}$ kJ mol$^{-1}$`,
+          steps: [
+            `$\\Delta G^\\circ = -RT\\ln K = -8.314\\times ${T}\\times ${p}\\times 2.303$.`,
+            `$\\Delta G^\\circ = ${dg.toFixed(1)}$ kJ mol$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "nano-scherrer", label: "Scherrer crystallite size", lesson: "inter-02",
+      make() {
+        const beta = pick([0.3, 0.4, 0.5, 0.8, 1.0]), th = pick([15, 18, 20, 22, 25]), rad = beta * Math.PI / 180, D = 0.9 * 0.154 / (rad * Math.cos(th * Math.PI / 180));
+        return {
+          q: `An X-ray diffraction peak measured with radiation of wavelength 0.154 nm appears at a Bragg angle $\\theta = ${th}^\\circ$ and has a width at half height of ${beta}$^\\circ$ (in $2\\theta$). Take $K = 0.9$ and calculate the crystallite size.`,
+          a: `$D = ${D.toFixed(1)}$ nm`,
+          steps: [
+            `$\\beta = ${beta}\\times\\pi/180 = ${rad.toFixed(5)}$ rad.`,
+            `$D = K\\lambda/(\\beta\\cos\\theta) = 0.9\\times 0.154/(${rad.toFixed(5)}\\times\\cos ${th}^\\circ)$.`,
+            `$D = ${D.toFixed(1)}$ nm.`
+          ]
+        };
+      }
+    },
+    {
+      id: "env-cod", label: "Chemical oxygen demand", lesson: "inter-03",
+      make() {
+        const blank = pick([24, 25, 26]), used = R(3, 12), N = pick([0.05, 0.1, 0.25]), V = pick([20, 25, 50]), cod = used * N * 8000 / V;
+        return {
+          q: `A water sample of ${V} mL is digested with potassium dichromate. The excess dichromate needs ${blank - used} mL of ${N} N ferrous ammonium sulfate, while a blank needs ${blank} mL. Calculate the chemical oxygen demand in mg L$^{-1}$.`,
+          a: `COD = ${+cod.toFixed(1)} mg L$^{-1}$`,
+          steps: [
+            `The volume equivalent to the oxygen used is $${blank} - ${blank - used} = ${used}$ mL.`,
+            `COD $= ${used}\\times ${N}\\times 8000/${V} = ${+cod.toFixed(1)}$ mg L$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "env-bod", label: "Biochemical oxygen demand", lesson: "inter-03",
+      make() {
+        const v = pick([3, 5, 6, 10, 15]), di = pick([8, 8.5, 9]), used = pick([2, 3, 4, 5]), f = 300 / v;
+        return {
+          q: `A waste water sample of ${v} mL is diluted to 300 mL with aerated water. The dissolved oxygen is ${di} mg L$^{-1}$ at the start and ${di - used} mg L$^{-1}$ after 5 days at 20 °C. Ignore the blank correction and calculate the BOD.`,
+          a: `BOD = ${used * f} mg L$^{-1}$`,
+          steps: [
+            `Dilution factor $= 300/${v} = ${f}$.`,
+            `BOD $= (${di} - ${di - used})\\times ${f} = ${used * f}$ mg L$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "green-ae", label: "Atom economy", lesson: "inter-04",
+      make() {
+        const [text, m, r] = pick([["ethanol (46 g mol$^{-1}$) is dehydrated to ethene (28 g mol$^{-1}$)", 28, 46], ["benzaldehyde (106 g mol$^{-1}$) reacts with Ph$_3$P=CH$_2$ (276 g mol$^{-1}$) to give styrene (104 g mol$^{-1}$)", 104, 382], ["2-bromopropane (123 g mol$^{-1}$) reacts with KOH (56 g mol$^{-1}$) to give propene (42 g mol$^{-1}$)", 42, 179], ["butan-1-ol (74 g mol$^{-1}$) reacts with HBr (81 g mol$^{-1}$) to give 1-bromobutane (137 g mol$^{-1}$)", 137, 155], ["butadiene (54 g mol$^{-1}$) reacts with ethene (28 g mol$^{-1}$) to give cyclohexene (82 g mol$^{-1}$)", 82, 82]]);
+        const ae = 100 * m / r;
+        return {
+          q: `In a synthesis, ${text}. Calculate the atom economy of the reaction.`,
+          a: `${ae.toFixed(1)} %`,
+          steps: [
+            `The total molar mass of the reactants is ${r} g mol$^{-1}$.`,
+            `Atom economy $= ${m}/${r}\\times 100 = ${ae.toFixed(1)}$ %.`
+          ]
+        };
+      }
+    }
+  );
+
   // ---------- Engine ----------
   const GEN = {};
   // A few texts mark emphasis as **word** or *cis*; turn those into HTML (math such as \pi^* is left alone).

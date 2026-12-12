@@ -36,6 +36,12 @@ DATE = re.compile(r"\[\s*((?:\d{1,2}\s+)?(?:june|dec|nov|sept?|feb|july)\.?\s*[-
 
 # Keys checked by hand and found wrong: id -> (correct letter, what to tell the student)
 FIXES = {
+    "t05B028": ("b", "The book's key is wrong here. The official CSIR key (June 2016, Q36) gives (b): the chelate effect is mainly an entropy effect."),
+    "t16B029": ("b", "The book's key is wrong here. The official CSIR key (June 2016, Q47) gives (b): the two hydrogens are diastereotopic."),
+    "t13C031": ("a", "The book's key is wrong here. The official CSIR key (June 2016, Q124) gives (a): a line that splits into three starts from J = 0."),
+    "t01C029": ("d", "The book's key is wrong here. The official CSIR key (June 2016, Q139) gives (d): adding a basis function cannot raise any variational energy level."),
+    "t05C058": ("c", "The book's key is wrong here. The official CSIR key (December 2016, Q73) gives (c): the colour of this Ce(IV) complex is ligand-to-metal charge transfer, so statement C is false."),
+    "t16C020": ("b", "The book's key is wrong here. The official CSIR key (December 2016, Q102) gives (b): the official paper prints the same four options."),
     "t15B123": ("b", "The printed key says (c), but it puts benzoic acid first, and the book's own explanation "
                      "gives C > B > A, which is option (b)."),
     "t04B048": ("d", "The printed key says (b). Xenon gives away an electron to PtF6 (a base) and XeF4 accepts "
@@ -201,6 +207,7 @@ def main():
             cache[pno] = doc[pno].render(scale=SCALE).to_pil().convert("L")
         return cache[pno]
 
+    texts = {}
     bank, seen, stats = [], set(), {"nokey": 0, "dupe": 0, "tall": 0}
     for q in qs:
         k = keys.get(q["t"], {}).get((q["s"], q["n"]))
@@ -245,9 +252,13 @@ def main():
         stats["checked"] = stats.get("checked", 0) + bool(h)
         stats["doubt"] = stats.get("doubt", 0) + ("doubt" in item)
         bank.append(item)
+        texts[qid] = q["text"]
 
     data = {"topics": {str(t): names[t] for t in sorted(names)}, "q": bank}
     (OUT / "bank.js").write_text("window.MOCKBANK = " + json.dumps(data, separators=(",", ":")) + ";\n", encoding="utf-8")
+
+    # the question texts, for sorting and de-duplicating the official papers (tools/pyq/build.py)
+    (OUT / "text.json").write_text(json.dumps(texts), encoding="utf-8")
 
     print(f"{len(bank)} questions written; skipped: {stats}")
     for t in sorted(names):

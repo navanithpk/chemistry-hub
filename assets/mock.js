@@ -1,6 +1,7 @@
 // CSIR-NET Chemical Sciences mock test: paper assembly, timed exam screen, scoring and review.
 // Adapted from the physics hub.
 // Parts B and C: question images cut from the Badgujar book by tools/build_mock_bank.py (private, not in git).
+// Official CSIR papers 2015-2019 (all parts, and the past-paper mode): tools/pyq/run.py (private, not in git).
 // Part A: MOCK_APT and MOCK_GEN from mock-aptitude.js.
 // Saved in the progress file: S.mockLive (running attempt), S.mockLast, S.mockHist, S.mockSeen.
 (() => {
@@ -12,12 +13,14 @@
     partB: { name: "Part B sprint", mins: 40, parts: { B: [20, 17] } },
     partA: { name: "Part A sprint", mins: 30, parts: { A: [20, 15] } },
     unit: { name: "Unit test", parts: {} },
+    past: { name: "Past paper", mins: 180, parts: {} },
   };
   // Book topic -> hub module, and the lesson that teaches it (if there is one).
   const TOPIC = { 1: [1, "qchem-01"], 2: [3, "inorg-01"], 3: [1, "qchem-06"], 4: [3, "inorg-01"], 5: [4, "coord-01"],
     6: [4, ""], 7: [4, "coord-01"], 8: [4, "coord-02"], 9: [3, "inorg-02"], 10: [4, ""], 11: [2, "spec-01"],
     12: [2, "spec-02"], 13: [2, "spec-03"], 14: [5, "org-01"], 15: [5, ""], 16: [5, "org-02"], 17: [6, "ospec-01"],
-    18: [6, "ospec-02"], 19: [6, "ospec-02"], 20: [6, ""] };
+    18: [6, "ospec-02"], 19: [6, "ospec-02"], 20: [6, ""], 21: [1, ""] };
+  const ATTEMPT = { A: 15, B: 35, C: 25 };
   const UNITS = [1, 2, 3, 4, 5, 6];
 
   const R = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
@@ -25,10 +28,19 @@
 
   // ---------- question pool ----------
   const bank = () => window.MOCKBANK || { topics: {}, q: [] };
+  const official = () => window.MOCKOFFICIAL || { papers: {}, q: [] };
+  const topicName = (t) => (t === 21 ? "Physical chemistry" : bank().topics[t] || "");
+  function fromOfficial(q) {
+    const [mod, lesson] = q.s === "A" ? [0, ""] : TOPIC[q.t] || [1, ""];
+    return { id: q.id, sec: q.s, mod, lesson, topic: q.s === "A" ? "Official paper" : topicName(q.t), t: q.t, off: q, level: 1 };
+  }
   function pool() {
     const out = [...(window.MOCK_APT || [])].map((q) => ({ ...q, level: 1 }));
     for (const g of window.MOCK_GEN || []) out.push({ id: g.id, sec: g.sec, mod: 0, lesson: "", topic: g.topic, gen: g.make, level: 1 });
-    for (const q of bank().q) {
+    // A book question that also sits in an official paper is used once, with the official key.
+    const twins = new Set(official().q.map((q) => q.dup));
+    for (const q of official().q) out.push(fromOfficial(q));
+    for (const q of bank().q.filter((x) => !twins.has(x.id))) {
       const [mod, lesson] = TOPIC[q.t] || [1, ""];
       out.push({ id: q.id, sec: q.s, mod, lesson, topic: bank().topics[q.t] || "", t: q.t, img: q, level: 1 });
     }
@@ -46,7 +58,10 @@
   function spread(list, n) {
     const groups = new Map();
     for (const q of rank(list)) { if (!groups.has(q.t)) groups.set(q.t, []); groups.get(q.t).push(q); }
-    const size = (g) => Math.sqrt(list.filter((q) => q.t === g[0].t).length);
+    const root_n = (t) => Math.sqrt(list.filter((q) => q.t === t).length);
+    // Physical chemistry is one topic here but a large slice of the real paper, so it gets a fixed larger share.
+    const others = [...groups.keys()].filter((t) => t !== 21).reduce((sum, t) => sum + root_n(t), 0);
+    const size = (g) => (g.length && g[0].t === 21 && others ? 0.28 * others : root_n(g.length ? g[0].t : 0) || 1);
     const chosen = [], taken = new Map();
     while (chosen.length < n) {
       let best = null;
@@ -78,15 +93,21 @@
       return { ...base, img: q.id, page: q.p, opts: LETTERS.map((l) => `(${l})`), ans: LETTERS.indexOf(q.k),
         note: q.note || "", doubt: q.doubt || "", exam: q.ex || "" };
     }
+    if (item.off) {
+      const q = item.off;
+      return { ...base, img: `official/${q.id}`, qno: q.n, paper: official().papers[q.paper].name, opts: ["(1)", "(2)", "(3)", "(4)"],
+        ans: q.k[0] - 1, also: q.k.slice(1).map((k) => k - 1) };
+    }
     const g = item.gen ? { ...item, ...item.gen(R) } : item;
     const order = shuffle([0, 1, 2, 3]);
     return { ...base, q: g.q, sol: g.sol, opts: order.map((i) => g.opts[i]), ans: order.indexOf(0) };
   }
 
-  const stem = (q) => (q.img ? `<p><img class="mk-img" src="library/mock/${q.img}.webp" alt="Question from the book, page ${q.page}"></p>` : `<p>${q.q}</p>`);
+  const stem = (q) => (q.img ? `<p><img class="mk-img" src="library/mock/${q.img}.webp" alt="${q.paper ? `Question ${q.qno}, ${q.paper}` : `Question from the book, page ${q.page}`}"></p>` : `<p>${q.q}</p>`);
   const label = (q, k, o) => (q.img ? `<b>${o}</b>` : `<b>(${k + 1})</b> ${o}`);
   const solution = (q) => {
     if (!q.img) return q.sol;
+    if (q.paper) return `Official CSIR final answer key: <b>(${[q.ans, ...q.also].map((k) => k + 1).join(" or ")})</b>. ${q.paper} paper, question ${q.qno}. The key gives no worked solution.`;
     const lines = [`Printed answer key: <b>(${LETTERS[q.ans]})</b>. Badgujar, page ${q.page}${q.exam ? ` · ${q.exam}` : ""}.`];
     if (q.note) lines.push(`<b>Corrected key.</b> ${q.note}`);
     if (q.doubt) lines.push(`<b>Disputed.</b> The book's own worked solution says (${q.doubt}). Solve it yourself before trusting either.`);
@@ -98,7 +119,11 @@
     const all = pool();
     const parts = {};
     let items = [], mins = MODES[mode].mins;
-    if (mode === "unit") {
+    if (mode === "past") {
+      const mine = official().q.filter((q) => q.paper === unit).sort((a, b) => a.n - b.n).map(fromOfficial);
+      items = mine;
+      for (const s of ["A", "B", "C"]) { const n = mine.filter((q) => q.sec === s).length; parts[s] = [n, Math.min(ATTEMPT[s], n)]; }
+    } else if (mode === "unit") {
       const mine = all.filter((q) => q.mod === unit);
       items = [...spread(mine.filter((q) => q.sec === "B"), 10), ...spread(mine.filter((q) => q.sec === "C"), 10)];
       for (const s of ["B", "C"]) { const n = items.filter((q) => q.sec === s).length; if (n) parts[s] = [n, n]; }
@@ -118,6 +143,7 @@
   const S = () => HUB.S;
   const live = () => S().mockLive;
   const clock = (s) => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${h ? h + ":" : ""}${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+  const paperName = (L) => MODES[L.mode].name + (L.mode === "unit" ? `: ${modName(L.unit)}` : L.mode === "past" ? `: ${(official().papers[L.unit] || {}).name || L.unit}` : "");
   const modName = (m) => (m === 0 ? "General Aptitude" : (window.MODULES || [])[m] || "Unit " + m);
   const missing = () => (window.MOCKBANK ? "" : `<div class="hint">Parts B and C are not built on this computer yet. Put the Badgujar PDF in <code>library/</code> and run <code>python tools/build_mock_bank.py</code>.</div>`);
   const marksText = (sec) => `+${RULES[sec].pos} / −${RULES[sec].neg}`;
@@ -127,16 +153,23 @@
     const units = UNITS;
     const hist = (S().mockHist || []).slice().reverse();
     const count = pool();
+    const papers = Object.entries(official().papers);
+    const phys = official().q.filter((q) => q.t === 21).length;
+    const past = papers.length ? `<h2>Past papers</h2>
+      <p class="meta">The official CSIR paper in its own order, with the official key: 180 minutes, attempt 15 of Part A, 35 of Part B and 25 of Part C. A few questions that could not be cut cleanly from the scan are left out, so the numbering on screen can differ from the number printed on a question.</p>
+      <div class="walkctl"><select class="btn" id="mk-paper">${papers.map(([k, p]) => `<option value="${k}">${p.name} · ${p.got} of ${p.total} questions</option>`).join("")}</select><button class="btn primary" id="mk-papergo">Start past paper</button></div>`
+      : `<div class="hint">The official past papers are not built on this computer. Run <code>python tools/pyq/run.py</code>.</div>`;
     root.innerHTML = `
-      <p class="meta">Marking: Part A +2 / −0.5 · Part B +2 / −0.5 · Part C +4 / −1. Attempt limits are enforced and the clock keeps running if you close the page. Bank: ${count.filter((q) => q.sec === "B").length} Part B and ${count.filter((q) => q.sec === "C").length} Part C questions from the book, and ${count.filter((q) => q.sec === "A").length} Part A questions.</p>
+      <p class="meta">Marking: Part A +2 / −0.5 · Part B +2 / −0.5 · Part C +4 / −1. Attempt limits are enforced and the clock keeps running if you close the page. Bank: ${count.filter((q) => q.sec === "B").length} Part B and ${count.filter((q) => q.sec === "C").length} Part C questions from the book and the official papers, and ${count.filter((q) => q.sec === "A").length} Part A questions.</p>
       ${missing()}
-      <p class="meta">The book has no physical chemistry beyond quantum chemistry, group theory, spectroscopy and solid state, so these papers do not test thermodynamics, kinetics, electrochemistry, statistical mechanics or polymers. The real paper does.</p>
+      <p class="meta">${phys ? `Physical chemistry (thermodynamics, kinetics, electrochemistry and so on) comes only from the official papers: ${phys} questions. The book has none. Official questions are sorted into units automatically, so a unit label can be wrong.` : "The book has no physical chemistry beyond quantum chemistry, group theory, spectroscopy and solid state, so these papers do not test thermodynamics, kinetics, electrochemistry, statistical mechanics or polymers. The real paper does."}</p>
       <div class="grid">
         ${["full", "half", "partC", "partB", "partA"].map((k) => {
           const m = MODES[k];
           return `<button class="card mk-start" data-mode="${k}"><b>${m.name}</b><span class="st">${m.mins} min · ${Object.entries(m.parts).map(([s, [n, a]]) => `${s}: ${a} of ${n}`).join(" · ")}</span></button>`;
         }).join("")}
       </div>
+      ${past}
       <h2>Unit test</h2>
       <p class="meta">Up to 10 Part B and 10 Part C questions from one unit, least-seen first.</p>
       <div class="walkctl"><select class="btn" id="mk-unit">${units.map((u) => `<option value="${u}">${u} · ${modName(u)}</option>`).join("")}</select><button class="btn primary" id="mk-unitgo">Start unit test</button></div>
@@ -144,6 +177,8 @@
       ${hist.length ? `<h2>History</h2><table><tr><th>Date</th><th>Paper</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Time used</th></tr>${hist.map((h) => `<tr><td>${h.date}</td><td>${h.name}</td><td>${h.score} / ${h.max}</td><td>${h.right}</td><td>${h.wrong}</td><td>${clock(h.secs)}</td></tr>`).join("")}</table>` : ""}`;
     root.querySelectorAll(".mk-start").forEach((b) => (b.onclick = () => start(b.dataset.mode)));
     root.querySelector("#mk-unitgo").onclick = () => start("unit", +root.querySelector("#mk-unit").value);
+    const pg = root.querySelector("#mk-papergo");
+    if (pg) pg.onclick = () => start("past", root.querySelector("#mk-paper").value);
     const rv = root.querySelector("#mk-review");
     if (rv) rv.onclick = () => results(S().mockLast);
     HUB.math(root);
@@ -245,6 +280,8 @@
     };
   }
 
+  const correct = (q, p) => p === q.ans || (q.also || []).includes(p);
+
   function score(L) {
     const r = { score: 0, max: 0, right: 0, wrong: 0, lost: 0, bySec: {}, byMod: {} };
     for (const [s, [, max]] of Object.entries(L.parts)) { r.max += max * RULES[s].pos; r.bySec[s] = { score: 0, right: 0, wrong: 0 }; }
@@ -252,7 +289,7 @@
       const p = L.picks[i], m = (r.byMod[q.mod] = r.byMod[q.mod] || { right: 0, wrong: 0, total: 0 });
       m.total++;
       if (p === undefined) return;
-      const ok = p === q.ans, d = ok ? RULES[q.sec].pos : -RULES[q.sec].neg;
+      const ok = correct(q, p), d = ok ? RULES[q.sec].pos : -RULES[q.sec].neg;
       r.score += d; r.bySec[q.sec].score += d;
       if (ok) { r.right++; m.right++; r.bySec[q.sec].right++; }
       else { r.wrong++; m.wrong++; r.lost += RULES[q.sec].neg; r.bySec[q.sec].wrong++; }
@@ -266,7 +303,7 @@
     bankTime(); shownAt = 0; clearInterval(tick);
     const r = score(L);
     const done = { ...L, result: r, date: HUB.today(), secs: Math.min(L.mins * 60, Math.round((Date.now() - L.startedAt) / 1000)), errors: {} };
-    done.name = MODES[L.mode].name + (L.mode === "unit" ? `: ${modName(L.unit)}` : "");
+    done.name = paperName(L);
     S().mockLast = done;
     S().mockHist = [...(S().mockHist || []), { date: done.date, name: done.name, score: +r.score.toFixed(3), max: r.max, right: r.right, wrong: r.wrong, secs: done.secs, byMod: r.byMod }].slice(-40);
     delete S().mockLive;
@@ -277,7 +314,7 @@
 
   function results(d, filter = "all") {
     const r = d.result;
-    const state = (i) => (d.picks[i] === undefined ? "skip" : d.picks[i] === d.qs[i].ans ? "right" : "wrong");
+    const state = (i) => (d.picks[i] === undefined ? "skip" : correct(d.qs[i], d.picks[i]) ? "right" : "wrong");
     const show = d.qs.map((q, i) => i).filter((i) => filter === "all" || (filter === "marked" ? d.marks[i] : state(i) === filter));
     const file = (id) => ((window.LESSONS || []).find((l) => l.id === id) || {}).file;
     const KINDS = ["Concept gap", "Sign or algebra slip", "Misread question", "Time pressure", "Guess", "The printed key looks wrong"];
@@ -291,7 +328,7 @@
         const q = d.qs[i], st = state(i);
         const got = st === "skip" ? "not answered" : st === "right" ? `+${RULES[q.sec].pos}` : `−${RULES[q.sec].neg}`;
         return `<div class="q"><div class="meta"><b>Q${i + 1}</b> · Part ${q.sec} · ${modName(q.mod)} · ${q.topic} · ${got} · ${clock(d.times[i] || 0)}</div>${stem(q)}
-          ${q.opts.map((o, k) => `<div class="mk-opt ${k === q.ans ? "ok" : d.picks[i] === k ? "bad" : ""}">${label(q, k, o)}${d.picks[i] === k ? " <i>(your answer)</i>" : ""}</div>`).join("")}
+          ${q.opts.map((o, k) => `<div class="mk-opt ${correct(q, k) ? "ok" : d.picks[i] === k ? "bad" : ""}">${label(q, k, o)}${d.picks[i] === k ? " <i>(your answer)</i>" : ""}</div>`).join("")}
           <details ${st === "wrong" ? "open" : ""}><summary>Solution</summary><div class="ans">${solution(q)}</div></details>
           ${st === "wrong" ? `<label class="meta">Type of mistake: <select class="btn" data-err="${i}"><option value="">choose…</option>${KINDS.map((k) => `<option ${d.errors[i] === k ? "selected" : ""}>${k}</option>`).join("")}</select></label>` : ""}
           ${file(q.lesson) ? `<div class="meta"><a href="${file(q.lesson)}">Open the related lesson</a></div>` : ""}</div>`;

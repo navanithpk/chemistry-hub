@@ -21,8 +21,13 @@ window.LESSONS = [
   { id: "spec-03", module: 2, n: "03", title: "Rotational, vibrational & Raman spectroscopy", file: "spectroscopy/03-molecular-spectroscopy.html", ready: true },
   { id: "inorg-01", module: 3, n: "01", title: "VSEPR, s- & p-block elements", file: "main-group/01-vsepr-main-group.html", ready: true },
   { id: "inorg-02", module: 3, n: "02", title: "Boranes, Wade's rules, silicates & clusters", file: "main-group/02-boranes-clusters.html", ready: true },
+  { id: "inorg-03", module: 3, n: "03", title: "Periodicity, acids & bases, solvents & allotropes", file: "main-group/03-periodicity-acids-bases.html", ready: true },
   { id: "coord-01", module: 4, n: "01", title: "CFT, LFT, term symbols & electronic spectra", file: "coordination/01-cft-term-symbols.html", ready: true },
   { id: "coord-02", module: 4, n: "02", title: "Organometallic chemistry & catalysis", file: "coordination/02-organometallics.html", ready: true },
+  { id: "coord-03", module: 4, n: "03", title: "Lanthanides & actinides", file: "coordination/03-lanthanides-actinides.html", ready: true },
+  { id: "coord-04", module: 4, n: "04", title: "Inorganic reaction mechanisms", file: "coordination/04-reaction-mechanisms.html", ready: true },
+  { id: "coord-05", module: 4, n: "05", title: "Bioinorganic: oxygen, electrons & photosynthesis", file: "coordination/05-bioinorganic-oxygen-electrons.html", ready: true },
+  { id: "coord-06", module: 4, n: "06", title: "Bioinorganic: enzymes, nitrogen fixation & medicine", file: "coordination/06-bioinorganic-enzymes-medicine.html", ready: true },
   { id: "org-01", module: 5, n: "01", title: "Aromaticity & reactive intermediates", file: "organic/01-aromaticity-intermediates.html", ready: true },
   { id: "org-02", module: 5, n: "02", title: "Stereochemistry & conformational analysis", file: "organic/02-stereochemistry.html", ready: true },
   { id: "org-03", module: 5, n: "03", title: "Substitution, elimination & addition", file: "organic/03-substitution-elimination-addition.html", ready: true },
@@ -45,7 +50,12 @@ window.LESSONS = [
   { id: "phys-04", module: 8, n: "04", title: "Electrochemistry", file: "physical/04-electrochemistry.html", ready: true },
   { id: "phys-05", module: 8, n: "05", title: "Polymer chemistry", file: "physical/05-polymers.html", ready: true },
   { id: "phys-06", module: 8, n: "06", title: "Surface chemistry & colloids", file: "physical/06-surfaces-colloids.html", ready: true },
-  { id: "phys-07", module: 8, n: "07", title: "Data analysis: errors, statistics & least squares", file: "physical/07-data-analysis.html", ready: true }
+  { id: "phys-07", module: 8, n: "07", title: "Data analysis: errors, statistics & least squares", file: "physical/07-data-analysis.html", ready: true },
+  { id: "anal-01", module: 9, n: "01", title: "Separation methods", file: "analytical/01-separation.html", ready: true },
+  { id: "anal-02", module: 9, n: "02", title: "Electro-, thermo- & spectroanalytical methods", file: "analytical/02-electro-thermal-spectroscopic.html", ready: true },
+  { id: "anal-03", module: 9, n: "03", title: "Characterisation: vibrations, UV-vis, mass, electrons & microscopy", file: "analytical/03-characterisation-vibrational-electronic-mass.html", ready: true },
+  { id: "anal-04", module: 9, n: "04", title: "Characterisation: NMR, EPR, Mössbauer & NQR", file: "analytical/04-characterisation-spin-resonance.html", ready: true },
+  { id: "anal-05", module: 9, n: "05", title: "Nuclear chemistry & radioanalysis", file: "analytical/05-nuclear-chemistry.html", ready: true },
 ];
 window.MODULES = [
   "Mathematical Methods",
@@ -56,5 +66,6 @@ window.MODULES = [
   "Organic Mechanisms, Reagents & Stereochemistry",
   "Organic Spec, Pericyclic, Photo & Heterocycles",
   "Higher Secondary Foundations (JEE / NCERT)",
-  "Physical Chemistry"
+  "Physical Chemistry",
+  "Analytical, Characterisation & Nuclear"
 ];

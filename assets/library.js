@@ -52,6 +52,52 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "inorg-03": {
+      3: [{ book: "jd_lee", where: "§2.3 Periodic trends in properties", pages: [35, 42] }],
+      4: [{ book: "huheey", where: "Ch. 18 The inert pair effect", pages: [878, 879] }],
+      5: [{ book: "jd_lee", where: "§10.16 Allotropy of carbon-group elements", pages: [413, 415] },
+           { book: "jd_lee", where: "§10.47 Allotropy of the chalcogens", pages: [484, 486] }],
+      6: [{ book: "miessler", where: "§6-3 Hard and soft acids and bases", pages: [179, 188] },
+           { book: "huheey", where: "Ch. 9 Hard and soft acids and bases", pages: [344, 351] }],
+      7: [{ book: "miessler", where: "§6-2 Solvent system concept", pages: [167, 170] },
+           { book: "huheey", where: "Ch. 10 Chemistry in nonaqueous solvents", pages: [359, 366] }]
+    },
+    "coord-03": {
+      3: [{ book: "jd_lee", where: "§12.1 Lanthanoids", pages: [585, 588] }],
+      4: [{ book: "huheey", where: "Ch. 14 The f-block: differences between 4f and 5f, spectra", pages: [604, 610] }],
+      7: [{ book: "jd_lee", where: "§12.2–12.3 Actinoids and comparison", pages: [588, 592] },
+           { book: "huheey", where: "Ch. 15 Uranocene", pages: [685, 686] }]
+    },
+    "coord-04": {
+      3: [{ book: "miessler", where: "§12-2 Substitution reactions", pages: [415, 420] }],
+      4: [{ book: "miessler", where: "§12-7 The trans effect", pages: [437, 441] },
+           { book: "huheey", where: "Ch. 13 The trans effect", pages: [543, 543] }],
+      5: [{ book: "miessler", where: "§12-8 Oxidation–reduction reactions", pages: [445, 448] }],
+      6: [{ book: "huheey", where: "Ch. 13 Mechanisms of redox reactions", pages: [557, 565] }]
+    },
+    "coord-05": {
+      3: [{ book: "miessler", where: "§16-1 Porphyrins: haemoglobin and myoglobin", pages: [597, 602] },
+           { book: "huheey", where: "Ch. 19 Metalloporphyrins and respiration", pages: [893, 899] }],
+      4: [{ book: "huheey", where: "Ch. 19 Dioxygen binding, transport and utilisation", pages: [905, 910] }],
+      6: [{ book: "huheey", where: "Ch. 19 Electron transfer and photosynthesis", pages: [911, 918] }]
+    },
+    "coord-06": {
+      3: [{ book: "miessler", where: "§16-3 Zinc and copper enzymes", pages: [607, 610] },
+           { book: "huheey", where: "Ch. 19 Enzymes", pages: [925, 929] }],
+      6: [{ book: "miessler", where: "§16-4 Nitrogen fixation", pages: [611, 615] },
+           { book: "huheey", where: "Ch. 19 In vivo nitrogen fixation", pages: [934, 938] }],
+      7: [{ book: "miessler", where: "§16-6 Medicinal compounds: cisplatin", pages: [618, 620] }]
+    },
+    "anal-03": {
+      3: [{ book: "banwell_full", where: "§4.3 Raman activity and mutual exclusion", pages: [108, 113] }],
+      6: [{ book: "banwell_full", where: "§6.5 Photoelectron spectroscopy", pages: [195, 199] },
+           { book: "banwell_full", where: "§8.2 Surface electron spectroscopies", pages: [268, 272] }]
+    },
+    "anal-04": {
+      3: [{ book: "banwell_full", where: "§7.2 NMR: shift and coupling", pages: [214, 227] }],
+      4: [{ book: "banwell_full", where: "§7.5 Electron spin resonance", pages: [245, 251] }],
+      5: [{ book: "banwell_full", where: "Ch. 9 Mössbauer spectroscopy", pages: [283, 290] }]
+    },
     "org-03": {
       3: [{ book: "sykes", where: "§4.1–4.3 Kinetics, solvent and structure in substitution", pages: [77, 87] }],
       4: [{ book: "sykes", where: "§4.5 Entering and leaving groups", pages: [96, 99] }],

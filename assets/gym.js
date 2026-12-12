@@ -2771,6 +2771,113 @@
     }
   );
 
+  LIST.push(
+    {
+      id: "coord-ln-moment", label: "Lanthanide magnetic moment", lesson: "coord-03",
+      make() {
+        const [ion, n, S, Lq, J, sym] = pick([["Ce", 1, 0.5, 3, 2.5, "f^1"], ["Pr", 2, 1, 5, 4, "f^2"], ["Nd", 3, 1.5, 6, 4.5, "f^3"], ["Gd", 7, 3.5, 0, 3.5, "f^7"], ["Tb", 8, 3, 3, 6, "f^8"], ["Dy", 9, 2.5, 5, 7.5, "f^9"], ["Ho", 10, 2, 6, 8, "f^{10}"], ["Er", 11, 1.5, 6, 7.5, "f^{11}"], ["Tm", 12, 1, 5, 6, "f^{12}"], ["Yb", 13, 0.5, 3, 3.5, "f^{13}"]]);
+        const g = 1 + (J * (J + 1) + S * (S + 1) - Lq * (Lq + 1)) / (2 * J * (J + 1)), mu = g * Math.sqrt(J * (J + 1));
+        return {
+          q: `The ${ion}³⁺ ion has the configuration $${sym}$, with $S = ${S}$, $L = ${Lq}$ and $J = ${J}$ in its ground state. Calculate its magnetic moment in Bohr magnetons using the spin-orbit coupled formula.`,
+          a: `$\\mu = ${mu.toFixed(2)}$ BM`,
+          steps: [
+            `$g_J = 1 + [J(J+1)+S(S+1)-L(L+1)]/2J(J+1) = ${g.toFixed(3)}$.`,
+            `$\\mu = g_J\\sqrt{J(J+1)} = ${g.toFixed(3)}\\times\\sqrt{${J * (J + 1)}} = ${mu.toFixed(2)}$ BM.`
+          ]
+        };
+      }
+    },
+    {
+      id: "coord-marcus", label: "Marcus cross relation", lesson: "coord-04",
+      make() {
+        const a = R(1, 4), c = R(1, 4), d = 2 * R(2, 4) - ((a + c) % 2), e = (a + c + d) / 2;
+        return {
+          q: `The self-exchange rate constants of two redox couples are $k_{11} = 10^{${a}}$ and $k_{22} = 10^{${c}}$ M$^{-1}$s$^{-1}$, and the equilibrium constant of the cross reaction is $K_{12} = 10^{${d}}$. Take $f = 1$. Calculate the rate constant of the outer-sphere cross reaction.`,
+          a: `$k_{12} = 10^{${e}}$ M$^{-1}$s$^{-1}$`,
+          steps: [
+            `$k_{12} = \\sqrt{k_{11}k_{22}K_{12}f}$.`,
+            `$k_{11}k_{22}K_{12} = 10^{${a}+${c}+${d}} = 10^{${a + c + d}}$.`,
+            `$k_{12} = 10^{${e}}$ M$^{-1}$s$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "anal-extract", label: "Repeated solvent extraction", lesson: "anal-01",
+      make() {
+        const D = pick([3, 4, 9, 19]), n = R(2, 3), left = (1 / (1 + D)) ** n;
+        return {
+          q: `A solute has a distribution ratio $D = ${D}$ between an organic solvent and water. An aqueous solution of 100 mL is extracted ${n} times, each time with 100 mL of fresh solvent. Calculate the percentage of solute that is extracted.`,
+          a: `${(100 * (1 - left)).toFixed(2)} %`,
+          steps: [
+            `The fraction left after one extraction is $100/(100 + ${D}\\times 100) = 1/${D + 1}$.`,
+            `After ${n} extractions: $(1/${D + 1})^{${n}} = ${left.toPrecision(3)}$.`,
+            `Extracted $= (1 - ${left.toPrecision(3)})\\times 100 = ${(100 * (1 - left)).toFixed(2)}$ %.`
+          ]
+        };
+      }
+    },
+    {
+      id: "anal-plates", label: "Plate number and plate height", lesson: "anal-01",
+      make() {
+        const w = pick([0.2, 0.25, 0.4, 0.5]), r = pick([10, 20, 25, 30]), t = +(w * r).toFixed(2), len = pick([1, 2, 3]), N = 16 * r * r;
+        return {
+          q: `A chromatographic peak has a retention time of ${t} min and a width at the base of ${w} min on a column of length ${len} m. Calculate the number of theoretical plates and the plate height.`,
+          a: `$N = ${N}$ and $H = ${(1000 * len / N).toFixed(3)}$ mm`,
+          steps: [
+            `$N = 16(t_R/w)^2 = 16\\times(${t}/${w})^2 = ${N}$.`,
+            `$H = L/N = ${1000 * len}\\ \\text{mm}/${N} = ${(1000 * len / N).toFixed(3)}$ mm.`
+          ]
+        };
+      }
+    },
+    {
+      id: "anal-faraday", label: "Coulometry", lesson: "anal-02",
+      make() {
+        const [el, M, z] = pick([["silver", 107.9, 1], ["copper", 63.5, 2], ["nickel", 58.7, 2], ["cadmium", 112.4, 2]]);
+        const I = pick([0.2, 0.5, 1, 2]), t = 193 * R(1, 8), Q = I * t, m = Q * M / (z * 96485);
+        return {
+          q: `A current of ${I} A is passed for ${t} s through a solution, and ${el} (molar mass ${M} g mol$^{-1}$, $n = ${z}$) is deposited with 100 % current efficiency. Calculate the mass deposited. ($F = 96485$ C mol$^{-1}$.)`,
+          a: `$m = ${m.toPrecision(3)}$ g`,
+          steps: [
+            `$Q = It = ${I}\\times ${t} = ${Q.toFixed(1)}$ C.`,
+            `$m = QM/nF = ${Q.toFixed(1)}\\times ${M}/(${z}\\times 96485) = ${m.toPrecision(3)}$ g.`
+          ]
+        };
+      }
+    },
+    {
+      id: "anal-epr", label: "EPR hyperfine lines", lesson: "anal-04",
+      make() {
+        const [m, Im] = pick([["⁶³Cu", 1.5], ["⁵¹V", 3.5], ["⁵⁵Mn", 2.5], ["⁵⁹Co", 3.5]]), n = R(1, 4), [x, Ix] = pick([["¹⁴N", 1], ["¹H", 0.5], ["¹⁹F", 0.5]]);
+        const a = 2 * Im + 1, b = 2 * n * Ix + 1;
+        return {
+          q: `The unpaired electron of a complex couples to one ${m} nucleus ($I = ${Im}$) and to ${n} equivalent ${x} nuclei ($I = ${Ix}$). All the couplings are resolved and no lines overlap. How many hyperfine lines appear in the EPR spectrum?`,
+          a: `${a * b} lines`,
+          steps: [
+            `From the metal: $2I + 1 = ${a}$.`,
+            `From the ${n} equivalent ligand nuclei: $2nI + 1 = ${b}$.`,
+            `Total $= ${a}\\times ${b} = ${a * b}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "anal-decay", label: "Radioactive decay", lesson: "anal-05",
+      make() {
+        const T = pick([2, 5, 6, 8, 12]), n = R(2, 5), A0 = pick([3, 5, 10, 25]) * 2 ** n * 10;
+        return {
+          q: `A radioactive source has an activity of ${A0} Bq and a half-life of ${T} hours. Calculate its activity after ${n * T} hours.`,
+          a: `${A0 / 2 ** n} Bq`,
+          steps: [
+            `The number of half-lives is $${n * T}/${T} = ${n}$.`,
+            `$A = ${A0}/2^{${n}} = ${A0 / 2 ** n}$ Bq.`
+          ]
+        };
+      }
+    }
+  );
+
   // ---------- Engine ----------
   const GEN = {};
   // A few texts mark emphasis as **word** or *cis*; turn those into HTML (math such as \pi^* is left alone).

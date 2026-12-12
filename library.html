@@ -49,14 +49,15 @@
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const MODS = ["Exam Practice", ...(window.MODULES || [])];
+  // The last entry is a shelf only: physical chemistry books that have no lesson module yet.
+  const MODS = ["Exam Practice", ...(window.MODULES || []), "Physical Chemistry"];
   const LV = { start: ["Start here", "g"], alt: ["Alternative", "y"], ref: ["Reference", "r"] };
   const B = LIBRARY.books;
   let html = "";
   for (let m = 0; m < MODS.length; m++) {
     const list = Object.entries(B).filter(([, b]) => b.module === m);
     if (!list.length) continue;
-    html += `<h3>${m === 0 ? "Exam Practice" : `${m - 1} · ${MODS[m]}`}</h3><div class="grid">` + list.map(([k, b]) => `
+    html += `<h3>${m === 0 || m === MODS.length - 1 ? MODS[m] : `${m - 1} · ${MODS[m]}`}</h3><div class="grid">` + list.map(([k, b]) => `
       <div class="card"><span class="tier ${LV[b.level][1]}">${LV[b.level][0]}</span>
         <b>${b.title}</b><span style="color:var(--muted)">${b.author}</span>
         <p style="margin:.5rem 0">${b.why}</p>${b.note ? `<p style="margin:.3rem 0;color:var(${b.note.startsWith("⚠️") ? "--warm" : "--muted"})">${b.note}</p>` : ""}

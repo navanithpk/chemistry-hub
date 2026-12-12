@@ -25,10 +25,19 @@ window.LIBRARY = {
     clayden: { module: 6, title: "Organic Chemistry", author: "Clayden, Greeves & Warren", level: "start", why: "The best explanation of organic mechanisms for a chemist rebuilding from the ground up.", file: "clayden.djvu", have: true, edition: "1st edition (DjVu)", note: "The full book is a DjVu file: open it with a DjVu viewer. Page links appear in lessons once a reading has page numbers." },
     sykes: { module: 6, title: "A Guidebook to Mechanism in Organic Chemistry", author: "Peter Sykes", level: "alt", why: "Short, direct mechanism chapters: carbocations, substitution/NGP, elimination, symmetry-controlled reactions and Hammett LFER.", file: "sykes.pdf", have: true, offset: 6, edition: "6th edition" },
     carruthers: { module: 6, title: "Modern Methods of Organic Synthesis", author: "W. Carruthers & I. Coldham", level: "ref", why: "Reagents, stereoselective reactions, carbenes, pericyclic reactions and synthetic methods at Part C depth.", file: "carruthers.pdf", have: true, offset: 14, edition: "4th edition" },
-    nasipuri: { module: 6, title: "Stereochemistry of Organic Compounds", author: "D. Nasipuri", level: "start", why: "The standard stereochemistry text for Indian MSc courses.", file: "nasipuri.pdf", have: false, edition: "2nd edition", note: "⚠️ The file nasipuri.pdf in the library folder is empty (0 bytes). Please copy the book in again." },
+    nasipuri: { module: 6, title: "Stereochemistry of Organic Compounds", author: "D. Nasipuri", level: "start", why: "The standard stereochemistry text for Indian MSc courses.", file: "nasipuri.pdf", have: true, offset: 21, edition: "4th edition (New Academic Science, 2013)" },
+    warren_wyatt: { module: 6, title: "Organic Synthesis: The Disconnection Approach", author: "Stuart Warren & Paul Wyatt", level: "start", why: "Retrosynthesis, synthons and protecting groups, one short chapter at a time.", file: "warren-wyatt.djvu", have: true, offsets: [[1, 7], [17, 6], [61, 5], [83, 4], [93, 3], [115, 2], [129, 1], [151, 0], [161, -1], [178, -3], [200, -5], [217, -6], [229, -7], [246, -9], [261, -10], [279, -11], [289, -12], [301, -13]], edition: "2nd edition (DjVu)", note: "No lesson on retrosynthesis yet, so no lesson step links to this book." },
     // 7 · Organic Spectroscopy, Pericyclic, Photo & Heterocycles
     silverstein: { module: 7, title: "Spectrometric Identification of Organic Compounds", author: "Silverstein, Webster & Kiemle", level: "start", why: "IR and mass-spectral interpretation with data tables and problems.", file: "silverstein.djvu", have: true, offset: 11, edition: "6th edition (DjVu)", note: "⚠️ This scan contains Chapters 1–3 only (Mass Spectrometry and IR, pp. 1–119); use Atkins Physical Chemistry Ch. 15 for NMR." },
-    singh_pericyclic: { module: 7, title: "Photochemistry and Pericyclic Reactions", author: "J. Singh & J. Singh", level: "start", why: "Woodward-Hoffmann rules and photochemistry in the form CSIR tests them.", file: "singh-pericyclic.pdf", have: true, offset: 15, edition: "3rd edition" }
+    singh_pericyclic: { module: 7, title: "Photochemistry and Pericyclic Reactions", author: "J. Singh & J. Singh", level: "start", why: "Woodward-Hoffmann rules and photochemistry in the form CSIR tests them.", file: "singh-pericyclic.pdf", have: true, offset: 15, edition: "3rd edition" },
+    joule_mills: { module: 7, title: "Heterocyclic Chemistry", author: "J. A. Joule & K. Mills", level: "start", why: "Why each heterocycle reacts where it does, and how it is made.", file: "joule-mills.pdf", have: true, offset: 20, edition: "4th edition" },
+    finar_2: { module: 7, title: "Organic Chemistry, Volume 2: Stereochemistry and the Chemistry of Natural Products", author: "I. L. Finar", level: "ref", why: "Carbohydrates, amino acids, proteins, nucleic acids, terpenes, steroids and alkaloids.", file: "finar-vol2.pdf", have: true, offset: 16, edition: "4th edition (scan)" },
+    // Physical chemistry (module 9 = the extra heading in library.html; no lessons of its own yet)
+    mcquarrie_simon: { module: 9, title: "Physical Chemistry: A Molecular Approach", author: "D. A. McQuarrie & J. D. Simon", level: "start", why: "Thermodynamics, group theory, spectroscopy and kinetics built up from quantum mechanics.", file: "mcquarrie-simon.pdf", have: true, offset: 24, edition: "1st edition (1997)" },
+    laidler: { module: 9, title: "Chemical Kinetics", author: "Keith J. Laidler", level: "start", why: "Rate laws, theories of rates, surface, chain, photochemical and enzyme reactions.", file: "laidler.pdf", have: true, offsets: [[1, 13], [54, 11], [244, 9]], edition: "Scan (no text layer)", note: "No kinetics lesson yet. Open the book from this page." },
+    glasstone: { module: 9, title: "An Introduction to Electrochemistry", author: "Samuel Glasstone", level: "start", why: "Conductance, transport numbers, activity, cells, electrode potentials, overvoltage.", file: "glasstone.pdf", have: true, offset: 14, edition: "1942 text (scan)", note: "No electrochemistry lesson yet. Open the book from this page." },
+    mcquarrie_statmech: { module: 9, title: "Statistical Mechanics", author: "Donald A. McQuarrie", level: "ref", why: "Ensembles, partition functions, quantum statistics, crystals and gases.", file: "mcquarrie-statmech.pdf", have: true, offsets: [[1, 17], [593, 16], [631, 15]], edition: "Harper & Row, 1976", note: "No statistical mechanics lesson yet. Open the book from this page." },
+    gowariker: { module: 9, title: "Polymer Science", author: "V. R. Gowariker, N. V. Viswanathan & J. Sreedhar", level: "start", why: "Polymerisation chemistry and kinetics, molecular weights, glass transition and solutions.", file: "gowariker.pdf", have: true, offsets: [[1, 8], [251, 4], [304, -33], [371, -34]], edition: "1986", note: "⚠️ This scan is a partial preview: a number of pages are missing, mostly in the later chapters." }
   },
 
   // Free and legal resources.
@@ -133,17 +142,23 @@ window.LIBRARY = {
     },
     "spec-01": {
       3:  [{ book: "miessler", where: "§4-1 Symmetry elements and operations", pages: [76, 82] },
-           { book: "levine", where: "§12.1 Symmetry elements and operations", pages: [269, 275] }],
-      4:  [{ book: "levine", where: "§12.2 Products of symmetry operations", pages: [275, 277] }],
+           { book: "mcquarrie_simon", where: "§12-2 Symmetry operations and elements", pages: [455, 460] },
+{ book: "levine", where: "§12.1 Symmetry elements and operations", pages: [269, 275] }],
+      4:  [{ book: "levine", where: "§12.2 Products of symmetry operations", pages: [275, 277] },
+           { book: "mcquarrie_simon", where: "§12-3 Symmetry operations form a group", pages: [460, 464] }],
       5:  [{ book: "miessler", where: "§4-2 Point groups, with the flow chart for assigning them", pages: [82, 92] },
            { book: "levine", where: "§12.5 Symmetry point groups", pages: [279, 289] },
            { book: "cotton", where: "Ch. 3 Point group assignment solutions", pages: [10, 12] }],
-      6:  [{ book: "atkins_qm", where: "§5.8-5.10 Characters, classes and irreducible representations", pages: [138, 146] }],
-      7:  [{ book: "miessler", where: "§4-3 Properties and representations of groups; character tables", pages: [92, 102] }],
+      6:  [{ book: "atkins_qm", where: "§5.8-5.10 Characters, classes and irreducible representations", pages: [138, 146] },
+           { book: "mcquarrie_simon", where: "§12-4 and 12-5 Matrix representations and the C₃ᵥ group", pages: [464, 471] }],
+      7:  [{ book: "miessler", where: "§4-3 Properties and representations of groups; character tables", pages: [92, 102] },
+           { book: "mcquarrie_simon", where: "§12-6 Character tables", pages: [471, 474] }],
       8:  [{ book: "atkins_qm", where: "§5.11 The reduction of representations", pages: [146, 147] },
            { book: "miessler", where: "§4-4 Reducible representations in examples and applications", pages: [103, 109] },
-           { book: "cotton", where: "Ch. 6 Reducible representation worked solutions", pages: [21, 25] }],
-      9:  [{ book: "atkins_qm", where: "§5.14-5.16 Direct products and vanishing integrals", pages: [152, 158] }],
+           { book: "cotton", where: "Ch. 6 Reducible representation worked solutions", pages: [21, 25] },
+           { book: "mcquarrie_simon", where: "§12-7 Character relations and reducing a representation", pages: [474, 480] }],
+      9:  [{ book: "atkins_qm", where: "§5.14-5.16 Direct products and vanishing integrals", pages: [152, 158] },
+           { book: "mcquarrie_simon", where: "§12-8 Which integrals vanish by symmetry", pages: [480, 484] }],
       10: [{ book: "miessler", where: "§4-4-2 Molecular vibrations: counting IR and Raman active modes", pages: [103, 109] }],
       12: [{ book: "levine", where: "§12.3-12.4 Symmetry, dipole moments and optical activity", pages: [277, 279] },
            { book: "miessler", where: "§4-4-1 Chirality", pages: [102, 103] }],
@@ -153,12 +168,17 @@ window.LIBRARY = {
     "spec-03": {
       3: [{ book: "banwell", where: "§1.3 & §1.7 Spectral regions, intensities & line broadening", pages: [6, 11] },
            { book: "banwell", where: "§1.7 Linewidths (natural, Doppler, collision broadening)", pages: [22, 25] },
-           { book: "atkins_pc", where: "§13.2–13.3 Intensities & spectral linewidths", pages: [432, 439] }],
+           { book: "atkins_pc", where: "§13.2–13.3 Intensities & spectral linewidths", pages: [432, 439] },
+           { book: "mcquarrie_simon", where: "§13-1 Regions of the electromagnetic spectrum", pages: [495, 497] }],
+      5: [{ book: "mcquarrie_simon", where: "§13-4 Spacing of pure rotational lines (distortion)", pages: [503, 504] }],
+      7: [{ book: "mcquarrie_simon", where: "§13-2 and 13-3 Vibration–rotation bands", pages: [497, 503] }],
+      9: [{ book: "mcquarrie_simon", where: "§13-9 Normal modes of polyatomic molecules", pages: [518, 521] }],
       4: [{ book: "banwell", where: "§2.2–2.3 Rotational spectra of rigid & non-rigid diatomics", pages: [42, 58] },
            { book: "atkins_pc", where: "§13.4–13.6 Pure rotation spectra & selection rules", pages: [441, 448] },
            { book: "badgujar", where: "Topic 13 PYQs: rotational spectroscopy", pages: [286, 290] }],
       6: [{ book: "banwell", where: "§3.1–3.2 Vibrating diatomic, anharmonicity & P/R branches", pages: [72, 85] },
            { book: "atkins_pc", where: "§13.9–13.12 Molecular vibrations, Morse anharmonicity & P/R branches", pages: [452, 458] },
+           { book: "mcquarrie_simon", where: "§13-5 Overtones and anharmonicity", pages: [504, 507] },
            { book: "badgujar", where: "Topic 13 PYQs: vibrational & rovibrational spectroscopy", pages: [291, 296] }],
       8: [{ book: "banwell", where: "§4.1–4.3 Pure rotational & vibrational Raman spectra", pages: [124, 141] },
            { book: "banwell", where: "§4.5 Structure determination & mutual exclusion rule", pages: [148, 151] },
@@ -212,6 +232,7 @@ window.LIBRARY = {
     },
     "org-01": {
       3: [{ book: "badgujar", where: "Topic 14 PYQs: Hückel, Möbius & homoaromaticity", pages: [316, 321] }],
+      5: [{ book: "joule_mills", where: "§2.1–2.3 Electrophilic and nucleophilic substitution on heteroaromatics", pages: [16, 22] }],
       6: [{ book: "sykes", where: "Ch. 5 Carbocations, non-classical ions & rearrangements", pages: [101, 114] },
            { book: "sykes", where: "Ch. 13 Linear free energy relationships (Hammett ρσ)", pages: [358, 365] },
            { book: "badgujar", where: "Topic 15 PYQs: Hammett equation & NGP", pages: [525, 530] }],
@@ -219,10 +240,16 @@ window.LIBRARY = {
            { book: "badgujar", where: "Topic 15 PYQs: reactive intermediates & carbenes", pages: [325, 330] }]
     },
     "org-02": {
-      3: [{ book: "badgujar", where: "Topic 16 PYQs: stereochemistry, topicity & conformational analysis", pages: [586, 593] }],
-      4: [{ book: "nasipuri", where: "Ch. 1–4 Symmetry, topicity, axial & planar chirality" }],
-      8: [{ book: "sykes", where: "§4.4.6 Stereochemistry of neighbouring group participation", pages: [93, 98] }],
-      9: [{ book: "clayden", where: "Ch. 33 Diastereoselectivity: Felkin–Anh & Cram chelation" },
+      3: [{ book: "nasipuri", where: "§4.3–4.4 CIP configurational nomenclature, E and Z", pages: [46, 56] },
+          { book: "badgujar", where: "Topic 16 PYQs: stereochemistry, topicity & conformational analysis", pages: [586, 593] }],
+      4: [{ book: "nasipuri", where: "§5.2–5.5 Axial chirality: allenes, spiranes and biphenyls", pages: [70, 80] }],
+      5: [{ book: "nasipuri", where: "§6.1–6.3 Topicity and prochirality", pages: [102, 115] }],
+      6: [{ book: "nasipuri", where: "§9.5 Conformations of acyclic molecules", pages: [212, 219] }],
+      7: [{ book: "nasipuri", where: "§10.2–10.4 Conformations of cyclohexanes", pages: [230, 251] }],
+      8: [{ book: "nasipuri", where: "§12.4 Conformation, reactivity and mechanism in rings", pages: [333, 340] },
+          { book: "sykes", where: "§4.4.6 Stereochemistry of neighbouring group participation", pages: [93, 98] }],
+      9: [{ book: "nasipuri", where: "§13.3 Acyclic stereoselection (Cram and Felkin–Anh)", pages: [389, 400] },
+          { book: "clayden", where: "Ch. 33 Diastereoselectivity: Felkin–Anh & Cram chelation" },
            { book: "carruthers", where: "§1.1.3.1 Stereoselective carbonyl & aldol induction", pages: [31, 40] }]
     },
     "ospec-01": {
@@ -233,9 +260,12 @@ window.LIBRARY = {
     },
     "ospec-02": {
       3: [{ book: "sykes", where: "Ch. 12 Symmetry-controlled reactions", pages: [340, 349] }],
-      4: [{ book: "singh_pericyclic", where: "§2.4–2.6 Electrocyclic FMO & Woodward–Hoffmann rules", pages: [46, 50] }],
-      5: [{ book: "singh_pericyclic", where: "§3.2–3.4 Cycloadditions & Woodward–Hoffmann rules", pages: [80, 86] }],
-      6: [{ book: "singh_pericyclic", where: "Ch. 4 Sigmatropic rearrangements (Cope, Claisen, [1,j]-shifts)", pages: [111, 118] },
+      4: [{ book: "singh_pericyclic", where: "§2.4–2.6 Electrocyclic FMO & Woodward–Hoffmann rules", pages: [46, 50] },
+          { book: "nasipuri", where: "§14.2 Electrocyclic reactions", pages: [426, 431] }],
+      5: [{ book: "singh_pericyclic", where: "§3.2–3.4 Cycloadditions & Woodward–Hoffmann rules", pages: [80, 86] },
+          { book: "nasipuri", where: "§14.3 Cycloaddition reactions", pages: [432, 441] }],
+      6: [{ book: "nasipuri", where: "§14.4 Sigmatropic rearrangements", pages: [442, 450] },
+{ book: "singh_pericyclic", where: "Ch. 4 Sigmatropic rearrangements (Cope, Claisen, [1,j]-shifts)", pages: [111, 118] },
            { book: "carruthers", where: "§3.6 [3,3]-Sigmatropic Cope & Claisen rearrangements", pages: [238, 245] },
            { book: "badgujar", where: "Topic 18 PYQs: pericyclic reactions", pages: [674, 679] }],
       8: [{ book: "singh_pericyclic", where: "§7.1 & §7.3 Norrish Type I & Type II cleavage", pages: [184, 190] },
@@ -263,9 +293,21 @@ window.LIBRARY = {
       7: [{ book: "sykes", where: "§7.3–7.4 Orientation of addition to C=C", pages: [184, 188] }]
     },
     "hsc-02": {
-      1:  [{ book: "atkins_pc", where: "§2.7 Thermochemistry (ΔH and ΔU)", pages: [49, 55] }],
-      2:  [{ book: "atkins_pc", where: "§3.5–3.6 Gibbs energy & spontaneity", pages: [94, 100] }],
-      3:  [{ book: "atkins_pc", where: "§7.1–7.4 Chemical equilibrium & Le Chatelier", pages: [200, 208] }]
+      1:  [{ book: "mcquarrie_simon", where: "§19-7 Enthalpy and the heat at constant pressure", pages: [780, 783] },
+           { book: "atkins_pc", where: "§2.7 Thermochemistry (ΔH and ΔU)", pages: [49, 55] }],
+      2:  [{ book: "mcquarrie_simon", where: "§22-1 and 22-2 Helmholtz and Gibbs energies", pages: [881, 888] },
+           { book: "atkins_pc", where: "§3.5–3.6 Gibbs energy & spontaneity", pages: [94, 100] }],
+      3:  [{ book: "mcquarrie_simon", where: "§24-1 to 24-3 Equilibrium constants and Gibbs energy", pages: [963, 971] },
+           { book: "atkins_pc", where: "§7.1–7.4 Chemical equilibrium & Le Chatelier", pages: [200, 208] }]
+    },
+    "hsc-05": {
+      3:  [{ book: "finar_2", where: "Ch. VII Ring structure of monosaccharides and mutarotation", pages: [235, 241] },
+           { book: "finar_2", where: "Ch. VII Disaccharides and polysaccharides", pages: [272, 284] }],
+      4:  [{ book: "finar_2", where: "Ch. XIII Amino acids: zwitterions and isoelectric point", pages: [566, 568] },
+           { book: "finar_2", where: "Ch. XIII Structure of proteins", pages: [575, 580] }],
+      5:  [{ book: "finar_2", where: "Ch. XVI Nucleic acids, nucleosides and nucleotides", pages: [722, 735] }],
+      6:  [{ book: "gowariker", where: "§1.2–1.4 What polymers are and how they are classified", pages: [6, 14] }],
+      7:  [{ book: "finar_2", where: "Ch. XVIII Chemotherapy: sulphonamides and antimalarials", pages: [773, 777] }]
     },
     "hsc-jee": {
       1:  [{ book: "jd_lee", where: "§5.9–5.14 Crystal field theory & magnetism", pages: [182, 195] }],

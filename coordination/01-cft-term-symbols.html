@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · CFT, LFT, term symbols &amp; electronic spectra · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="coord-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>CFT, LFT, term symbols &amp; electronic spectra</h1>
+  <p class="meta">Module 4 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Colors, magnetism &amp; reactivity of transition-metal complexes</h2>
+    <p>Coordination chemistry is the single highest-weightage inorganic topic in CSIR-NET. Every paper tests Crystal Field Stabilization Energy (CFSE), Jahn–Teller distortions, Russell–Saunders term symbols, Orgel/Tanabe–Sugano diagrams, and reaction mechanisms (inert vs. labile, inner- vs. outer-sphere electron transfer).</p>
+    <div class="idea"><b>Core splitting:</b>
+      <ul>
+        <li><b>Octahedral ($O_h$):</b> $t_{2g}$ ($-0.4\Delta_o$) below $e_g$ ($+0.6\Delta_o$).</li>
+        <li><b>Tetrahedral ($T_d$):</b> $e$ ($-0.6\Delta_t$) below $t_2$ ($+0.4\Delta_t$), with $\Delta_t \approx \frac{4}{9}\Delta_o$ (almost always high-spin).</li>
+        <li><b>Square planar ($D_{4h}$):</b> $d_{xz}, d_{yz} &lt; d_{z^2} &lt; d_{xy} \ll d_{x^2-y^2}$ (favored by $d^8$ complexes like $\text{Ni(CN)}_4^{2-}$, $\text{Pt}^{2+}$, $\text{Pd}^{2+}$, $\text{Au}^{3+}$).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Calculate the CFSE (in $\Delta_o$) for high-spin $d^5$ and low-spin $d^6$ octahedral complexes. <br>
+      (2) Which $d$-electron configurations show <b>strong</b> Jahn–Teller distortion in an octahedral field? <br>
+      (3) Find the ground-state Russell–Saunders term symbol $^{2S+1}L_J$ for a $d^2$ ion ($\text{V}^{3+}$). <br>
+      (4) Why is $[\text{Mn(H}_2\text{O)}_6]^{2+}$ pale pink (very weak absorption) whereas $[\text{MnO}_4]^-$ is intense purple? <br>
+      (5) Which is substitutionally inert in water: $[\text{Cr(H}_2\text{O)}_6]^{3+}$ or $[\text{Cr(H}_2\text{O)}_6]^{2+}$?
+      <div class="walk">
+        <div class="ln">(1) High-spin $d^5$ ($t_{2g}^3 e_g^2$): $3(-0.4) + 2(+0.6) = 0\,\Delta_o$. Low-spin $d^6$ ($t_{2g}^6 e_g^0$): $6(-0.4) = -2.4\Delta_o + 2P$.</div>
+        <div class="ln">(2) Configurations with unequally occupied $e_g$ orbitals: <b>$d^9$</b>, <b>high-spin $d^4$</b>, and <b>low-spin $d^7$</b>.</div>
+        <div class="ln">(3) $d^2$: $S = 1 \implies 2S+1 = 3$. $L = 2 + 1 = 3 \implies F$. Less than half-filled, so $J = |L - S| = 2 \implies \mathbf{^3F_2}$.</div>
+        <div class="ln">(4) $[\text{Mn(H}_2\text{O)}_6]^{2+}$ ($d^5$ high-spin) is both <b>spin-forbidden</b> ($\Delta S \neq 0$) and <b>Laporte-forbidden</b> ($g \to g$). $[\text{MnO}_4]^-$ has an allowed <b>LMCT</b> (ligand-to-metal charge transfer) band.</div>
+        <div class="ln">(5) $[\text{Cr(H}_2\text{O)}_6]^{3+}$ ($d^3$, high CFSE) is <b>inert</b>; $[\text{Cr(H}_2\text{O)}_6]^{2+}$ ($d^4$, Jahn–Teller distorted) is <b>labile</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Term symbols & Orgel diagrams">
+    <h2>Step 3 · Term symbols, selection rules &amp; Orgel diagrams</h2>
+    <div class="idea"><b>Selection rules for $d\text{–}d$ electronic spectra:</b>
+      <ul>
+        <li><b>Spin rule:</b> $\Delta S = 0$ (spin-allowed).</li>
+        <li><b>Laporte rule:</b> $\Delta l = \pm 1$ ($g \leftrightarrow u$ allowed; $g \leftrightarrow g$ and $u \leftrightarrow u$ forbidden in centrosymmetric complexes). Vibronic coupling relaxes this weakly ($\varepsilon \sim 1\text{–}100\ \text{M}^{-1}\text{cm}^{-1}$).</li>
+      </ul>
+    </div>
+    <p><b>Orgel diagrams</b> (for weak-field / high-spin $D$ and $F$ terms):</p>
+    <ul>
+      <li>$d^1, d^9$ and $d^4, d^6$ have a single $D$ ground term $\implies$ <b>1 spin-allowed band</b> ($T_{2g} \leftrightarrow E_g$).</li>
+      <li>$d^2, d^8$ and $d^3, d^7$ have an $F$ ground term (plus $P$ excited term of same multiplicity) $\implies$ <b>3 spin-allowed bands</b>.</li>
+      <li><b>Hole formalism:</b> $d^{10-n}$ in $O_h$ behaves like $d^n$ in $T_d$ (inverted splitting).</li>
+    </ul>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Magnetism & reaction mechanisms">
+    <h2>Step 4 · Spin-only magnetism &amp; substitution/redox mechanisms</h2>
+    <div class="idea"><b>Spin-only magnetic moment:</b> $\mu_{\text{eff}} = \sqrt{n(n+2)}\ \mu_B$. Orbital contribution is quenched when $t_{2g}$ is symmetrically occupied ($A_{2g}$ or $E_g$ ground state), but <b>unquenched</b> for $T_{1g}$ or $T_{2g}$ ground states (e.g., high-spin $d^7$ $\text{Co}^{2+}$).</div>
+    <ul>
+      <li><b>Trans effect</b> (square planar $\text{Pt}^{2+}$): $\text{CN}^- \approx \text{CO} \approx \text{NO} &gt; \text{PR}_3 &gt; \text{I}^- &gt; \text{Br}^- &gt; \text{Cl}^- &gt; \text{NH}_3 &gt; \text{H}_2\text{O}$.</li>
+      <li><b>Inner-sphere ET (Taube):</b> Requires a bridging ligand (e.g., $\text{Cl}^-$, $\text{N}_3^-$) and one labile + one inert partner (classic: $[\text{Co(NH}_3)_5\text{Cl}]^{2+} + [\text{Cr(H}_2\text{O)}_6]^{2+}$).</li>
+      <li><b>Outer-sphere ET (Marcus):</b> No bond breaking; faster when both complexes have similar bond lengths (e.g., $[\text{Fe(CN)}_6]^{4-/3-}$).</li>
+    </ul>
+  </section>
+</main>
+</div>
+</body>
+</html>

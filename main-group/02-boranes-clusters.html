@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Boranes, Wade's rules, silicates &amp; clusters · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="inorg-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Boranes, Wade's rules, silicates &amp; clusters</h1>
+  <p class="meta">Module 3 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Counting electrons in polyhedral clusters</h2>
+    <p>Boranes, carboranes, Zintl ions, and transition-metal carbonyl clusters appear in almost every CSIR-NET Part B and Part C paper. You don't need to memorize every structure—<b>Wade's rules</b> (PSEPT: Polyhedral Skeletal Electron Pair Theory) turn structure prediction into simple electron counting.</p>
+    <div class="idea">For a cluster with $n$ vertices, the number of <b>skeletal electron pairs (SEPs)</b> determines the polyhedral framework:
+      <ul>
+        <li>$n + 1$ SEPs $\implies$ <b>closo</b> (complete deltahedron)</li>
+        <li>$n + 2$ SEPs $\implies$ <b>nido</b> (1 vertex missing)</li>
+        <li>$n + 3$ SEPs $\implies$ <b>arachno</b> (2 vertices missing)</li>
+        <li>$n + 4$ SEPs $\implies$ <b>hypho</b> (3 vertices missing)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Classify $\text{B}_6\text{H}_6^{2-}$ using Wade's rules. <br>
+      (2) Classify $\text{B}_5\text{H}_9$ using Wade's rules. <br>
+      (3) What is the $\text{STYX}$ code for diborane, $\text{B}_2\text{H}_6$? <br>
+      (4) What is the basic repeating anionic unit of a <b>pyroxene</b> (single-chain) silicate? <br>
+      (5) How many skeletal electron pairs does $\text{C}_2\text{B}_{10}\text{H}_{12}$ have?
+      <div class="walk">
+        <div class="ln">(1) $[\text{B}_n\text{H}_n]^{2-}$ has $n + 1$ SEPs ($n=6$, $7$ SEPs) $\implies$ <b>closo</b> (octahedron).</div>
+        <div class="ln">(2) $\text{B}_5\text{H}_9 = [\text{B}_5\text{H}_5]^{4-}$ has $n + 2$ SEPs ($n=5$, $7$ SEPs) $\implies$ <b>nido</b> (square pyramid).</div>
+        <div class="ln">(3) $S = 2$ ($\text{B–H–B}$ bridges), $T = 0$ ($\text{B–B–B}$), $Y = 0$ ($\text{B–B}$), $X = 2$ ($\text{BH}_2$ groups) $\implies$ <b>2002</b>.</div>
+        <div class="ln">(4) $(\text{SiO}_3^{2-})_n$ (each $\text{SiO}_4$ tetrahedron shares 2 oxygen atoms).</div>
+        <div class="ln">(5) $\text{CH}$ is isolobal with $\text{BH}^-$ (contributes 3 skeletal electrons). $2(\text{CH}) + 10(\text{BH}) = 2(3) + 10(2) = 26$ electrons $= 13$ SEPs $= n + 1$ ($n=12$) $\implies$ <b>closo</b> (icosahedron).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Wade's rules & Mingos's rule">
+    <h2>Step 3 · Wade's rules for boranes, carboranes &amp; metal clusters</h2>
+    <div class="idea"><b>Quick formula for boranes $\text{B}_n\text{H}_m^{c-}$:</b>
+      $$\text{Total valence } e^- = 3n + m + c$$
+      Subtract $2n$ electrons for the $n$ radial $\text{B–H}$ bonds; the remaining $(n + m + c)/2$ pairs are the <b>SEPs</b>.
+    </div>
+    <p>For <b>transition-metal clusters</b>, use the <b>isolobal analogy</b> ($\text{BH} \leftrightarrow \text{Fe(CO)}_3 \leftrightarrow \text{Co(CO)}_2\text{Cp}$ — each contributes 2 skeletal electrons) or the <b>Total Electron Count (TEC)</b>:</p>
+    <ul>
+      <li>Subtract $12n$ from TEC (for $n$ metal atoms); divide by 2 to get SEPs.</li>
+    </ul>
+    <div class="example"><span class="tagline">Worked example: Classify $[\text{Os}_6(\text{CO})_{18}]^{2-}$</span>
+      <div class="walk">
+        <div class="ln">$\text{TEC} = 6(8) + 18(2) + 2 = 48 + 36 + 2 = 86\ e^-$.</div>
+        <div class="ln">$\text{SEPs} = \dfrac{86 - 12(6)}{2} = \dfrac{14}{2} = 7 = n + 1$ ($n = 6$).</div>
+        <div class="ln">Therefore, it is <b>closo</b> (octahedral).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Silicates & phosphazenes">
+    <h2>Step 4 · Silicates, silicones &amp; phosphazenes</h2>
+    <div class="idea">Silicate classification by number of shared oxygens per $\text{SiO}_4^{4-}$ tetrahedron:
+      <ul>
+        <li><b>0 shared (Ortho/nesosilicates):</b> $\text{SiO}_4^{4-}$ (e.g., olivine)</li>
+        <li><b>1 shared (Pyro/sorosilicates):</b> $\text{Si}_2\text{O}_7^{6-}$</li>
+        <li><b>2 shared (Cyclic / Single-chain pyroxenes):</b> $(\text{SiO}_3^{2-})_n$</li>
+        <li><b>2.5 shared (Double-chain amphiboles):</b> $(\text{Si}_4\text{O}_{11}^{6-})_n$</li>
+        <li><b>3 shared (Sheet phyllosilicates):</b> $(\text{Si}_2\text{O}_5^{2-})_n$ (e.g., mica, talc)</li>
+        <li><b>4 shared (3D tectosilicates):</b> $\text{SiO}_2$ (quartz), zeolites (with $\text{Al}^{3+}$ substitution)</li>
+      </ul>
+    </div>
+    <div class="remember"><b>Phosphazenes:</b> $(\text{NPCl}_2)_3$ is a planar 6-membered ring with equal $\text{P–N}$ bond lengths due to $d\pi\text{–}p\pi$ island bonding (Dewar model).</div>
+  </section>
+</main>
+</div>
+</body>
+</html>

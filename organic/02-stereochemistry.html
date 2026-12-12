@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Stereochemistry &amp; conformational analysis · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="org-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Stereochemistry &amp; conformational analysis</h1>
+  <p class="meta">Module 5 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Chirality, topicity &amp; Cram/Felkin–Anh selectivity</h2>
+    <p>Stereochemistry in CSIR-NET goes beyond $R/S$ and $E/Z$: it tests axial/planar chirality (allenes, biphenyls, trans-cyclooctene), topicity (homotopic, enantiotopic, diastereotopic), cyclohexane/decalin conformations, and asymmetric induction (Felkin–Anh &amp; Cram's rules).</p>
+    <div class="idea"><b>Topicity &amp; NMR:</b>
+      <ul>
+        <li><b>Homotopic</b> groups: interchangeable by a $C_n$ axis ($n \ge 2$) $\implies$ chemically &amp; NMR equivalent.</li>
+        <li><b>Enantiotopic</b> groups: interchangeable by $\sigma, i, S_n$ $\implies$ equivalent in achiral solvents, distinct in chiral solvents/enzymes.</li>
+        <li><b>Diastereotopic</b> groups: not interchangeable by any symmetry operation $\implies$ <b>chemically non-equivalent</b> (distinct NMR chemical shifts).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) When is an allene ($\text{R}_1\text{R}_2\text{C=C=CR}_3\text{R}_4$) chiral? <br>
+      (2) Which is more stable: <i>cis</i>-decalin or <i>trans</i>-decalin, and why? <br>
+      (3) In cyclohexane, why does <i>tert</i>-butylcyclohexane lock into a single chair conformation? <br>
+      (4) What is the <b>anomeric effect</b> in $\alpha$-pyranosides? <br>
+      (5) In $E2$ elimination of cyclohexyl halides, what is the required stereochemical relationship between $-\text{H}$ and $-\text{X}$?
+      <div class="walk">
+        <div class="ln">(1) When $\text{R}_1 \neq \text{R}_2$ <b>and</b> $\text{R}_3 \neq \text{R}_4$ (no $\sigma$ or $i$ plane).</div>
+        <div class="ln">(2) <b><i>trans</i>-decalin</b> (by $\sim 2.7\ \text{kcal/mol}$), because <i>cis</i>-decalin has 3 extra gauche-butane interactions; <i>trans</i>-decalin is rigid (cannot ring-flip).</div>
+        <div class="ln">(3) The $-\text{C(CH}_3)_3$ group has a huge $A$-value ($\sim 4.9\ \text{kcal/mol}$), so it strongly prefers the <b>equatorial</b> position.</div>
+        <div class="ln">(4) Electronegative substituents at $\text{C}_1$ prefer the <b>axial</b> position due to $n(\text{O}_{\text{ring}}) \to \sigma^*(\text{C}_1\text{–X})$ hyperconjugation and dipole–dipole minimization.</div>
+        <div class="ln">(5) <b>Trans-diaxial</b> (anti-periplanar).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Asymmetric induction">
+    <h2>Step 3 · Felkin–Anh model &amp; Cram's chelation control</h2>
+    <div class="idea">
+      <ul>
+        <li><b>Felkin–Anh model:</b> The largest (or most electronegative, $\sigma^*_{\text{C–X}}$) group at the $\alpha$-carbon is placed <b>perpendicular</b> to the $\text{C=O}$ bond; the nucleophile attacks along the <b>Bürgi–Dunitz trajectory</b> ($\sim 107^\circ$) past the smallest group.</li>
+        <li><b>Cram's chelation control:</b> When a coordinating metal ($\text{Mg}^{2+}$, $\text{Zn}^{2+}$, $\text{Ti}^{4+}$) chelates both $\text{C=O}$ and an $\alpha$-$\text{OR}/\text{NR}_2$ group, it locks the conformation and reverses selectivity.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

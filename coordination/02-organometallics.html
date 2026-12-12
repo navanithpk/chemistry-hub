@@ -34,9 +34,10 @@
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>18-electron rule, backbonding &amp; catalytic cycles</h2>
-    <p>Organometallic chemistry is a goldmine for CSIR-NET: 18-electron counting, $\nu_{\text{CO}}$ IR stretching trends, metal–metal bond order, oxidative addition / reductive elimination, and named catalytic cycles (Wilkinson, Monsanto, Wacker, Ziegler–Natta, olefin metathesis).</p>
-    <div class="idea"><b>18-Electron Rule:</b> Transition-metal organometallic complexes are most stable when the metal's valence shell reaches $18\ e^-$ ($ns^2 (n-1)d^{10} np^6$). Square-planar $d^8$ complexes ($\text{Rh}^+$, $\text{Ir}^+$, $\text{Pd}^{2+}$, $\text{Pt}^{2+}$) are classic <b>16-electron</b> exceptions.</div>
+    <h2>Step 1 · Metal–carbon bonds that do industrial work</h2>
+    <p>Acetic acid, plastics and many drugs are made with a few grams of a metal complex that turns over thousands of times.</p>
+    <div class="idea">Stable organometallic compounds usually have <b>18 valence electrons</b> (16 for many square planar ones). Each catalytic step changes the count and the oxidation state in a fixed way.</div>
+    <p>CSIR asks electron counting, metal–metal bonds, CO stretching frequencies, elementary steps and named catalytic cycles.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -44,46 +45,255 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Count the valence electrons in $\text{Fe(CO)}_5$ and $[\text{Co(CO)}_4]^-$. <br>
-      (2) How many $\text{M–M}$ bonds are present in $\text{Mn}_2(\text{CO})_{10}$? <br>
-      (3) Arrange in increasing order of $\nu_{\text{CO}}$: $[\text{V(CO)}_6]^-$, $\text{Cr(CO)}_6$, $[\text{Mn(CO)}_6]^+$. <br>
-      (4) What is the hapticity of $\text{Cp}$ ($\eta^5$-$\text{C}_5\text{H}_5$) and how many electrons does it donate (neutral vs. ionic)? <br>
-      (5) Name the active catalyst in Wilkinson's hydrogenation.
+      (1) How many valence electrons do neutral Cr, Fe and Ni have? <br>
+      (2) What is the oxidation state of Fe in ferrocene? <br>
+      (3) Does the C–O stretching frequency rise or fall when CO accepts electrons into $\pi^*$? <br>
+      (4) What is meant by hapticity? <br>
+      (5) Which noble gas has an 18-electron outer shell pattern like Kr?
       <div class="walk">
-        <div class="ln">(1) $\text{Fe(CO)}_5$: $8 + 5(2) = 18\ e^-$. $[\text{Co(CO)}_4]^-$: $9 + 4(2) + 1 = 18\ e^-$.</div>
-        <div class="ln">(2) Total $e^- = 2(7) + 10(2) = 34$. Needed for two $18\ e^-$ centers $= 36 \implies \frac{36 - 34}{2} = \mathbf{1\ \text{Mn–Mn}\ \text{bond}}$.</div>
-        <div class="ln">(3) $[\text{V(CO)}_6]^- &lt; \text{Cr(CO)}_6 &lt; [\text{Mn(CO)}_6]^+$ (more negative charge $\to$ stronger $\pi$-backbonding into $\text{CO}\ \pi^*$ $\to$ weaker $\text{C–O}$ bond $\to$ lower $\nu_{\text{CO}}$).</div>
-        <div class="ln">(4) $\eta^5$ (5 carbons bound); donates $5\ e^-$ (neutral) or $6\ e^-$ (ionic $\text{Cp}^-$).</div>
-        <div class="ln">(5) $\text{RhCl(PPh}_3)_3$ (loses one $\text{PPh}_3$ in solution to form the $14\ e^-$ active species $\text{RhCl(PPh}_3)_2$).</div>
+        <div class="ln">(1) 6, 8 and 10.</div>
+        <div class="ln">(2) +2, with two Cp⁻ ligands.</div>
+        <div class="ln">(3) It falls.</div>
+        <div class="ln">(4) The number of contiguous atoms of a ligand bonded to the metal.</div>
+        <div class="ln">(5) Krypton itself: 4s² 3d¹⁰ 4p⁶.</div>
+      </div>
+    </div>
+    <div class="remember">Stable organometallics tend to have 18 metal valence electrons (metal $d$ and $s$ plus ligand donation).</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Counting electrons">
+    <h2>Step 3 · The neutral ligand method</h2>
+    <p>Count the metal as a neutral atom, add the ligand electrons, then correct for the charge.</p>
+    <table><tr><th>Ligand</th><th>Electrons (neutral method)</th></tr><tr><td>H, Cl, alkyl (terminal)</td><td>1</td></tr><tr><td>CO, PR₃, η²-alkene</td><td>2</td></tr><tr><td>η³-allyl, linear NO</td><td>3</td></tr><tr><td>η⁴-diene</td><td>4</td></tr><tr><td>η⁵-C₅H₅</td><td>5</td></tr><tr><td>η⁶-arene</td><td>6</td></tr><tr><td>bent NO</td><td>1</td></tr></table>
+    <div class="idea">Total $=$ metal valence electrons $+$ ligand electrons $-$ charge $+$ one for each metal–metal bond.</div>
+    <div class="example"><span class="tagline">Worked example: count Mn in Mn$_2$(CO)$_{10}$.</span>
+      <div class="walk">
+        <div class="ln">Mn: $7$. Five CO: $10$. Total $17$.</div>
+        <div class="ln">One Mn–Mn bond adds $1$: <b>18</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which satisfies the 18-electron rule: [V(CO)$_6$]$^-$, [Ti(CO)$_6$]$^-$, or [Mo(CO)$_5$]$^-$? (CSIR December 2011.)
+      <div class="walk">
+        <div class="ln">V: $5 + 12 + 1 = 18$. ✓</div>
+        <div class="ln">Ti: $4 + 12 + 1 = 17$. Mo: $6 + 10 + 1 = 17$.</div>
+      </div>
+    </div>
+    <div class="remember">2, 5, 3 and 1.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Metal–metal bonds">
+    <h2>Step 4 · Solving for the number of bonds</h2>
+    <div class="idea">For $n$ metal atoms: number of M–M bonds $= \dfrac{18n - \text{total electrons}}{2}$.</div>
+    <div class="example"><span class="tagline">Worked example: how many Ni–Ni bonds are in [Ni$_2$(CO)$_6$]$^{2-}$, and what is the oxidation state of Ni? (CSIR June 2014.)</span>
+      <div class="walk">
+        <div class="ln">Total $= 2\times10 + 6\times2 + 2 = 34$.</div>
+        <div class="ln">Bonds $= (36 - 34)/2 = 1$.</div>
+        <div class="ln">CO is neutral, so each Ni is $-1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the W–W bond order in [W($\eta^5$-Cp)($\mu$-Cl)(CO)$_2$]$_2$. (CSIR December 2015.)
+      <div class="hint">A bridging Cl gives 1 electron to one metal and 2 to the other.</div>
+      <div class="walk">
+        <div class="ln">Each W: $6 + 5 + 2\times2 = 15$; two bridging Cl give 3 electrons to each W: $18$.</div>
+        <div class="ln">No bond is needed: <b>bond order zero</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Bonds $= (18n - \text{total valence electrons})/2$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Carbonyls and back-bonding">
+    <h2>Step 5 · Reading CO stretching frequencies</h2>
+    <div class="idea">CO donates a lone pair ($\sigma$) and accepts $d$ electrons into $\pi^*$. <b>More back-donation means a weaker C–O bond and a lower $\nu_{\text{CO}}$.</b> Free CO: $2143\ \text{cm}^{-1}$.</div>
+    <ul><li>Negative charge lowers $\nu_{\text{CO}}$: [V(CO)$_6$]$^-$ $1859$, Cr(CO)$_6$ $2000$, [Mn(CO)$_6$]$^+$ $2095\ \text{cm}^{-1}$.</li><li>Good donor co-ligands (PR$_3$) lower it.</li><li>Terminal CO: about $1900$–$2100$. Doubly bridging CO: about $1700$–$1850\ \text{cm}^{-1}$.</li></ul>
+    <div class="example"><span class="tagline">Worked example: when trans-[IrCl(CO)(PPh$_3$)$_2$] adds Cl$_2$, how does $\nu_{\text{CO}}$ change? (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">Ir goes from $+1$ to $+3$.</div>
+        <div class="ln">The oxidised metal back-donates less.</div>
+        <div class="ln">So $\nu_{\text{CO}}$ <b>rises</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Arrange $\nu_{\text{CO}}$ for Ni(CO)$_4$, [Co(CO)$_4$]$^-$ and [Fe(CO)$_4$]$^{2-}$.
+      <div class="walk">
+        <div class="ln">All are $d^{10}$; the negative charge increases from Ni to Fe.</div>
+        <div class="ln">Ni(CO)$_4$ &gt; [Co(CO)$_4$]$^-$ &gt; [Fe(CO)$_4$]$^{2-}$.</div>
+      </div>
+    </div>
+    <div class="remember">It falls, because back-donation into CO $\pi^*$ increases (free CO 2143 cm$^{-1}$).</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Hapticity and fluxionality">
+    <h2>Step 6 · Ligands that slide and rings that rotate</h2>
+    <ul><li>$\eta^x$ counts the atoms bonded to the metal. A ligand lowers $x$ to keep the metal at 18 electrons.</li><li>[CpFe(CO)$_2$($\eta^1$-Cp)]: the $\eta^1$ ring migrates round, so its protons average on warming.</li><li>Fe(CO)$_5$ exchanges axial and equatorial CO quickly (Berry pseudorotation): one $^{13}$C signal.</li></ul>
+    <div class="example"><span class="tagline">Worked example: give the hapticities in the diamagnetic complex [Ru(C$_6$H$_6$)$_2$]. (CSIR December 2014.)</span>
+      <div class="walk">
+        <div class="ln">Ru has 8 electrons; 18 needs 10 from the two arenes.</div>
+        <div class="ln">$10 = 6 + 4$: one ring $\eta^6$, the other $\eta^4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In [Co(CO)$_3$(NO)] and [Ni(Cp)(NO)], is NO linear or bent for an 18-electron count? (CSIR June 2015.)
+      <div class="walk">
+        <div class="ln">Co: $9 + 6 + 3 = 18$: linear.</div>
+        <div class="ln">Ni: $10 + 5 + 3 = 18$: linear.</div>
+      </div>
+    </div>
+    <div class="remember">3 versus 1 electron (neutral count); hapticity adjusts so that the metal keeps 16 or 18 electrons.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Elementary steps">
+    <h2>Step 7 · The alphabet of catalysis</h2>
+    <table><tr><th>Step</th><th>Oxidation state</th><th>Electron count</th></tr><tr><td>oxidative addition</td><td>+2</td><td>+2</td></tr><tr><td>reductive elimination</td><td>−2</td><td>−2</td></tr><tr><td>migratory insertion</td><td>no change</td><td>−2</td></tr><tr><td>β-hydride elimination</td><td>no change</td><td>+2</td></tr><tr><td>ligand association</td><td>no change</td><td>+2</td></tr></table>
+    <div class="idea">Oxidative addition needs a metal with two accessible oxidation states and a free site, typically $16e$ $d^8$. $\beta$-Hydride elimination needs a $\beta$-H, a syn-coplanar M–C–C–H and a vacant site.</div>
+    <div class="example"><span class="tagline">Worked example: what kind of step is (CO)$_5$Mn(CH$_3$) + CO → (CO)$_5$Mn(COCH$_3$)? (CSIR June 2013.)</span>
+      <div class="walk">
+        <div class="ln">The methyl group moves onto a neighbouring CO.</div>
+        <div class="ln">The incoming CO takes the vacated site.</div>
+        <div class="ln">It is <b>migratory insertion</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the main intermediate when [CpFe(CO)$_2$(CH$_3$)] reacts with PMe$_3$? (CSIR December 2015.)
+      <div class="walk">
+        <div class="ln">The methyl migrates first, giving a $16e$ acyl.</div>
+        <div class="ln">The intermediate is [CpFe(COCH$_3$)(CO)], then PMe$_3$ adds.</div>
+      </div>
+    </div>
+    <div class="remember">Oxidative addition: $+2$ and $+2$. Migratory insertion: no change in oxidation state, $-2$ electrons.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Catalytic cycles">
+    <h2>Step 8 · Five processes to know</h2>
+    <table><tr><th>Process</th><th>Catalyst</th><th>Reaction</th></tr><tr><td>hydrogenation</td><td>RhCl(PPh₃)₃ (Wilkinson)</td><td>alkene → alkane</td></tr><tr><td>hydroformylation</td><td>HCo(CO)₄, HRh(CO)(PPh₃)₃</td><td>alkene → aldehyde</td></tr><tr><td>Monsanto</td><td>[Rh(CO)₂I₂]⁻</td><td>CH₃OH + CO → CH₃COOH</td></tr><tr><td>Wacker</td><td>PdCl₄²⁻ / CuCl₂</td><td>C₂H₄ + O₂ → CH₃CHO</td></tr><tr><td>Ziegler–Natta</td><td>TiCl₄ / AlEt₃</td><td>alkene polymerisation</td></tr></table>
+    <ul><li>Monsanto: the rate-determining step is oxidative addition of CH$_3$I.</li><li>Wacker: Cu(II) reoxidises Pd(0); O$_2$ reoxidises Cu(I).</li><li>Metathesis: a metal carbene and an alkene form a metallacyclobutane.</li></ul>
+    <div class="example"><span class="tagline">Worked example: which compound forms from propene, CO and H$_2$ with Co$_2$(CO)$_8$? (CSIR December 2014.)</span>
+      <div class="walk">
+        <div class="ln">This is hydroformylation.</div>
+        <div class="ln">The product is <b>butanal</b> (mainly the linear aldehyde).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which is <b>not</b> suitable for hydroformylation: HCo(CO)$_4$, HCo(CO)$_3$(PBu$_3$), HRh(CO)(PPh$_3$)$_3$ or H$_2$Rh(PPh$_3$)$_2$Cl? (CSIR December 2013.)
+      <div class="walk">
+        <div class="ln">Hydroformylation needs a hydride and a CO-binding, CO-inserting species.</div>
+        <div class="ln">H$_2$Rh(PPh$_3$)$_2$Cl is the hydrogenation intermediate: it is the unsuitable one.</div>
+      </div>
+    </div>
+    <div class="remember">[Rh(CO)$_2$I$_2$]$^-$; oxidative addition of CH$_3$I. Cu(II) reoxidises Pd(0).</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Carbenes">
+    <h2>Step 9 · Fischer and Schrock</h2>
+    <table><tr><th>Property</th><th>Fischer</th><th>Schrock</th></tr><tr><td>metal oxidation state</td><td>low</td><td>high</td></tr><tr><td>other ligands</td><td>π acceptors (CO)</td><td>σ and π donors</td></tr><tr><td>carbene substituents</td><td>π donor (OR, NR₂)</td><td>H, alkyl</td></tr><tr><td>carbene carbon</td><td>electrophilic</td><td>nucleophilic</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: for which metals is (CO)$_5$M=C(OMe)Ph an 18-electron species: Cr and Re$^+$, or V and Cr? (CSIR December 2012.)</span>
+      <div class="walk">
+        <div class="ln">The carbene gives 2 electrons (neutral method).</div>
+        <div class="ln">Cr: $6 + 10 + 2 = 18$. Re$^+$: $7 - 1 + 10 + 2 = 18$.</div>
+        <div class="ln">V gives 17. Answer: <b>Cr and Re$^+$</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A nucleophile attacks (CO)$_5$Cr=C(OMe)Ph. Which atom does it attack?
+      <div class="walk">
+        <div class="ln">This is a Fischer carbene.</div>
+        <div class="ln">It attacks the electrophilic <b>carbene carbon</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Fischer: electrophilic (low-valent metal, $\pi$-donor substituents). Schrock: nucleophilic (high-valent early metal).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · Past questions</h2>
+    <div class="try"><span class="tagline">📝 CSIR June 2011</span>
+      Which complex contains an organic ligand bonded to the metal only through a σ bond: W(CH$_3$)$_6$, ferrocene, K[PtCl$_3$(C$_2$H$_4$)] or [Ru(C$_6$H$_6$)$_2$]?
+      <div class="walk">
+        <div class="ln">The last three bind through $\pi$ electrons.</div>
+        <div class="ln"><b>W(CH$_3$)$_6$</b> has only M–C σ bonds.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2011</span>
+      Which is most easily oxidised: Cp$_2$Fe, Cp$_2$Co, Cp$_2$Ru or [Cp$_2$Co]$^+$?
+      <div class="walk">
+        <div class="ln">Cp$_2$Co has 19 electrons.</div>
+        <div class="ln">Losing one gives 18, so <b>Cp$_2$Co</b> is oxidised most easily.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014</span>
+      What rhodium species remains after the reductive elimination step of Wilkinson hydrogenation (ignore solvent)?
+      <div class="walk">
+        <div class="ln">The alkane leaves and Rh returns to $+1$.</div>
+        <div class="ln">The product is the $14e$ <b>T-shaped [RhCl(PPh$_3$)$_2$]</b>.</div>
+      </div>
+    </div>
+    <div class="remember">It has 19 electrons; losing one gives the 18-electron cation.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Count the electrons in Fe(CO)$_5$ and Cr($\eta^6$-C$_6$H$_6$)$_2$.
+      <div class="walk">
+        <div class="ln">$8 + 10 = 18$; $6 + 12 = 18$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) What is the oxidation state of Mo in [($\eta^7$-C$_7$H$_7$)Mo(CO)$_3$]$^+$? (CSIR June 2013.)
+      <div class="walk">
+        <div class="ln">Counting C$_7$H$_7$ as the tropylium cation ($+1$), Mo is $0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) How many Co–Co bonds are in Co$_4$(CO)$_{12}$?
+      <div class="walk">
+        <div class="ln">Total $= 36 + 24 = 60$.</div>
+        <div class="ln">Bonds $= (72 - 60)/2 = 6$: a tetrahedron.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) What are A and the Rh electron count when RhCl$_3\cdot$3H$_2$O is refluxed with excess PPh$_3$ in ethanol? (CSIR June 2015.)
+      <div class="walk">
+        <div class="ln">A is [RhCl(PPh$_3$)$_3$].</div>
+        <div class="ln">Count $9 + 1 + 6 = 16$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Write the steps of the Monsanto cycle from [Rh(CO)$_2$I$_2$]$^-$ with the electron count of each intermediate.
+      <div class="walk">
+        <div class="ln">Start $16e$. Oxidative addition of CH$_3$I: $18e$ Rh(III).</div>
+        <div class="ln">Methyl migration to CO: $16e$ acyl. CO adds: $18e$.</div>
+        <div class="ln">Reductive elimination of CH$_3$COI regenerates the $16e$ catalyst.</div>
+        <div class="ln">Water converts CH$_3$COI to acetic acid and HI; HI turns CH$_3$OH back into CH$_3$I.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 3 -->
-  <section class="step" data-title="Fundamental reactions">
-    <h2>Step 3 · Fundamental organometallic reactions</h2>
-    <div class="idea">
-      <ul>
-        <li><b>Oxidative Addition (OA):</b> Increases oxidation state by $+2$, coordination number by $+2$, and electron count by $+2$ (e.g., $\text{H}_2$ or $\text{CH}_3\text{I}$ adding to Vaska's complex, $\text{IrCl(CO)(PPh}_3)_2$).</li>
-        <li><b>Reductive Elimination (RE):</b> Reverse of OA; decreases OS, CN, and $e^-$ count by $2$.</li>
-        <li><b>Migratory Insertion:</b> $\text{CO}$ or alkene inserts into an $\text{M–R}$ or $\text{M–H}$ bond (no change in OS; $e^-$ count decreases by $2$).</li>
-        <li><b>$\beta$-Hydride Elimination:</b> Reverse of alkene insertion; requires a $\beta$-$\text{H}$, syn-coplanar geometry, and a vacant coordination site ($16\ e^-$ or less).</li>
-      </ul>
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why do many square planar complexes stop at 16 electrons? (2) Why does $\beta$-hydride elimination need a vacant site?
+      <div class="walk">
+        <div class="ln">(1) The $d_{x^2-y^2}$ orbital is very high in energy and stays empty.</div>
+        <div class="ln">(2) The hydrogen must move to the metal, which needs an empty orbital and room for one more ligand.</div>
+      </div>
     </div>
   </section>
 
-  <!-- STEP 4 -->
-  <section class="step" data-title="Key catalytic cycles">
-    <h2>Step 4 · Must-know catalytic cycles for CSIR-NET</h2>
-    <div class="idea">
-      <ul>
-        <li><b>Wilkinson's Catalyst:</b> $\text{RhCl(PPh}_3)_3$ — selective hydrogenation of unhindered alkenes.</li>
-        <li><b>Monsanto Acetic Acid Process:</b> $[\text{Rh(CO)}_2\text{I}_2]^-$ — $\text{CH}_3\text{OH} + \text{CO} \to \text{CH}_3\text{COOH}$ (rate-determining step: OA of $\text{CH}_3\text{I}$).</li>
-        <li><b>Wacker Process:</b> $\text{PdCl}_2 / \text{CuCl}_2$ — $\text{C}_2\text{H}_4 + \frac{1}{2}\text{O}_2 \to \text{CH}_3\text{CHO}$.</li>
-        <li><b>Olefin Metathesis:</b> Grubbs' ($\text{Ru}$) and Schrock ($\text{Mo/W}$) carbene catalysts via metallacyclobutane intermediate.</li>
-      </ul>
-    </div>
-    <div class="remember">In <b>Fischer carbenes</b> ($\text{M=CR}_2$, low-OS late TM, $\pi$-acceptor ligands), the carbene carbon is <b>electrophilic</b>. In <b>Schrock carbenes</b> (high-OS early TM, no $\pi$-acceptors), the carbene carbon is <b>nucleophilic</b>.</div>
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

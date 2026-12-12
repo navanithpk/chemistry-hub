@@ -34,9 +34,10 @@
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Shape, Bent's rule &amp; main-group trends</h2>
-    <p>In CSIR-NET and GATE, main-group chemistry questions almost always test two things: predicting exact 3D molecular geometries (including distortions from Bent's rule and stereochemically active lone pairs) and explaining periodic anomalies in $s$- and $p$-block compounds.</p>
-    <div class="idea"><b>VSEPR</b> gives the steric number $\text{SN} = \text{bonded atoms} + \text{lone pairs}$ on the central atom. <b>Bent's rule</b> refines this: more electronegative substituents prefer orbitals with <b>less $s$-character</b> (more $p$-character), while lone pairs prefer orbitals with <b>more $s$-character</b>.</div>
+    <h2>Step 1 · Shape decides reactivity</h2>
+    <p>XeF$_4$ is flat and XeF$_2$ is linear, although xenon was long thought to form no compounds at all. A simple count of electron pairs on the central atom predicts both shapes.</p>
+    <div class="idea"><b>VSEPR:</b> electron pairs around a central atom arrange themselves as far apart as possible. The shape is what you see when the lone pairs are left out.</div>
+    <p>CSIR asks for shapes, lone-pair counts, bond-angle orders, Bent's rule and periodic trends. Most are one-minute Part B questions.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -44,54 +45,270 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Predict the shape and hybridization of $\text{XeF}_4$. <br>
-      (2) Why is the $\text{H–N–H}$ angle in $\text{NH}_3$ ($107^\circ$) larger than the $\text{H–P–H}$ angle in $\text{PH}_3$ ($93.5^\circ$)? <br>
-      (3) In $\text{PCl}_3\text{F}_2$, do the two $\text{F}$ atoms occupy axial or equatorial positions? <br>
-      (4) Which is a stronger Lewis acid: $\text{BF}_3$ or $\text{BBr}_3$? <br>
-      (5) Why does $\text{Tl}^{+}$ exist more stably than $\text{Tl}^{3+}$?
+      (1) How many valence electrons do B, N, S, Cl and Xe have? <br>
+      (2) What is the shape of CH$_4$, and what is its bond angle? <br>
+      (3) How many lone pairs does the oxygen atom of H$_2$O carry? <br>
+      (4) Name the shape formed by six electron pairs around one atom. <br>
+      (5) Does electronegativity increase or decrease down a group?
       <div class="walk">
-        <div class="ln">(1) $\text{SN} = 4 + 2 = 6$ ($sp^3d^2$, octahedral electron geometry) $\implies$ <b>square planar</b>.</div>
-        <div class="ln">(2) $\text{P}$ is larger and less electronegative; Drago's rule: $\text{PH}_3$ uses nearly pure $p$-orbitals for bonding ($\sim 90^\circ$), whereas $\text{NH}_3$ hybridizes ($sp^3$).</div>
-        <div class="ln">(3) <b>Axial</b> positions (Bent's rule: axial $sp^3d$ orbitals have $0\%$ $s$-character, preferred by the more electronegative $\text{F}$).</div>
-        <div class="ln">(4) $\text{BBr}_3$ is stronger because $\text{BF}_3$ has strong $2p\text{–}2p$ $\pi$-backbonding from $\text{F}$ to $\text{B}$, reducing boron's electron deficiency.</div>
-        <div class="ln">(5) <b>Inert pair effect</b>: relativistic contraction and poor shielding by $4f$ and $5d$ electrons stabilize the $6s^2$ pair in $\text{Tl}^+$.</div>
+        <div class="ln">(1) 3, 5, 6, 7 and 8.</div>
+        <div class="ln">(2) Tetrahedral, $109.5^\circ$.</div>
+        <div class="ln">(3) Two.</div>
+        <div class="ln">(4) Octahedral.</div>
+        <div class="ln">(5) It decreases.</div>
       </div>
     </div>
+    <div class="remember">The number of bonded atoms plus the number of lone pairs on the central atom.</div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="VSEPR & Bent's rule">
-    <h2>Step 3 · VSEPR, Berry pseudorotation &amp; Bent's rule</h2>
-    <div class="idea"><b>Steric Number ($\text{SN}$):</b>
-      $$\text{SN} = \frac{1}{2}\big(V + M - C + A\big)$$
-      where $V$ = valence electrons of central atom, $M$ = monovalent atoms, $C$ = cationic charge, $A$ = anionic charge.
+  <section class="step" data-title="Counting the steric number">
+    <h2>Step 3 · A four-line recipe</h2>
+    <p>Do these four things in order, on paper.</p>
+    <ul><li>Write the valence electrons of the central atom.</li><li>Subtract one for each positive charge, add one for each negative charge.</li><li>Subtract one for each singly bonded atom and two for each doubly bonded oxygen.</li><li>Half of what remains is the number of lone pairs.</li></ul>
+    <div class="idea">Steric number $\text{SN} = \text{bonded atoms} + \text{lone pairs}$. A $\pi$ bond does not count as an extra pair.</div>
+    <div class="example"><span class="tagline">Worked example: find the lone pairs and the shape of XeOF$_4$.</span>
+      <div class="walk">
+        <div class="ln">Valence electrons of Xe: $8$.</div>
+        <div class="ln">Four F use $4$, one doubly bonded O uses $2$: $8 - 4 - 2 = 2$ electrons remain.</div>
+        <div class="ln">Lone pairs $= 2/2 = 1$.</div>
+        <div class="ln">$\text{SN} = 5 + 1 = 6$: octahedral arrangement, <b>square pyramidal</b> shape.</div>
+      </div>
     </div>
-    <p>Key CSIR-NET cases:</p>
-    <ul>
-      <li><b>$\text{SN} = 5$ (TBP):</b> $\text{PF}_5$ undergoes rapid <b>Berry pseudorotation</b> (axial $\leftrightarrow$ equatorial exchange via a square-pyramidal transition state), making all five $\text{F}$ atoms equivalent on the $^{19}\text{F}$ NMR timescale at room temperature.</li>
-      <li><b>$\text{SN} = 7$ ($\text{IF}_7$, $\text{XeF}_6$):</b> $\text{IF}_7$ is pentagonal bipyramidal; $\text{XeF}_6$ has 1 lone pair and is <b>distorted octahedral</b> (fluxional) in the gas phase.</li>
-    </ul>
-    <div class="remember"><b>Bent's rule:</b> More electronegative groups $\to$ more $p$-character (smaller bond angle, longer bond). Lone pairs $\to$ more $s$-character.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the lone pairs and the shape of the ICl$_4^-$ ion.
+      <div class="hint">Add one electron for the negative charge first.</div>
+      <div class="walk">
+        <div class="ln">$7 + 1 = 8$ electrons on I.</div>
+        <div class="ln">Four Cl use $4$: $8 - 4 = 4$, so 2 lone pairs.</div>
+        <div class="ln">$\text{SN} = 4 + 2 = 6$: <b>square planar</b>.</div>
+      </div>
+    </div>
+    <div class="remember">(valence electrons $\mp$ charge $-$ 1 per single bond $-$ 2 per double-bonded O) divided by 2.</div>
   </section>
 
   <!-- STEP 4 -->
-  <section class="step" data-title="s- & p-block anomalies">
-    <h2>Step 4 · Key s- &amp; p-block trends and anomalies</h2>
-    <div class="idea">
-      <ul>
-        <li><b>$\text{B}_2\text{H}_6$ (Diborane):</b> Contains two 3-center-2-electron ($3c\text{–}2e$) $\text{B–H–B}$ banana bonds and four terminal $2c\text{–}2e$ $\text{B–H}$ bonds.</li>
-        <li><b>$\text{B}_3\text{N}_3\text{H}_6$ (Borazine):</b> Isoelectronic and isostructural with benzene ("inorganic benzene"), but more reactive due to $\text{B}^{\delta+}\text{–N}^{\delta-}$ polarity.</li>
-        <li><b>Oxyacids of Phosphorus:</b> $\text{H}_3\text{PO}_4$ (tribasic, 3 $\text{P–OH}$), $\text{H}_3\text{PO}_3$ (dibasic, 2 $\text{P–OH}$ + 1 $\text{P–H}$), $\text{H}_3\text{PO}_2$ (monobasic, 1 $\text{P–OH}$ + 2 $\text{P–H}$).</li>
-        <li><b>Interhalogens:</b> $\text{XX}'$, $\text{XX}'_3$ (T-shaped), $\text{XX}'_5$ (square pyramidal), $\text{IF}_7$ (pentagonal bipyramidal).</li>
-      </ul>
-    </div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Predict the hybridization and geometry of $\text{ClF}_3$ and $\text{I}_3^-$.
+  <section class="step" data-title="The shapes">
+    <h2>Step 4 · From steric number to shape</h2>
+    <table><tr><th>SN</th><th>Arrangement</th><th>0 lone pairs</th><th>1</th><th>2</th><th>3</th></tr><tr><td>4</td><td>tetrahedron</td><td>tetrahedral</td><td>pyramidal</td><td>bent</td><td>–</td></tr><tr><td>5</td><td>trigonal bipyramid</td><td>TBP</td><td>see-saw</td><td>T-shaped</td><td>linear</td></tr><tr><td>6</td><td>octahedron</td><td>octahedral</td><td>square pyramidal</td><td>square planar</td><td>–</td></tr></table>
+    <div class="idea">In a trigonal bipyramid, <b>lone pairs go equatorial</b>. In an octahedron, two lone pairs go <b>opposite</b> to each other.</div>
+    <p>Repulsion order: lone pair–lone pair $>$ lone pair–bond pair $>$ bond pair–bond pair. So lone pairs squeeze bond angles: CH$_4$ $109.5^\circ$, NH$_3$ $107^\circ$, H$_2$O $104.5^\circ$.</p>
+    <div class="example"><span class="tagline">Worked example: what are the shapes of I$_3^+$ and I$_3^-$? (CSIR December 2013.)</span>
       <div class="walk">
-        <div class="ln">$\text{ClF}_3$: $\text{SN} = \frac{1}{2}(7 + 3) = 5$ ($sp^3d$), 3 bonds + 2 lone pairs (equatorial) $\implies$ <b>T-shaped</b>.</div>
-        <div class="ln">$\text{I}_3^-$: $\text{SN} = \frac{1}{2}(7 + 2 + 1) = 5$ ($sp^3d$), 2 bonds + 3 lone pairs (equatorial) $\implies$ <b>Linear</b>.</div>
+        <div class="ln">Central I in I$_3^+$: $7 - 1 - 2 = 4$ electrons, 2 lone pairs, $\text{SN} = 4$: tetrahedral arrangement (bent ion).</div>
+        <div class="ln">Central I in I$_3^-$: $7 + 1 - 2 = 6$ electrons, 3 lone pairs, $\text{SN} = 5$: trigonal bipyramidal arrangement (linear ion).</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Give the shapes of XeF$_2$ and XeO$_2$F$_2$. (CSIR December 2015.)
+      <div class="walk">
+        <div class="ln">XeF$_2$: $8 - 2 = 6$, 3 lone pairs, $\text{SN} = 5$: <b>linear</b>.</div>
+        <div class="ln">XeO$_2$F$_2$: $8 - 4 - 2 = 2$, 1 lone pair, $\text{SN} = 5$: <b>see-saw</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Equatorial in a TBP; trans (opposite) to each other in an octahedron.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Bent's rule">
+    <h2>Step 5 · Which atom goes where</h2>
+    <div class="idea"><b>Bent\'s rule:</b> the central atom puts more $s$ character into orbitals that point towards electropositive groups (and into lone pairs). More electronegative substituents get the orbitals richer in $p$ character.</div>
+    <p>In a trigonal bipyramid the axial orbitals have less $s$ character, so <b>the electronegative atoms go axial</b>.</p>
+    <ul><li>PCl$_3$F$_2$: both F atoms are axial.</li><li>PF$_3$(CH$_3$)$_2$: the two CH$_3$ groups are equatorial.</li><li>In CH$_2$F$_2$ the F–C–F angle is smaller than the H–C–H angle.</li></ul>
+    <div class="example"><span class="tagline">Worked example: in carbonyl fluoride, COF$_2$, is the F–C–F angle larger or smaller than the F–C–O angle? (CSIR June 2016.)</span>
+      <div class="walk">
+        <div class="ln">The C=O double bond takes more space than a C–F single bond.</div>
+        <div class="ln">So the F–C–F angle is squeezed below $120^\circ$ and is smaller than the F–C–O angle.</div>
+        <div class="ln">C–F is a single bond, so it is longer than C=O.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In PF$_3$Cl$_2$, which positions do the two Cl atoms take?
+      <div class="walk">
+        <div class="ln">F is more electronegative than Cl, so F prefers the axial sites.</div>
+        <div class="ln">Two F are axial; the two Cl are <b>equatorial</b>, with the third F.</div>
+      </div>
+    </div>
+    <div class="remember">Electronegative substituents take orbitals with more $p$ character; in a TBP they go axial.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Bond angles down a group">
+    <h2>Step 6 · Why NH3 and PH3 differ</h2>
+    <table><tr><th>Molecule</th><th>Angle</th></tr><tr><td>NH₃</td><td>107°</td></tr><tr><td>PH₃</td><td>93.5°</td></tr><tr><td>AsH₃</td><td>92°</td></tr><tr><td>NF₃</td><td>102°</td></tr><tr><td>SbCl₃</td><td>97°</td></tr></table>
+    <ul><li>Going down a group the central atom is larger and less electronegative. Bond pairs sit farther out and repel less.</li><li>The $s$ orbital takes little part in bonding in the heavier hydrides, so the angle approaches $90^\circ$ (Drago\'s rule).</li><li>Electronegative substituents pull bond pairs away from the centre and close the angle.</li></ul>
+    <div class="example"><span class="tagline">Worked example: arrange the bond angles in NF$_3$, SbF$_3$ and SbCl$_3$. (CSIR December 2019.)</span>
+      <div class="walk">
+        <div class="ln">N is small and electronegative: NF$_3$ has the largest angle ($102^\circ$).</div>
+        <div class="ln">For Sb, F pulls the pairs further from Sb than Cl does, so SbF$_3$ has the smaller angle ($87^\circ$ against $97^\circ$).</div>
+        <div class="ln">Order: NF$_3$ $>$ SbCl$_3$ $>$ SbF$_3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Arrange H$_2$O, H$_2$S and H$_2$Se by bond angle.
+      <div class="walk">
+        <div class="ln">O is the smallest and most electronegative central atom.</div>
+        <div class="ln">H$_2$O ($104.5^\circ$) $>$ H$_2$S ($92^\circ$) $>$ H$_2$Se ($91^\circ$).</div>
+      </div>
+    </div>
+    <div class="remember">They fall from $107^\circ$ (NH$_3$) towards $90^\circ$: less $s$ mixing and bond pairs farther from the larger, less electronegative atom.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Lewis acids and back-bonding">
+    <h2>Step 7 · Why BF3 is the weakest boron halide acid</h2>
+    <div class="idea">Lewis acid strength towards pyridine: $\text{BF}_3 &lt; \text{BCl}_3 &lt; \text{BBr}_3$. The order is opposite to what electronegativity alone suggests.</div>
+    <p>A filled $2p$ orbital on F overlaps the empty $2p$ orbital on B. This $p\pi$–$p\pi$ donation is strongest for F because the orbitals match in size. It must be lost when a base binds.</p>
+    <div class="example"><span class="tagline">Worked example: arrange the Lewis acidity of BCl$_3$, BPh$_3$ and BMe$_3$ towards pyridine. (CSIR December 2011.)</span>
+      <div class="walk">
+        <div class="ln">Cl withdraws electrons strongly: BCl$_3$ is the strongest.</div>
+        <div class="ln">Phenyl is more electron-withdrawing than methyl.</div>
+        <div class="ln">BCl$_3$ $>$ BPh$_3$ $>$ BMe$_3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of PF$_5$, SbF$_5$, PH$_3$ and SbH$_3$ is the strongest Lewis acid, and which the strongest base? (CSIR December 2018.)
+      <div class="walk">
+        <div class="ln">SbF$_5$ is the strongest acid: large Sb, high oxidation state, and it forms very stable $[\text{SbF}_6]^-$.</div>
+        <div class="ln">PH$_3$ is a stronger base than SbH$_3$: its lone pair is in a more compact orbital.</div>
+      </div>
+    </div>
+    <div class="remember">BF$_3$ &lt; BCl$_3$ &lt; BBr$_3$, because $2p\pi$–$2p\pi$ back-donation is strongest in BF$_3$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Periodic trends and the inert pair">
+    <h2>Step 8 · Ionisation energy, electron affinity and heavy elements</h2>
+    <ul><li>Ionisation energy rises across a period and falls down a group.</li><li>Breaks in the rise: B $&lt;$ Be (a $p$ electron is easier to remove) and O $&lt;$ N (a paired $p$ electron).</li><li>Electron affinity of the halogens: Cl $>$ F $>$ Br, because the small F atom is crowded.</li><li><b>Inert pair effect:</b> for heavy elements the $6s^2$ pair stays on the atom. So Tl$^{+}$, Pb$^{2+}$ and Bi$^{3+}$ are the stable states.</li></ul>
+    <div class="example"><span class="tagline">Worked example: which of Zn, Ga, Ge and As has the lowest first ionisation energy? (CSIR June 2018.)</span>
+      <div class="walk">
+        <div class="ln">Zn has a filled $4s^2$ and $3d^{10}$; it holds its electrons more tightly than Ga.</div>
+        <div class="ln">Ga loses a single $4p$ electron, which is shielded by $4s^2$.</div>
+        <div class="ln">The answer is <b>Ga</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which element among Br, Se, P and As has the lowest first ionisation energy? (CSIR December 2017.)
+      <div class="walk">
+        <div class="ln">Br is far to the right, so its value is high.</div>
+        <div class="ln">As is below P, and left of Se. Se has a paired $4p$ electron but a larger nuclear charge.</div>
+        <div class="ln">The values are about Se $941$ and As $947\ \text{kJ mol}^{-1}$, so Se is lowest by a small margin.</div>
+      </div>
+    </div>
+    <div class="remember">B below Be and O below N. Inert pair: the $ns^2$ pair of heavy p-block elements resists ionisation (Tl$^+$, Pb$^{2+}$).</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Halogens, oxoacids and interhalogens">
+    <h2>Step 9 · Facts that are asked repeatedly</h2>
+    <ul><li>In a phosphorus oxoacid only the O–H hydrogens are acidic. H$_3$PO$_4$ is tribasic, H$_3$PO$_3$ dibasic (one P–H), H$_3$PO$_2$ monobasic (two P–H).</li><li>Dithionous acid H$_2$S$_2$O$_4$ has sulfur $+3$. Dithionic acid H$_2$S$_2$O$_6$ has sulfur $+5$.</li><li>I$_2$ is violet in non-donor solvents and brown in donor solvents: a charge-transfer complex moves $\lambda_{\max}$ to shorter wavelength.</li><li>Interhalogens: XY$_3$ is T-shaped, XY$_5$ square pyramidal, IF$_7$ pentagonal bipyramidal.</li></ul>
+    <div class="example"><span class="tagline">Worked example: which of NCl$_3$, NF$_3$, BiCl$_3$ and PCl$_3$ hydrolyse easily? (CSIR June 2013.)</span>
+      <div class="walk">
+        <div class="ln">PCl$_3$ gives H$_3$PO$_3$ and HCl; BiCl$_3$ gives BiOCl.</div>
+        <div class="ln">NCl$_3$ gives NH$_3$ and HOCl.</div>
+        <div class="ln">NF$_3$ does not: N has no free orbital and F is a very poor leaving group.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Give the oxidation states of sulfur in dithionous and dithionic acids. (CSIR June 2019.)
+      <div class="walk">
+        <div class="ln">H$_2$S$_2$O$_4$: $2 + 2x - 8 = 0$, so $x = +3$.</div>
+        <div class="ln">H$_2$S$_2$O$_6$: $2 + 2x - 12 = 0$, so $x = +5$.</div>
+      </div>
+    </div>
+    <div class="remember">3, 2 and 1: only O–H hydrogens ionise.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · Past questions on shapes</h2>
+    <div class="try"><span class="tagline">📝 CSIR June 2011</span>
+      Among SF$_4$, BF$_4^-$, XeF$_4$ and ICl$_4^-$, how many species have two lone pairs on the central atom?
+      <div class="walk">
+        <div class="ln">SF$_4$: 1. BF$_4^-$: 0. XeF$_4$: 2. ICl$_4^-$: 2.</div>
+        <div class="ln">The answer is <b>2</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012</span>
+      Which of CO$_3^{2-}$, SO$_3$, XeO$_3$ and NO$_3^-$ are planar?
+      <div class="walk">
+        <div class="ln">CO$_3^{2-}$, SO$_3$ and NO$_3^-$ have three bonded O and no lone pair: trigonal planar.</div>
+        <div class="ln">XeO$_3$ has one lone pair: pyramidal.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2016</span>
+      What is the shape of the TeF$_5^-$ ion?
+      <div class="walk">
+        <div class="ln">$6 + 1 - 5 = 2$ electrons, so 1 lone pair and $\text{SN} = 6$.</div>
+        <div class="ln">The shape is <b>square pyramidal</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2017</span>
+      What are the predicted shapes of XeF$_5^-$ and BrF$_5$?
+      <div class="walk">
+        <div class="ln">XeF$_5^-$: $8 + 1 - 5 = 4$, 2 lone pairs, $\text{SN} = 7$: pentagonal bipyramid with axial lone pairs, so <b>pentagonal planar</b>.</div>
+        <div class="ln">BrF$_5$: $7 - 5 = 2$, 1 lone pair, $\text{SN} = 6$: <b>square pyramidal</b>.</div>
+      </div>
+    </div>
+    <div class="remember">XeF$_5^-$ is pentagonal planar (2 lone pairs); BrF$_5$ is square pyramidal (1 lone pair).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Give the shapes of SF$_4$, ClF$_3$ and BrF$_4^-$.
+      <div class="walk">
+        <div class="ln">SF$_4$: see-saw. ClF$_3$: T-shaped. BrF$_4^-$: square planar.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) How many lone pairs are there on all the atoms of I$_3^-$ together?
+      <div class="walk">
+        <div class="ln">Central I has 3; each terminal I has 3. Total $3 + 2\times3 = 9$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Which of SiCl$_4$, POCl$_3$, NF$_3$ and trans-[SnCl$_4$(py)$_2$] have zero dipole moment? (CSIR December 2018.)
+      <div class="walk">
+        <div class="ln">SiCl$_4$ is a regular tetrahedron: zero.</div>
+        <div class="ln">In trans-[SnCl$_4$(py)$_2$] the four Sn–Cl and the two Sn–N bond moments cancel: zero.</div>
+        <div class="ln">POCl$_3$ and NF$_3$ are polar.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Which pair is non-linear and isostructural: SCl$_2$ with I$_3^-$, I$_3^+$, or ClF$_2^-$? (CSIR June 2014.)
+      <div class="walk">
+        <div class="ln">SCl$_2$ is bent with 2 lone pairs.</div>
+        <div class="ln">I$_3^+$ is also bent with 2 lone pairs. The answer is <b>SCl$_2$ and I$_3^+$</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Explain why PF$_5$ shows a single $^{19}$F NMR environment at room temperature, although it has axial and equatorial fluorine atoms.
+      <div class="walk">
+        <div class="ln">PF$_5$ undergoes Berry pseudorotation: two axial and two equatorial bonds exchange through a square pyramidal arrangement.</div>
+        <div class="ln">The barrier is very low, so the exchange is much faster than the NMR time scale.</div>
+        <div class="ln">All five F atoms appear equivalent, as a doublet from coupling to $^{31}$P.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why do lone pairs sit equatorially in a trigonal bipyramid? (2) Why is BF$_3$ a weaker Lewis acid than BBr$_3$?
+      <div class="walk">
+        <div class="ln">(1) An equatorial pair has only two neighbours at $90^\circ$; an axial pair has three.</div>
+        <div class="ln">(2) F donates its lone pairs back into the empty B orbital; that stabilisation is lost on binding a base, and it is larger for F than for Br.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

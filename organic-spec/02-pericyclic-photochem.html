@@ -35,24 +35,15 @@
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Woodward–Hoffmann rules &amp; excited-state reactions</h2>
-    <p>Pericyclic reactions (electrocyclic, cycloaddition, sigmatropic) and organic photochemistry (Norrish Type I &amp; II, Paternò–Büchi, di-$\pi$-methane rearrangement) are guaranteed 8–12 marks in every CSIR-NET exam.</p>
-    <div class="idea"><b>Woodward–Hoffmann Selection Rules (Electrocyclic):</b>
-      <ul>
-        <li>$4n\ \pi$ electrons: <b>Thermal ($\Delta$)</b> $\to$ <b>Conrotatory</b>; <b>Photochemical ($h\nu$)</b> $\to$ <b>Disrotatory</b>.</li>
-        <li>$(4n+2)\ \pi$ electrons: <b>Thermal ($\Delta$)</b> $\to$ <b>Disrotatory</b>; <b>Photochemical ($h\nu$)</b> $\to$ <b>Conrotatory</b>.</li>
-      </ul>
-    </div>
+    <h2>Step 1 · Reactions with no intermediate</h2>
+    <p>Heat turns cis-3,4-dimethylcyclobutene into one diene only, and light gives the opposite stereochemistry. Orbital symmetry explains both.</p>
+    <div class="idea">In a pericyclic reaction all bonds change together around a ring. The symmetry of the frontier orbitals decides what is allowed.</div>
     <div class="rxn">
-      <span data-smiles="C/C=C/C=C\C" data-cap="(2E,4Z)-hexadiene (4π)" data-w="190" data-h="110"></span>
-      <span class="rxn-arrow"><span>Δ (conrotatory)</span><span class="ar">→</span></span>
-      <span data-smiles="C[C@H]1C=C[C@H]1C" data-cap="cis-3,4-dimethylcyclobutene" data-w="180" data-h="115" data-cip="1"></span>
+      <span data-smiles="C/C=C/C=C\C" data-cap="(2E,4Z)-hexadiene" data-w="190" data-h="110"></span>
+      <span class="rxn-arrow"><span>heat (conrotatory) ⇌</span><span class="ar">→</span></span>
+      <span data-smiles="C[C@H]1C=C[C@H]1C" data-cap="3,4-dimethylcyclobutene (cis)" data-w="180" data-h="115" data-cip="1"></span>
     </div>
-    <div class="rxn">
-      <span data-smiles="C/C=C/C=C\C=C\C" data-cap="(2E,4Z,6E)-octatriene (6π)" data-w="205" data-h="110"></span>
-      <span class="rxn-arrow"><span>Δ (disrotatory)</span><span class="ar">→</span></span>
-      <span data-smiles="C[C@H]1C=CC=C[C@H]1C" data-cap="cis-5,6-dimethyl-1,3-cyclohexadiene" data-w="185" data-h="115" data-cip="1"></span>
-    </div>
+    <p>CSIR asks electrocyclic stereochemistry, cycloaddition and sigmatropic classification, and named photoreactions.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -60,46 +51,239 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Under thermal ($\Delta$) conditions, does (2E,4Z,6E)-octatriene undergo conrotatory or disrotatory ring closure? <br>
-      (2) Why is a $[4+2]$ Diels–Alder cycloaddition thermally allowed, while $[2+2]$ is photochemically allowed? <br>
-      (3) Classify the Cope and Claisen rearrangements. <br>
-      (4) What is the product of a **Paternò–Büchi** reaction? <br>
-      (5) What is the key difference between **Norrish Type I** and **Norrish Type II** cleavage of ketones?
+      (1) How many π electrons does buta-1,3-diene have? <br>
+      (2) How many nodes does the lowest π orbital of a conjugated chain have (apart from the molecular plane)? <br>
+      (3) Which conformation must a diene have for a Diels–Alder reaction? <br>
+      (4) What kind of light energy excites a π electron of a diene? <br>
+      (5) What is a concerted reaction?
       <div class="walk">
-        <div class="ln">(1) $6\ \pi$ electrons ($4n+2$, $n=1$) under $\Delta$ $\implies$ <b>Disrotatory</b>.</div>
-        <div class="ln">(2) $[4+2]$ ($6\ \pi$) is $[\pi 4_s + \pi 2_s]$ thermally allowed; $[2+2]$ ($4\ \pi$) requires $h\nu$ for $[\pi 2_s + \pi 2_s]$ suprafacial-suprafacial overlap.</div>
-        <div class="ln">(3) <b>$[3,3]$-sigmatropic</b> rearrangements (proceeding via a chair-like 6-membered transition state).</div>
-        <div class="ln">(4) An <b>oxetane</b> (4-membered cyclic ether) from $[2+2]$ photocycloaddition of a carbonyl + alkene.</div>
-        <div class="ln">(5) <b>Norrish Type I:</b> $\alpha$-cleavage to acyl + alkyl radicals. <b>Norrish Type II:</b> Intramolecular $\gamma$-H abstraction giving a 1,4-diradical $\to$ alkene + enol (or cyclobutanol).</div>
+        <div class="ln">(1) 4.</div>
+        <div class="ln">(2) None.</div>
+        <div class="ln">(3) s-cis.</div>
+        <div class="ln">(4) Ultraviolet.</div>
+        <div class="ln">(5) One in which bonds break and form in a single step.</div>
       </div>
     </div>
+    <div class="remember">Electrocyclic, cycloaddition and sigmatropic.</div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Sigmatropic shifts & photochemistry">
-    <h2>Step 3 · Sigmatropic shifts &amp; di-$\pi$-methane rearrangement</h2>
-    <div class="idea">
-      <ul>
-        <li><b>$[1,5]$-H shift:</b> $6\ e^-$ $\implies$ <b>suprafacial</b> under $\Delta$ (very facile).</li>
-        <li><b>$[1,3]$-H shift:</b> $4\ e^-$ $\implies$ antarafacial under $\Delta$ (geometrically forbidden in small rings), suprafacial under $h\nu$.</li>
-        <li><b>Di-$\pi$-methane rearrangement:</b> $1,4$-diene (under $h\nu$, sensitizer) $\to$ vinylcyclopropane.</li>
-      </ul>
+  <section class="step" data-title="Frontier orbitals">
+    <h2>Step 3 · Count nodes, read the ends</h2>
+    <div class="idea">In the $k$th π orbital of a chain there are $k-1$ nodes. The two terminal lobes are in phase for $k$ odd and out of phase for $k$ even.</div>
+    <p>For a thermal reaction use the HOMO of the ground state. For a photochemical reaction one electron has been promoted, so use the next orbital up.</p>
+    <div class="example"><span class="tagline">Worked example: how many nodes has the HOMO of hexa-1,3,5-triene in the ground state? (CSIR December 2013.)</span>
+      <div class="walk">
+        <div class="ln">Six electrons fill $\psi_1, \psi_2, \psi_3$.</div>
+        <div class="ln">$\psi_3$ has <b>two</b> nodes.</div>
+      </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the HOMO of hexatriene after photochemical excitation, and how are its end lobes related?
+      <div class="walk">
+        <div class="ln">One electron moves to $\psi_4$.</div>
+        <div class="ln">$\psi_4$ has 3 nodes; its end lobes are <b>out of phase</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$k-1$ nodes; ends in phase for odd $k$, out of phase for even $k$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Electrocyclic reactions">
+    <h2>Step 4 · Conrotatory or disrotatory</h2>
+    <table><tr><th>π electrons</th><th>Heat</th><th>Light</th></tr><tr><td>4n (4, 8)</td><td>conrotatory</td><td>disrotatory</td></tr><tr><td>4n+2 (2, 6)</td><td>disrotatory</td><td>conrotatory</td></tr></table>
+    <div class="idea">Conrotatory: both ends turn the same way. Disrotatory: they turn opposite ways. Ends in phase need disrotation to bond.</div>
     <div class="rxn">
-      <span data-smiles="C=C[C@@H](C)[C@@H](C)C=C" data-cap="meso-3,4-dimethyl-1,5-hexadiene" data-w="195" data-h="115" data-cip="1"></span>
-      <span class="rxn-arrow"><span>Δ ([3,3]-Cope, chair TS)</span><span class="ar">→</span></span>
-      <span data-smiles="C/C=C/CC/C=C\C" data-cap="(2E,6Z)-2,6-octadiene" data-w="195" data-h="115" data-cip="1"></span>
+      <span data-smiles="C/C=C/C=C\C=C\C" data-cap="(2E,4Z,6E)-octatriene" data-w="205" data-h="110"></span>
+      <span class="rxn-arrow"><span>heat (disrotatory)</span><span class="ar">→</span></span>
+      <span data-smiles="C[C@H]1C=CC=C[C@H]1C" data-cap="5,6-dimethylcyclohexa-1,3-diene (cis)" data-w="185" data-h="115" data-cip="1"></span>
     </div>
+    <div class="example"><span class="tagline">Worked example: which product does (2E,4Z,6E)-octatriene give on heating?</span>
+      <div class="walk">
+        <div class="ln">6 π electrons under heat: disrotatory.</div>
+        <div class="ln">The two outer methyl groups end up <b>cis</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      And which product forms from the same triene with light?
+      <div class="walk">
+        <div class="ln">6 π electrons with light: conrotatory.</div>
+        <div class="ln">The methyl groups are <b>trans</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$4n$: heat con, light dis. $4n+2$: heat dis, light con.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Cycloadditions">
+    <h2>Step 5 · Which ones are allowed</h2>
+    <div class="idea">With both components suprafacial: $4n+2$ electrons are allowed by heat ([4+2]), $4n$ electrons by light ([2+2]).</div>
+    <ul><li>Diels–Alder is stereospecific: cis dienophiles give cis products.</li><li>The <b>endo</b> adduct is usually formed faster (secondary orbital overlap).</li><li>Normal demand: electron-rich diene, electron-poor dienophile.</li></ul>
+    <div class="example"><span class="tagline">Worked example: which diene reacts fastest in a Diels–Alder reaction: (2E,4E)- or (2Z,4Z)-hexa-2,4-diene? (CSIR June 2014.)</span>
+      <div class="walk">
+        <div class="ln">The diene must adopt s-cis.</div>
+        <div class="ln">In the (Z,Z) isomer the two methyls collide in that shape.</div>
+        <div class="ln">The <b>(2E,4E)</b> isomer is fastest.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the symmetry label of the concerted photochemical dimerisation of two alkenes to a cyclobutane? (CSIR June 2011.)
+      <div class="walk">
+        <div class="ln">Four electrons, photochemical.</div>
+        <div class="ln">Both components react suprafacially: $[\pi2_s + \pi2_s]$.</div>
+      </div>
+    </div>
+    <div class="remember">[4+2] thermally; [2+2] photochemically.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Sigmatropic shifts">
+    <h2>Step 6 · A σ bond moves</h2>
+    <div class="idea">An $[i,j]$ shift moves a σ bond by $i$ atoms on one side and $j$ on the other. Thermally: [1,5]-H is suprafacial, [1,3]-H would need to be antarafacial, [3,3] goes through a chair.</div>
+    <div class="rxn">
+      <span data-smiles="C=C[C@@H](C)[C@@H](C)C=C" data-cap="3,4-dimethylhexa-1,5-diene (meso)" data-w="195" data-h="115" data-cip="1"></span>
+      <span class="rxn-arrow"><span>heat, Cope (chair)</span><span class="ar">→</span></span>
+      <span data-smiles="C/C=C/CC/C=C\C" data-cap="(2E,6Z)-octa-2,6-diene" data-w="195" data-h="115"></span>
+    </div>
+    <div class="example"><span class="tagline">Worked example: what does allyl phenyl ether give on heating? (CSIR June 2011.)</span>
+      <div class="walk">
+        <div class="ln">A [3,3] shift (Claisen) puts the allyl group on the ortho carbon.</div>
+        <div class="ln">Tautomerisation gives <b>o-allylphenol</b>. (If both ortho positions are blocked, a second Cope step gives the para product.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Classify the rearrangement of an allyl sulfoxide to an allyl sulfenate ester.
+      <div class="walk">
+        <div class="ln">Count from the S–C bond: two atoms on one side, three on the other.</div>
+        <div class="ln">It is a <b>[2,3]-sigmatropic shift</b>.</div>
+      </div>
+    </div>
+    <div class="remember">[1,5]-H suprafacial; [1,3]-H antarafacial (rarely possible); [3,3] via a chair.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Light and excited states">
+    <h2>Step 7 · What happens after absorption</h2>
+    <ul><li>Absorption gives a singlet excited state $S_1$.</li><li>$S_1$ can fluoresce, lose heat, react, or cross to the triplet $T_1$ (intersystem crossing).</li><li>$T_1 \to S_0$ emission is phosphorescence: slow, because it is spin forbidden.</li><li>Quantum yield = molecules reacted ÷ photons absorbed.</li></ul>
+    <div class="idea">A <b>sensitiser</b> absorbs the light, crosses to its triplet and passes the triplet energy to the substrate, which must have a lower triplet energy.</div>
+    <div class="example"><span class="tagline">Worked example: why is benzophenone a good triplet sensitiser?</span>
+      <div class="walk">
+        <div class="ln">Its intersystem crossing is almost 100 % efficient.</div>
+        <div class="ln">Its triplet energy (about 290 kJ mol$^{-1}$) is high enough for many dienes.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A reaction uses 0.020 mol of substrate while the sample absorbs 0.010 einstein. Find the quantum yield.
+      <div class="walk">
+        <div class="ln">$\Phi = 0.020/0.010 = 2$.</div>
+        <div class="ln">A value above 1 points to a chain or to two molecules reacting per photon.</div>
+      </div>
+    </div>
+    <div class="remember">$\Phi$ = molecules reacted per photon absorbed. A sensitiser transfers its triplet energy to the substrate.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Named photoreactions">
+    <h2>Step 8 · Carbonyls and dienes</h2>
     <div class="rxn">
       <span data-smiles="O=C(c1ccccc1)c1ccccc1" data-cap="benzophenone" data-w="175" data-h="110"></span>
-      <span class="rxn-arrow"><span>+ isobutene, hν (Paternò–Büchi)</span><span class="ar">→</span></span>
+      <span class="rxn-arrow"><span>isobutene, light</span><span class="ar">→</span></span>
       <span data-smiles="CC1(C)COC1(c1ccccc1)c1ccccc1" data-cap="3,3-dimethyl-2,2-diphenyloxetane" data-w="195" data-h="120"></span>
     </div>
     <div class="rxn">
       <span data-smiles="C1=CC2C=CC1C=C2" data-cap="barrelene" data-w="165" data-h="110"></span>
-      <span class="rxn-arrow"><span>hν, sensitiser (T₁ DPM)</span><span class="ar">→</span></span>
+      <span class="rxn-arrow"><span>light, sensitiser</span><span class="ar">→</span></span>
       <span data-smiles="C1=CC2C3C2C=CC13" data-cap="semibullvalene" data-w="165" data-h="110"></span>
     </div>
+    <ul><li><b>Norrish I:</b> the C–C bond next to C=O breaks to give two radicals.</li><li><b>Norrish II:</b> a γ H is taken by the excited O; the 1,4-diradical cleaves to an alkene and an enol, or closes to a cyclobutanol.</li><li><b>Paternò–Büchi:</b> carbonyl + alkene → oxetane.</li><li><b>Di-π-methane:</b> a 1,4-diene → vinylcyclopropane.</li></ul>
+    <div class="example"><span class="tagline">Worked example: which products does pentan-2-one give by Norrish type II cleavage?</span>
+      <div class="walk">
+        <div class="ln">The γ H is on C5.</div>
+        <div class="ln">Cleavage between C3 and C4 gives <b>ethene and propanone</b> (via its enol).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which two radicals form first in the Norrish type I cleavage of butan-2-one?
+      <div class="walk">
+        <div class="ln">The bond to the more stable radical breaks faster.</div>
+        <div class="ln"><b>Ethyl radical and acetyl radical</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Type I: α-cleavage to radicals. Type II: γ-H abstraction, then a 1,4-diradical gives alkene + enol or a cyclobutanol.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 9 · How to attack a pericyclic question</h2>
+    <div class="try"><span class="tagline">📝 Method question</span>
+      A decatetraene undergoes a thermal ring closure followed by a second one: first 8 π, then 6 π. State the rotation mode of each step.
+      <div class="walk">
+        <div class="ln">$8 = 4n$, heat: <b>conrotatory</b>.</div>
+        <div class="ln">$6 = 4n+2$, heat: <b>disrotatory</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Method question</span>
+      cis-3,4-Dimethylcyclobutene is heated. Which hexa-2,4-diene forms?
+      <div class="walk">
+        <div class="ln">4 π, heat: conrotatory.</div>
+        <div class="ln">The product is <b>(2E,4Z)</b>-hexa-2,4-diene.</div>
+      </div>
+    </div>
+    <div class="remember">The number of electrons involved, heat or light, and the topology (rotation mode or supra/antara).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 10 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Ring closure of butadiene by light: con or dis?
+      <div class="walk">
+        <div class="ln">4 π with light: disrotatory.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) Is a thermal [1,5]-H shift in penta-1,3-diene allowed?
+      <div class="walk">
+        <div class="ln">Yes, suprafacially.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Cyclopentadiene and maleic anhydride give which adduct mainly?
+      <div class="walk">
+        <div class="ln">The endo adduct, with the anhydride under the diene; both H atoms stay cis.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) racemic-3,4-Dimethylhexa-1,5-diene undergoes the Cope rearrangement. Main product?
+      <div class="walk">
+        <div class="ln">Chair with both methyls pseudo-equatorial: (2E,6E)-octa-2,6-diene.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Use the frontier orbitals to show that a thermal supra–supra [2+2] is forbidden.
+      <div class="walk">
+        <div class="ln">The HOMO of one alkene (π, ends in phase) meets the LUMO of the other (π*, ends out of phase).</div>
+        <div class="ln">One end overlaps in phase and the other out of phase, so no net bonding.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why does light reverse the selection rules? (2) Why is phosphorescence slower than fluorescence?
+      <div class="walk">
+        <div class="ln">(1) The highest occupied orbital is now the next one, whose end symmetry is opposite.</div>
+        <div class="ln">(2) It needs a change of spin (triplet to singlet), which is forbidden and only weakly allowed by spin–orbit coupling.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

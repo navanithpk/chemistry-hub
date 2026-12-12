@@ -35,17 +35,15 @@
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Aromaticity, carbenes, nitrenes &amp; rearrangements</h2>
-    <p>CSIR-NET organic questions heavily test Hückel vs. Möbius aromaticity, homoaromaticity, and the generation/reactivity of reactive intermediates (carbocations, carbanions, radicals, carbenes, nitrenes, and benzynes).</p>
-    <div class="idea"><b>Hückel's Rule:</b> Planar, cyclic, fully conjugated systems with $(4n + 2)\ \pi$ electrons are <b>aromatic</b>; $(4n)\ \pi$ systems are <b>antiaromatic</b> (if planar) or <b>non-aromatic</b> (if puckered, e.g., COT).</div>
+    <h2>Step 1 · Six electrons that change everything</h2>
+    <p>Cyclopentadiene is about as acidic as water, $10^{30}$ times more acidic than an alkane. Its anion is aromatic. Counting $\pi$ electrons explains it.</p>
+    <div class="idea">A planar ring with a continuous loop of $p$ orbitals is unusually stable with $4n+2$ $\pi$ electrons and unusually unstable with $4n$.</div>
     <div class="chem-row">
-      <span data-smiles="[cH-]1cccc1" data-cap="C₅H₅⁻ (6π, aromatic)" data-w="160" data-h="110"></span>
-      <span data-smiles="[cH+]1cccccc1" data-cap="tropylium C₇H₇⁺ (6π, aromatic)" data-w="170" data-h="110"></span>
-      <span data-smiles="C1=CC=CC=CC=C1" data-cap="COT (8π tub, non-aromatic)" data-w="170" data-h="110"></span>
-      <span data-smiles="c1ccc2cccc2cc1" data-cap="azulene (10π, aromatic)" data-w="180" data-h="110"></span>
-      <span data-smiles="C1=CC=CC2=CC=CC=C1C2" data-cap="1,6-methano[10]annulene (10π)" data-w="185" data-h="115"></span>
-      <span data-smiles="C/1=C\C=C\C=C/C=C\C=C\C=C/C=C\C=C\C=C1" data-cap="[18]annulene (18π, aromatic)" data-w="185" data-h="125"></span>
+      <span data-smiles="[cH-]1cccc1" data-cap="C₅H₅⁻ (6π)" data-w="185" data-h="115"></span>
+      <span data-smiles="[cH+]1cccccc1" data-cap="tropylium, C₇H₇⁺ (6π)" data-w="185" data-h="115"></span>
+      <span data-smiles="c1ccc2cccc2cc1" data-cap="azulene (10π)" data-w="185" data-h="115"></span>
     </div>
+    <p>CSIR asks which species are aromatic, acidity and reactivity orders, NMR shifts of annulenes, and the products of carbocation, carbene and nitrene reactions.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -53,41 +51,251 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Classify cyclopentadienyl anion ($\text{C}_5\text{H}_5^-$) and tropylium cation ($\text{C}_7\text{H}_7^+$). <br>
-      (2) Why is [10]-annulene non-aromatic despite having $10\ \pi$ electrons? <br>
-      (3) What is the difference between a <b>singlet</b> and a <b>triplet</b> carbene in terms of hybridization and stereospecificity? <br>
-      (4) Which intermediate is formed in the Hoffmann, Curtius, and Lossen rearrangements? <br>
-      (5) Why does $\text{CHCl}_3 + \text{KOH}$ with an alkene give a stereospecific cyclopropane?
+      (1) How many $\pi$ electrons does benzene have? <br>
+      (2) How many π electrons does a lone pair in a p orbital contribute to a ring? <br>
+      (3) Which is the more stable carbocation: ethyl or tert-butyl? <br>
+      (4) Name the reactive species that has a divalent carbon with six valence electrons. <br>
+      (5) What is the hybridisation of the carbon in a simple carbocation?
       <div class="walk">
-        <div class="ln">(1) Both have $6\ \pi$ electrons ($n=1$), planar, cyclic, conjugated $\implies$ <b>aromatic</b>.</div>
-        <div class="ln">(2) Internal $\text{H–H}$ steric clash forces the ring out of planarity $\implies$ <b>non-aromatic</b>.</div>
-        <div class="ln">(3) Singlet ($sp^2$, paired $e^-$, bent) adds <b>stereospecifically</b> (syn) to alkenes; Triplet ($sp$ or bent $sp^2$, 2 unpaired $e^-$) adds <b>non-stereospecifically</b> via a diradical.</div>
-        <div class="ln">(4) An <b>acyl nitrene</b> (rearranging to an <b>isocyanate</b>, $\text{R–N=C=O}$).</div>
-        <div class="ln">(5) It generates <b>singlet dichlorocarbene</b> ($:\text{CCl}_2$), which undergoes concerted stereospecific $[2+1]$ cycloaddition.</div>
+        <div class="ln">(1) Six.</div>
+        <div class="ln">(2) Two.</div>
+        <div class="ln">(3) tert-Butyl.</div>
+        <div class="ln">(4) A carbene.</div>
+        <div class="ln">(5) sp², with an empty p orbital.</div>
+      </div>
+    </div>
+    <div class="remember">Cyclic, planar, fully conjugated, and $4n+2$ $\pi$ electrons.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Counting π electrons">
+    <h2>Step 3 · Aromatic, antiaromatic or non-aromatic</h2>
+    <ul><li>A double bond gives 2.</li><li>A carbanion or a lone pair in a $p$ orbital gives 2 (pyrrole N, furan O: one pair only).</li><li>A carbocation (empty p orbital) gives 0.</li><li>A lone pair in the plane of the ring gives 0 (pyridine N).</li></ul>
+    <div class="idea">$4n+2$: aromatic. $4n$ and planar: antiaromatic. Not planar or not conjugated all round: non-aromatic. Cyclooctatetraene bends into a tub to avoid being antiaromatic.</div>
+    <div class="chem-row">
+      <span data-smiles="C1=CC=CC=CC=C1" data-cap="cyclooctatetraene (tub, non-aromatic)" data-w="185" data-h="115"></span>
+      <span data-smiles="c1ccncc1" data-cap="pyridine" data-w="185" data-h="115"></span>
+      <span data-smiles="c1cc[nH]c1" data-cap="pyrrole" data-w="185" data-h="115"></span>
+    </div>
+    <div class="example"><span class="tagline">Worked example: classify the cyclopropenyl cation, the cyclopentadienyl cation and pyrrole.</span>
+      <div class="walk">
+        <div class="ln">Cyclopropenyl cation: 2 electrons, $n = 0$: aromatic.</div>
+        <div class="ln">Cyclopentadienyl cation: 4 electrons: antiaromatic.</div>
+        <div class="ln">Pyrrole: $4 + 2 = 6$: aromatic.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which is more acidic, cyclopentadiene or cycloheptatriene?
+      <div class="walk">
+        <div class="ln">Cyclopentadiene gives a $6\pi$ aromatic anion.</div>
+        <div class="ln">Cycloheptatriene would give an $8\pi$ anion.</div>
+        <div class="ln"><b>Cyclopentadiene</b> is far more acidic.</div>
+      </div>
+    </div>
+    <div class="remember">Six each: pyrrole and the anion use one lone pair; pyridine\'s lone pair is in the ring plane and is not counted.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Annulenes and homoaromaticity">
+    <h2>Step 4 · Ring currents you can see by NMR</h2>
+    <div class="idea">An aromatic ring current shields protons <b>inside</b> the ring and deshields protons <b>outside</b>. An antiaromatic ring does the opposite.</div>
+    <div class="chem-row">
+      <span data-smiles="C/1=C\C=C\C=C/C=C\C=C\C=C/C=C\C=C\C=C1" data-cap="[18]annulene" data-w="195" data-h="135"></span>
+      <span data-smiles="C1=CC=CC2=CC=CC=C1C2" data-cap="1,6-methano[10]annulene" data-w="185" data-h="120"></span>
+    </div>
+    <ul><li>[10]Annulene itself cannot be flat, because of angle strain and clashing inner H atoms. A CH$_2$ bridge makes it planar enough to be aromatic.</li><li><b>Homoaromatic:</b> the loop of $p$ orbitals is closed through space across one $sp^3$ carbon (homotropylium ion).</li></ul>
+    <div class="example"><span class="tagline">Worked example: for [18]annulene, which statements are right: (A) it is aromatic, (B) the inner protons resonate at $\delta\,9.28$, (C) six protons are in the shielded zone? (CSIR December 2012.)</span>
+      <div class="walk">
+        <div class="ln">$18 = 4(4)+2$: aromatic, so A is right.</div>
+        <div class="ln">Inner protons are shielded ($\delta$ about $-3$); the outer twelve are near $\delta\,9.3$. B is wrong.</div>
+        <div class="ln">There are 6 inner protons, so C is right. Answer: <b>A and C</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the $^1$H NMR spectrum of 1,6-methano[10]annulene, where do the bridge CH$_2$ protons appear: near $\delta\,7$ or below $\delta\,0$?
+      <div class="walk">
+        <div class="ln">The bridge sits above the aromatic ring, in the shielding region.</div>
+        <div class="ln">They appear <b>below 0</b> (about $-0.5$).</div>
+      </div>
+    </div>
+    <div class="remember">Inner protons are strongly shielded (negative $\delta$), outer protons deshielded ([18]annulene: about $-3$ and $+9.3$).</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Reactivity of heteroaromatics">
+    <h2>Step 5 · Which ring reacts fastest</h2>
+    <div class="idea">In electrophilic substitution, five-membered heterocycles are electron rich and pyridine is electron poor: <b>pyrrole &gt; furan &gt; thiophene &gt; benzene &gt; pyridine</b>.</div>
+    <p>Pyrrole reacts at C2, where the positive charge of the intermediate is spread over more atoms. Indole reacts at C3, which keeps the benzene ring aromatic.</p>
+    <div class="example"><span class="tagline">Worked example: order pyrrole, pyridine and indole by reactivity towards electrophiles. (CSIR December 2011.)</span>
+      <div class="walk">
+        <div class="ln">Pyridine is deactivated by the electronegative N.</div>
+        <div class="ln">Indole is activated, but less than pyrrole.</div>
+        <div class="ln"><b>pyrrole &gt; indole &gt; pyridine</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which is the stronger base, pyrrole or pyridine, and why?
+      <div class="walk">
+        <div class="ln">Pyridine\'s lone pair lies in the ring plane and is free.</div>
+        <div class="ln">Pyrrole\'s pair is part of the sextet: protonation destroys aromaticity.</div>
+        <div class="ln"><b>Pyridine</b> is much more basic.</div>
+      </div>
+    </div>
+    <div class="remember">Pyrrole &gt; furan &gt; thiophene &gt; benzene &gt; pyridine.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Carbocations">
+    <h2>Step 6 · Stability and rearrangement</h2>
+    <ul><li>Stabilised by resonance, hyperconjugation and neighbouring lone pairs: benzylic, allylic, $3^\circ &gt; 2^\circ &gt; 1^\circ$.</li><li>A bridgehead cation in a small bicycle cannot become planar, so it hardly forms (Bredt).</li><li>Neighbouring groups can assist: retention of configuration and a large rate increase.</li></ul>
+    <div class="idea">A carbocation rearranges by a 1,2-shift of H or an alkyl group whenever a more stable cation results.</div>
+    <div class="chem-row">
+      <span data-smiles="BrC12CCC(C1)CC2" data-cap="1-bromonorbornane: no SN1" data-w="185" data-h="115"></span>
+      <span data-smiles="Cc1ccc(S(=O)(=O)O[C@@H]2[C@H]3C=C[C@@H]2CC3)cc1" data-cap="anti-7-norbornenyl tosylate" data-w="215" data-h="130"></span>
+    </div>
+    <div class="example"><span class="tagline">Worked example: why does anti-7-norbornenyl tosylate solvolyse about $10^{11}$ times faster than the saturated analogue?</span>
+      <div class="walk">
+        <div class="ln">The C=C bond lies anti to the leaving group.</div>
+        <div class="ln">It donates into the developing empty orbital (π participation).</div>
+        <div class="ln">A non-classical, delocalised cation forms, and the product keeps the configuration.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      3,3-Dimethylbutan-2-ol is treated with acid. Which alkene is the major product?
+      <div class="walk">
+        <div class="ln">Loss of water gives a secondary cation.</div>
+        <div class="ln">A methyl group shifts to give a tertiary cation.</div>
+        <div class="ln">Loss of H gives <b>2,3-dimethylbut-2-ene</b>.</div>
+      </div>
+    </div>
+    <div class="remember">When a 1,2-shift of H or alkyl gives a more stable cation.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Carbenes and nitrenes">
+    <h2>Step 7 · Singlet or triplet</h2>
+    <table><tr><th></th><th>Singlet</th><th>Triplet</th></tr><tr><td>electrons</td><td>paired</td><td>two unpaired</td></tr><tr><td>shape</td><td>bent (about 103°)</td><td>wider angle (about 135°)</td></tr><tr><td>addition to alkene</td><td>concerted, stereospecific</td><td>stepwise, mixture</td></tr></table>
+    <div class="idea">CHCl$_3$ with base gives <b>singlet</b> :CCl$_2$ (the Cl lone pairs stabilise it). It adds to an alkene with retention of the alkene geometry.</div>
+    <ul><li>Acyl nitrenes rearrange to isocyanates: Curtius (acyl azide), Hofmann (amide + Br$_2$/base), Lossen (hydroxamic acid).</li><li>The migrating group keeps its configuration.</li></ul>
+    <div class="example"><span class="tagline">Worked example: what is the product of (S)-2-methylbutanamide with Br$_2$ and NaOH?</span>
+      <div class="walk">
+        <div class="ln">This is the Hofmann rearrangement.</div>
+        <div class="ln">The alkyl group moves from C to N with retention.</div>
+        <div class="ln">The product is <b>(S)-butan-2-amine</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Dichlorocarbene adds to cis-but-2-ene. How many cyclopropane products form?
+      <div class="walk">
+        <div class="ln">Singlet addition is concerted.</div>
+        <div class="ln">Only the cis-dimethyl product forms: <b>one</b> (a meso compound).</div>
+      </div>
+    </div>
+    <div class="remember">Singlet: concerted and stereospecific. Triplet: stepwise diradical, stereochemistry scrambles.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Rearrangements">
+    <h2>Step 8 · Migration to an electron-poor atom</h2>
+    <table><tr><th>Reaction</th><th>Starting material</th><th>Product</th></tr><tr><td>Beckmann</td><td>ketoxime, acid</td><td>amide (group anti to OH migrates)</td></tr><tr><td>Baeyer–Villiger</td><td>ketone, peracid</td><td>ester</td></tr><tr><td>pinacol</td><td>1,2-diol, acid</td><td>ketone</td></tr><tr><td>Wolff</td><td>α-diazoketone</td><td>ketene</td></tr></table>
+    <div class="rxn">
+      <span data-smiles="COc1ccc(/C(=N/O)c2ccccc2)cc1" data-cap="(E)-ketoxime" data-w="205" data-h="120"></span>
+      <span class="rxn-arrow"><span>H⁺, heat</span><span class="ar">→</span></span>
+      <span data-smiles="COc1ccc(NC(=O)c2ccccc2)cc1" data-cap="amide" data-w="205" data-h="120"></span>
+    </div>
+    <div class="idea">Baeyer–Villiger migratory aptitude: <b>tertiary alkyl &gt; secondary alkyl ≈ aryl &gt; primary alkyl &gt; methyl</b>.</div>
+    <div class="example"><span class="tagline">Worked example: what does acetophenone give with a peracid?</span>
+      <div class="walk">
+        <div class="ln">Phenyl migrates in preference to methyl.</div>
+        <div class="ln">The product is <b>phenyl acetate</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What does tert-butyl methyl ketone give with a peracid?
+      <div class="walk">
+        <div class="ln">tert-Butyl migrates in preference to methyl.</div>
+        <div class="ln">The product is <b>tert-butyl acetate</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Beckmann: the group anti to OH. Baeyer–Villiger: the better migrator (tertiary &gt; secondary ≈ aryl &gt; primary &gt; methyl).</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Benzyne">
+    <h2>Step 9 · A triple bond in a ring</h2>
+    <div class="idea">Aryl halides with NaNH$_2$ lose HX to give benzyne, which then adds a nucleophile at <b>either</b> end of the strained triple bond.</div>
+    <div class="example"><span class="tagline">Worked example: chlorobenzene labelled with $^{14}$C at C1 reacts with NaNH$_2$ in liquid NH$_3$. Where is the label in the aniline?</span>
+      <div class="walk">
+        <div class="ln">Benzyne is formed between C1 and C2.</div>
+        <div class="ln">NH$_2^-$ can attack C1 or C2 equally.</div>
+        <div class="ln">About half the aniline carries the label at C1 and half at C2.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which diene traps benzyne to give a bridged adduct from furan?
+      <div class="walk">
+        <div class="ln">Benzyne is a very reactive dienophile.</div>
+        <div class="ln">Furan is the diene: the Diels–Alder adduct is 1,4-epoxy-1,4-dihydronaphthalene.</div>
+      </div>
+    </div>
+    <div class="remember">The nucleophile ends up at the carbon bearing X and at its neighbour (isotope scrambling), and benzyne can be trapped by furan.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 10 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Is cyclooctatetraene dianion aromatic?
+      <div class="walk">
+        <div class="ln">$8 + 2 = 10$ electrons, planar: aromatic.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) Arrange benzyl, ethyl and tert-butyl cations by stability.
+      <div class="walk">
+        <div class="ln">Benzyl and tert-butyl are both far above ethyl. In the gas phase tert-butyl is slightly above benzyl.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Why does 4-pyrone have a large dipole moment and protonate on the carbonyl oxygen?
+      <div class="walk">
+        <div class="ln">The charge-separated form is an aromatic pyrylium oxide.</div>
+        <div class="ln">This places negative charge on the carbonyl oxygen.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Which of cyclopropenone and cyclopentadienone is stable?
+      <div class="walk">
+        <div class="ln">Cyclopropenone: the polar form leaves a $2\pi$ aromatic cation: stable.</div>
+        <div class="ln">Cyclopentadienone: the polar form is a $4\pi$ antiaromatic cation: it dimerises.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Use a Frost circle to show why cyclobutadiene is a diradical if square.
+      <div class="walk">
+        <div class="ln">Put a square in a circle with one corner down.</div>
+        <div class="ln">One level lies at $\alpha + 2\beta$, two at $\alpha$, one at $\alpha - 2\beta$.</div>
+        <div class="ln">Four electrons fill the lowest and leave one in each of the two degenerate levels.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 3 -->
-  <section class="step" data-title="Reactive intermediates & named reactions">
-    <h2>Step 3 · Carbocations, carbanions, benzynes &amp; rearrangements</h2>
-    <div class="idea">
-      <ul>
-        <li><b>Non-classical carbocations:</b> Norbornyl cation ($3c\text{–}2e$ bridged structure) explains rapid solvolysis and retention of configuration.</li>
-        <li><b>Bredt's rule:</b> Bridgehead carbocations/alkenes are unstable in small bicyclic systems (e.g., $[2.2.1]$).</li>
-        <li><b>Benzyne:</b> Generated from aryl halides + $\text{NaNH}_2/\text{NH}_3$ (elimination–addition); undergoes nucleophilic addition and Diels–Alder reactions.</li>
-        <li><b>Beckmann rearrangement:</b> Ketoxime $\to$ amide (group <b>anti</b> to $-\text{OH}$ migrates).</li>
-      </ul>
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why does cyclooctatetraene prefer a tub shape? (2) Why does the migrating group keep its configuration?
+      <div class="walk">
+        <div class="ln">(1) A flat form would be antiaromatic ($8\pi$) and angle strained.</div>
+        <div class="ln">(2) It moves with its bonding pair and never becomes free: the new bond forms on the same face as the old one.</div>
+      </div>
     </div>
-    <div class="rxn">
-      <span data-smiles="COc1ccc(/C(=N/O)c2ccccc2)cc1" data-cap="(E)-ketoxime" data-w="205" data-h="120"></span>
-      <span class="rxn-arrow"><span>H⁺, Δ (Beckmann)</span><span class="ar">→</span></span>
-      <span data-smiles="COc1ccc(NC(=O)c2ccccc2)cc1" data-cap="anti p-MeO-Ph migrates" data-w="205" data-h="120"></span>
-    </div>
-    <div class="chem-row">
-      <span data-smiles="Cc1ccc(S(=O)(=O)O[C@@H]2[C@H]3C=C[C@@H]2CC3)cc1" data-cap="anti-7-norbornenyl OTs (π-NGP, ~10¹¹×)" data-w="225" data-h="130"></span>
-      <span data-smiles="BrC12CCC(C1)CC2" data-cap="1-bromonorbornane (Bredt's rule)" data-w="185" data-h="120"></span>
-    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

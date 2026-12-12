@@ -35,17 +35,10 @@
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Structure elucidation from combined spectra</h2>
-    <p>CSIR-NET Part C always features 4-mark structure-determination problems combining <b>DBE (Double Bond Equivalents)</b>, <b>IR</b>, <b>$^1$H / $^{13}$C NMR</b>, <b>UV-Vis (Woodward–Fieser)</b>, and <b>Mass Spectrometry (McLafferty, nitrogen rule)</b>.</p>
-    <div class="idea"><b>Double Bond Equivalent (DBE / IHD):</b>
-      $$\text{DBE} = C - \frac{H + X}{2} + \frac{N}{2} + 1$$
-      Each ring or $\pi$-bond contributes $1$ to DBE; a benzene ring contributes $4$.
-    </div>
-    <div class="chem-row">
-      <span data-smiles="CC1=C(C)C=CCC1" data-cap="homoannular diene (λ_max = 273 nm)" data-w="185" data-h="115"></span>
-      <span data-smiles="C1(=CCCCC1)C2=CCCCC2" data-cap="bicyclic diene (λ_max = 234 nm)" data-w="205" data-h="115"></span>
-      <span data-smiles="CC1=CC(=O)CCC1" data-cap="3-methylcyclohex-2-enone (227 nm)" data-w="185" data-h="115"></span>
-    </div>
+    <h2>Step 1 · Four spectra, one structure</h2>
+    <p>A few milligrams of an unknown compound are enough to fix its structure. Mass spectrometry gives the formula, IR the functional groups, NMR the skeleton, and UV the conjugation.</p>
+    <div class="idea">Work in a fixed order: formula, degree of unsaturation, functional groups, fragments, then assemble and check every signal.</div>
+    <p>CSIR asks structure from data in Part C and single rules in Part B.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -53,42 +46,272 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Calculate the DBE of $\text{C}_8\text{H}_9\text{NO}$. <br>
-      (2) Why is the $\text{C=O}$ stretch of an amide ($\sim 1650\ \text{cm}^{-1}$) lower than that of an ester ($\sim 1735\ \text{cm}^{-1}$)? <br>
-      (3) In $^1$H NMR, what is the multiplicity and intensity ratio of a quartet? <br>
-      (4) What does the **Nitrogen Rule** in mass spectrometry state? <br>
-      (5) What is the Karplus equation used for in $^1$H NMR?
+      (1) What is the degree of unsaturation of benzene, C$_6$H$_6$? <br>
+      (2) Which functional group gives a strong IR band near 1715 cm⁻¹? <br>
+      (3) How many lines does a proton with three equivalent neighbours show? <br>
+      (4) What does the chemical shift scale use as its zero? <br>
+      (5) What is the molecular ion in mass spectrometry?
       <div class="walk">
-        <div class="ln">(1) $\text{DBE} = 8 - \frac{9}{2} + \frac{1}{2} + 1 = 5$.</div>
-        <div class="ln">(2) Strong $+M$ resonance from $\text{N}$ into $\text{C=O}$ reduces the $\text{C=O}$ double-bond character (lower force constant $k$).</div>
-        <div class="ln">(3) $1:3:3:1$ (Pascal's triangle, $n=3$ adjacent equivalent protons).</div>
-        <div class="ln">(4) An odd nominal molecular mass ($M^+$) indicates an <b>odd</b> number of nitrogen atoms; even mass indicates $0$ or an <b>even</b> number of nitrogens.</div>
-        <div class="ln">(5) Relates vicinal coupling constant $^3J_{\text{HH}}$ to the <b>dihedral angle</b> $\phi$ ($^3J$ is largest at $\phi = 0^\circ, 180^\circ$ and smallest at $\phi = 90^\circ$).</div>
+        <div class="ln">(1) 4.</div>
+        <div class="ln">(2) A carbonyl group.</div>
+        <div class="ln">(3) Four (a quartet).</div>
+        <div class="ln">(4) Tetramethylsilane (TMS).</div>
+        <div class="ln">(5) The intact molecule that has lost one electron.</div>
+      </div>
+    </div>
+    <div class="remember">$\text{DBE} = c - \dfrac{h+x}{2} + \dfrac n2 + 1$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Formula and unsaturation">
+    <h2>Step 3 · Start every problem here</h2>
+    <div class="idea">$\text{DBE} = c - \dfrac{h+x}{2} + \dfrac{n}{2} + 1$. Oxygen does not enter. Each ring or π bond counts 1; a benzene ring counts 4.</div>
+    <ul><li><b>Nitrogen rule:</b> an odd molecular mass means an odd number of N atoms.</li><li>Chlorine: M and M+2 about 3:1. Bromine: about 1:1. Two Cl: 9:6:1.</li><li>Each carbon adds about 1.1 % to the M+1 peak.</li></ul>
+    <div class="example"><span class="tagline">Worked example: find the DBE of C$_8$H$_9$NO.</span>
+      <div class="walk">
+        <div class="ln">$8 - 9/2 + 1/2 + 1 = 5$.</div>
+        <div class="ln">A benzene ring (4) and a C=O (1) would fit.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Dodecahedrane is C$_{20}$H$_{20}$. What is the approximate ratio of the peaks at m/z 260 and 261? (CSIR December 2011.)
+      <div class="hint">Count the carbon atoms.</div>
+      <div class="walk">
+        <div class="ln">M+1 comes from $^{13}$C: $20\times1.1\% = 22\%$.</div>
+        <div class="ln">$100:22$ is about <b>5:1</b>.</div>
+      </div>
+    </div>
+    <div class="remember">M:M+2 of 3:1, 1:1, and M:M+2:M+4 of 9:6:1.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Infrared: the carbonyl region">
+    <h2>Step 4 · What moves a C=O band</h2>
+    <table><tr><th>Compound</th><th>ν(C=O) / cm⁻¹</th></tr><tr><td>anhydride</td><td>1820 and 1760</td></tr><tr><td>acid chloride</td><td>1800</td></tr><tr><td>ester</td><td>1735</td></tr><tr><td>aldehyde</td><td>1725</td></tr><tr><td>ketone</td><td>1715</td></tr><tr><td>amide</td><td>1650 – 1690</td></tr></table>
+    <div class="chem-row">
+      <span data-smiles="O=C1CCC1" data-cap="cyclobutanone ≈1780" data-w="145" data-h="105"></span>
+      <span data-smiles="O=C1CCCC1" data-cap="cyclopentanone ≈1745" data-w="145" data-h="105"></span>
+      <span data-smiles="O=C1CCCCC1" data-cap="cyclohexanone ≈1715" data-w="145" data-h="105"></span>
+      <span data-smiles="O=C1C=CCCC1" data-cap="cyclohexenone ≈1680" data-w="155" data-h="105"></span>
+    </div>
+    <div class="idea">Electron withdrawal and ring strain <b>raise</b> ν(C=O). Conjugation and electron donation by resonance <b>lower</b> it. Strong bands come from a large change in dipole moment.</div>
+    <div class="example"><span class="tagline">Worked example: order the carbonyl frequencies of a ketone, an amide and an anhydride. (CSIR June 2011.)</span>
+      <div class="walk">
+        <div class="ln">Anhydride: two oxygen atoms withdraw: highest.</div>
+        <div class="ln">Amide: N donates by resonance: lowest.</div>
+        <div class="ln"><b>anhydride &gt; ketone &gt; amide</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A compound shows sharp bands at 3300 and 2150 cm$^{-1}$. Is it but-1-yne, but-2-yne, butanenitrile or butylamine? (CSIR June 2015.)
+      <div class="walk">
+        <div class="ln">3300 (sharp) is ≡C–H, 2150 is C≡C.</div>
+        <div class="ln">Only a terminal alkyne has both: <b>but-1-yne</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Raise: electron-withdrawing groups, ring strain. Lower: conjugation, resonance donation, hydrogen bonding.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="UV–visible and Woodward–Fieser">
+    <h2>Step 5 · Predicting λmax</h2>
+    <table><tr><th>Parent system</th><th>Base value / nm</th></tr><tr><td>acyclic or heteroannular diene</td><td>214</td></tr><tr><td>homoannular diene</td><td>253</td></tr><tr><td>enone (acyclic or six-ring)</td><td>215</td></tr></table>
+    <ul><li>Diene: +5 for each alkyl or ring residue, +5 for each exocyclic double bond, +30 for each extra conjugated double bond.</li><li>Enone: +10 for an α substituent, +12 for each β alkyl group.</li></ul>
+    <div class="chem-row">
+      <span data-smiles="CC1=C(C)C=CCC1" data-cap="a homoannular diene" data-w="185" data-h="115"></span>
+      <span data-smiles="C1(=CCCCC1)C2=CCCCC2" data-cap="a heteroannular-type diene" data-w="205" data-h="115"></span>
+      <span data-smiles="CC1=CC(=O)CCC1" data-cap="3-methylcyclohex-2-enone" data-w="185" data-h="115"></span>
+    </div>
+    <div class="example"><span class="tagline">Worked example: predict λmax for 1,2-dimethylcyclohexa-1,3-diene, the first structure above (both double bonds in one ring).</span>
+      <div class="walk">
+        <div class="ln">Base: 253.</div>
+        <div class="ln">Two methyl groups and two ring residues: $4\times5 = 20$.</div>
+        <div class="ln">λmax $= 273$ nm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Predict λmax for 3-methylcyclohex-2-enone.
+      <div class="hint">Count both substituents on the β carbon.</div>
+      <div class="walk">
+        <div class="ln">Base: 215.</div>
+        <div class="ln">The β carbon carries two alkyl groups (CH$_3$ and the ring CH$_2$): $2\times12 = 24$.</div>
+        <div class="ln">λmax $= 239$ nm.</div>
+      </div>
+    </div>
+    <div class="remember">Heteroannular or acyclic diene 214, homoannular diene 253, enone 215 nm.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="1H NMR: shift">
+    <h2>Step 6 · Where a proton appears</h2>
+    <table><tr><th>Proton</th><th>δ / ppm</th></tr><tr><td>alkyl C–H</td><td>0.9 – 1.7</td></tr><tr><td>next to C=O</td><td>2.0 – 2.5</td></tr><tr><td>O–CH₃</td><td>3.3 – 3.9</td></tr><tr><td>alkene =C–H</td><td>4.5 – 6.5</td></tr><tr><td>aromatic</td><td>6.5 – 8.5</td></tr><tr><td>aldehyde</td><td>9.5 – 10</td></tr><tr><td>carboxylic acid</td><td>10 – 12</td></tr></table>
+    <div class="idea">δ is measured in ppm and does not depend on the spectrometer. A separation in hertz is (difference in ppm) × (spectrometer MHz).</div>
+    <div class="example"><span class="tagline">Worked example: a C$_8$H$_{10}$O compound shows δ 2.3 (3H, s), 3.8 (3H, s), 6.8 (2H, d) and 7.2 (2H, d). Identify it. (Adapted from CSIR December 2011.)</span>
+      <div class="walk">
+        <div class="ln">DBE $= 4$: a benzene ring.</div>
+        <div class="ln">Two doublets of 2H: para disubstitution.</div>
+        <div class="ln">3.8 is OCH$_3$ and 2.3 is ArCH$_3$: <b>4-methylanisole</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      At 293 K a compound C$_3$H$_7$NO shows δ 7.8 (1H, s), 2.8 (3H, s) and 2.6 (3H, s). Identify it. (CSIR December 2012.)
+      <div class="walk">
+        <div class="ln">7.8 (1H) is a formyl proton of an amide.</div>
+        <div class="ln">Two different methyl signals come from restricted C–N rotation.</div>
+        <div class="ln"><b>N,N-Dimethylformamide</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Multiply by the spectrometer frequency in MHz.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="1H NMR: coupling">
+    <h2>Step 7 · Splitting patterns</h2>
+    <div class="idea">$n$ equivalent neighbours of spin $I$ give $2nI + 1$ lines. For protons this is $n+1$ with Pascal intensities. $J$ is in hertz and does not change with field.</div>
+    <ul><li>Karplus: vicinal $J$ is largest near dihedral angles of $180^\circ$ and $0^\circ$, smallest near $90^\circ$.</li><li>Typical values: trans alkene 12–18, cis alkene 6–12, geminal alkene 0–3 Hz.</li></ul>
+    <div class="example"><span class="tagline">Worked example: a 400 MHz spectrum shows a doublet with lines at δ 2.35 and 2.38. Find $J$. (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">Difference: $0.03$ ppm.</div>
+        <div class="ln">$J = 0.03\times400 = 12$ Hz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What does the $^1$H NMR spectrum of HD look like? (CSIR December 2012.)
+      <div class="walk">
+        <div class="ln">D has $I = 1$, so lines $= 2(1)(1) + 1 = 3$.</div>
+        <div class="ln">The three spin states of D are equally likely: a <b>1:1:1 triplet</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Three lines of equal intensity (1:1:1), because $I = 1$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="13C NMR">
+    <h2>Step 8 · Counting carbon environments</h2>
+    <table><tr><th>Carbon</th><th>δ / ppm</th></tr><tr><td>alkyl</td><td>0 – 50</td></tr><tr><td>C–O</td><td>50 – 90</td></tr><tr><td>alkene and aromatic</td><td>100 – 160</td></tr><tr><td>acid, ester, amide C=O</td><td>160 – 185</td></tr><tr><td>aldehyde, ketone C=O</td><td>190 – 220</td></tr></table>
+    <div class="idea">In a proton-decoupled spectrum, count the carbons that symmetry cannot exchange. Coupling to D splits a $^{13}$C signal into $2nI+1$ lines.</div>
+    <div class="example"><span class="tagline">Worked example: how many $^{13}$C signals do phenanthrene and anthracene show? (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">Phenanthrene has one mirror exchanging its halves: $14/2 = 7$.</div>
+        <div class="ln">Anthracene has two mirrors: 4 kinds of carbon.</div>
+        <div class="ln"><b>Seven and four</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many $^{13}$C signals does (R)-4-methylpentan-2-ol show?
+      <div class="walk">
+        <div class="ln">The two methyls on C4 are diastereotopic because of the stereocentre.</div>
+        <div class="ln">So all <b>six</b> carbons differ.</div>
+      </div>
+    </div>
+    <div class="remember">Seven lines, 1:3:6:7:6:3:1.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Fragmentation">
+    <h2>Step 9 · How ions break</h2>
+    <div class="rxn">
+      <span data-smiles="CCCC(C)=O" data-cap="pentan-2-one (M 86)" data-w="185" data-h="110"></span>
+      <span class="rxn-arrow"><span>McLafferty, −C₂H₄</span><span class="ar">→</span></span>
+      <span data-smiles="C=C(O)C" data-cap="enol radical cation, m/z 58" data-w="165" data-h="110"></span>
+    </div>
+    <ul><li><b>α-cleavage</b> next to O or N; the larger alkyl radical is lost most readily.</li><li><b>McLafferty:</b> a γ hydrogen moves to the carbonyl O through a six-membered ring and the α–β bond breaks.</li><li>A metastable peak appears at $m^* = m_2^2/m_1$.</li></ul>
+    <div class="example"><span class="tagline">Worked example: for the loss $177 \to 149$, where is the metastable peak?</span>
+      <div class="walk">
+        <div class="ln">$m^* = 149^2/177$.</div>
+        <div class="ln">$= 22201/177 = 125.4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A tertiary alcohol carries methyl, ethyl and propyl groups on the carbinol carbon. In which order are they lost by α-cleavage? (Based on CSIR June 2011.)
+      <div class="walk">
+        <div class="ln">The larger radical is more stable and leaves first.</div>
+        <div class="ln"><b>propyl &gt; ethyl &gt; methyl</b>.</div>
+      </div>
+    </div>
+    <div class="remember">A γ hydrogen (six-membered transition state). $m^* = m_2^2/m_1$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · Past questions</h2>
+    <div class="try"><span class="tagline">📝 CSIR June 2011</span>
+      Acetone absorbs at 279 nm with ε = 15. Which transition is this?
+      <div class="walk">
+        <div class="ln">A very small ε means a forbidden transition.</div>
+        <div class="ln">It is <b>n → π*</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2015</span>
+      A dilute solution of acetone and dichloromethane in CDCl$_3$ shows two singlets of equal intensity. Find the mole ratio acetone : dichloromethane.
+      <div class="walk">
+        <div class="ln">Acetone has 6 H per molecule, CH$_2$Cl$_2$ has 2.</div>
+        <div class="ln">$6a = 2d$, so $a:d = \mathbf{1:3}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2015</span>
+      What is the approximate ratio of the peaks at m/z 98, 100 and 102 of 1,2-dichloroethane?
+      <div class="walk">
+        <div class="ln">Two chlorine atoms: $(3+1)^2$.</div>
+        <div class="ln"><b>9 : 6 : 1</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Divide each integral by the number of protons it represents.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the DBE of C$_5$H$_5$N.
+      <div class="walk">
+        <div class="ln">$5 - 5/2 + 1/2 + 1 = 4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) What pattern does an ethyl group give?
+      <div class="walk">
+        <div class="ln">A triplet (3H) and a quartet (2H).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) C$_4$H$_8$O$_2$ shows δ 1.2 (3H, t), 2.0 (3H, s), 4.1 (2H, q). Identify it.
+      <div class="walk">
+        <div class="ln">4.1 q is OCH$_2$; 2.0 s is acetyl: <b>ethyl ethanoate</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) An AX system gives lines at δ 4.72, 4.60, 1.12 and 1.00 at 100 MHz. Find $J$ and Δδ. (CSIR June 2013.)
+      <div class="walk">
+        <div class="ln">$J = 0.12\times100 = 12$ Hz.</div>
+        <div class="ln">Centres 4.66 and 1.06: Δδ $= 3.6$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Explain why the two methyl groups of DMF give separate signals at room temperature but one at high temperature.
+      <div class="walk">
+        <div class="ln">The C–N bond has partial double-bond character, so rotation is slow on the NMR time scale.</div>
+        <div class="ln">Heating makes the exchange fast compared with the separation in hertz; the signals coalesce.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 3 -->
-  <section class="step" data-title="NMR & Mass Spectrometry">
-    <h2>Step 3 · Key NMR &amp; MS rules</h2>
-    <div class="idea">
-      <ul>
-        <li><b>$^1$H NMR shifts ($\delta$):</b> Alkane ($0.9\text{–}1.5$), $\text{CH}_3\text{C=O}$ ($2.1$), $\text{O–CH}_3$ ($3.7$), Alkene ($4.5\text{–}6.5$), Aromatic ($6.5\text{–}8.5$), Aldehyde ($9.5\text{–}10$), Carboxylic acid ($10\text{–}12$).</li>
-        <li><b>$^{13}$C NMR:</b> $\text{C=O}$ (ketone/aldehyde $190\text{–}220$; ester/amide/acid $160\text{–}180$), Aromatic ($110\text{–}160$).</li>
-        <li><b>McLafferty rearrangement (MS):</b> Requires a $\gamma$-hydrogen; cleaves the $\alpha\text{–}\beta$ bond to give an enol radical cation + neutral alkene.</li>
-      </ul>
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why does $J$ not change with the magnet while the separation in hertz between two shifts does? (2) Why is the C=C stretch often weak in IR?
+      <div class="walk">
+        <div class="ln">(1) $J$ passes through the bonding electrons; shielding is proportional to the applied field.</div>
+        <div class="ln">(2) A nearly symmetrical C=C changes the dipole moment very little.</div>
+      </div>
     </div>
-    <div class="chem-row">
-      <span data-smiles="O=C1CCC1" data-cap="cyclobutanone (~1780 cm⁻¹)" data-w="145" data-h="105"></span>
-      <span data-smiles="O=C1CCCC1" data-cap="cyclopentanone (~1745 cm⁻¹)" data-w="145" data-h="105"></span>
-      <span data-smiles="O=C1CCCCC1" data-cap="cyclohexanone (~1715 cm⁻¹)" data-w="145" data-h="105"></span>
-      <span data-smiles="O=C1C=CCCC1" data-cap="cyclohex-2-enone (~1680 cm⁻¹)" data-w="155" data-h="105"></span>
-    </div>
-    <div class="rxn">
-      <span data-smiles="CCCC(C)=O" data-cap="2-pentanone (MW 86)" data-w="185" data-h="110"></span>
-      <span class="rxn-arrow"><span>EI McLafferty (−C₂H₄)</span><span class="ar">→</span></span>
-      <span data-smiles="C=C(O)C" data-cap="enol radical cation (m/z 58)" data-w="165" data-h="110"></span>
-    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

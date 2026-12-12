@@ -34,16 +34,10 @@
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Counting electrons in polyhedral clusters</h2>
-    <p>Boranes, carboranes, Zintl ions, and transition-metal carbonyl clusters appear in almost every CSIR-NET Part B and Part C paper. You don't need to memorize every structure—<b>Wade's rules</b> (PSEPT: Polyhedral Skeletal Electron Pair Theory) turn structure prediction into simple electron counting.</p>
-    <div class="idea">For a cluster with $n$ vertices, the number of <b>skeletal electron pairs (SEPs)</b> determines the polyhedral framework:
-      <ul>
-        <li>$n + 1$ SEPs $\implies$ <b>closo</b> (complete deltahedron)</li>
-        <li>$n + 2$ SEPs $\implies$ <b>nido</b> (1 vertex missing)</li>
-        <li>$n + 3$ SEPs $\implies$ <b>arachno</b> (2 vertices missing)</li>
-        <li>$n + 4$ SEPs $\implies$ <b>hypho</b> (3 vertices missing)</li>
-      </ul>
-    </div>
+    <h2>Step 1 · Molecules that have too few electrons</h2>
+    <p>Diborane, B$_2$H$_6$, has 12 valence electrons but seems to need 14 for its bonds. The answer is a bond that joins three atoms with two electrons. The same idea, extended to polyhedra, predicts the shapes of boranes and metal clusters.</p>
+    <div class="idea"><b>Electron-deficient compounds</b> share electron pairs over three or more atoms. Count the electrons that hold the skeleton together, and the shape follows.</div>
+    <p>CSIR asks Wade's rule classification, styx numbers, isolobal fragments and silicate types, mostly in Part C.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -51,55 +45,240 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Classify $\text{B}_6\text{H}_6^{2-}$ using Wade's rules. <br>
-      (2) Classify $\text{B}_5\text{H}_9$ using Wade's rules. <br>
-      (3) What is the $\text{STYX}$ code for diborane, $\text{B}_2\text{H}_6$? <br>
-      (4) What is the basic repeating anionic unit of a <b>pyroxene</b> (single-chain) silicate? <br>
-      (5) How many skeletal electron pairs does $\text{C}_2\text{B}_{10}\text{H}_{12}$ have?
+      (1) How many valence electrons do B, C, H, Si and P have? <br>
+      (2) How many vertices does an octahedron have, and how many does an icosahedron have? <br>
+      (3) What is the formula of the orthosilicate ion? <br>
+      (4) How many atoms share a three-centre two-electron bond? <br>
+      (5) What is the valence electron count of an Fe atom and of a CO ligand donation?
       <div class="walk">
-        <div class="ln">(1) $[\text{B}_n\text{H}_n]^{2-}$ has $n + 1$ SEPs ($n=6$, $7$ SEPs) $\implies$ <b>closo</b> (octahedron).</div>
-        <div class="ln">(2) $\text{B}_5\text{H}_9 = [\text{B}_5\text{H}_5]^{4-}$ has $n + 2$ SEPs ($n=5$, $7$ SEPs) $\implies$ <b>nido</b> (square pyramid).</div>
-        <div class="ln">(3) $S = 2$ ($\text{B–H–B}$ bridges), $T = 0$ ($\text{B–B–B}$), $Y = 0$ ($\text{B–B}$), $X = 2$ ($\text{BH}_2$ groups) $\implies$ <b>2002</b>.</div>
-        <div class="ln">(4) $(\text{SiO}_3^{2-})_n$ (each $\text{SiO}_4$ tetrahedron shares 2 oxygen atoms).</div>
-        <div class="ln">(5) $\text{CH}$ is isolobal with $\text{BH}^-$ (contributes 3 skeletal electrons). $2(\text{CH}) + 10(\text{BH}) = 2(3) + 10(2) = 26$ electrons $= 13$ SEPs $= n + 1$ ($n=12$) $\implies$ <b>closo</b> (icosahedron).</div>
+        <div class="ln">(1) 3, 4, 1, 4 and 5.</div>
+        <div class="ln">(2) 6 and 12.</div>
+        <div class="ln">(3) $\text{SiO}_4^{4-}$.</div>
+        <div class="ln">(4) Three.</div>
+        <div class="ln">(5) 8 and 2.</div>
       </div>
     </div>
+    <div class="remember">One electron pair shared among three atoms, as in the B–H–B bridge of diborane.</div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Wade's rules & Mingos's rule">
-    <h2>Step 3 · Wade's rules for boranes, carboranes &amp; metal clusters</h2>
-    <div class="idea"><b>Quick formula for boranes $\text{B}_n\text{H}_m^{c-}$:</b>
-      $$\text{Total valence } e^- = 3n + m + c$$
-      Subtract $2n$ electrons for the $n$ radial $\text{B–H}$ bonds; the remaining $(n + m + c)/2$ pairs are the <b>SEPs</b>.
-    </div>
-    <p>For <b>transition-metal clusters</b>, use the <b>isolobal analogy</b> ($\text{BH} \leftrightarrow \text{Fe(CO)}_3 \leftrightarrow \text{Co(CO)}_2\text{Cp}$ — each contributes 2 skeletal electrons) or the <b>Total Electron Count (TEC)</b>:</p>
-    <ul>
-      <li>Subtract $12n$ from TEC (for $n$ metal atoms); divide by 2 to get SEPs.</li>
-    </ul>
-    <div class="example"><span class="tagline">Worked example: Classify $[\text{Os}_6(\text{CO})_{18}]^{2-}$</span>
+  <section class="step" data-title="Diborane and styx">
+    <h2>Step 3 · Bridges and the styx code</h2>
+    <p>B$_2$H$_6$ has four terminal B–H bonds (ordinary 2c–2e) and two B–H–B bridges (3c–2e). $4\times2 + 2\times2 = 12$ electrons.</p>
+    <div class="idea">The <b>styx</b> numbers of a borane B$_p$H$_{p+q}$: $s$ = B–H–B bridges, $t$ = 3c B–B–B bonds, $y$ = 2c B–B bonds, $x$ = extra terminal H (BH$_2$ groups). They satisfy $s + x = q$, $s + t = p$, $t + y = p - q/2$.</div>
+    <div class="example"><span class="tagline">Worked example: find the styx code of B$_2$H$_6$.</span>
       <div class="walk">
-        <div class="ln">$\text{TEC} = 6(8) + 18(2) + 2 = 48 + 36 + 2 = 86\ e^-$.</div>
-        <div class="ln">$\text{SEPs} = \dfrac{86 - 12(6)}{2} = \dfrac{14}{2} = 7 = n + 1$ ($n = 6$).</div>
-        <div class="ln">Therefore, it is <b>closo</b> (octahedral).</div>
+        <div class="ln">$p = 2$, and $p + q = 6$, so $q = 4$.</div>
+        <div class="ln">Two bridges are seen: $s = 2$.</div>
+        <div class="ln">$x = q - s = 2$, $t = p - s = 0$, $y = p - q/2 - t = 0$.</div>
+        <div class="ln">Code: <b>2002</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      B$_4$H$_{10}$ has four bridging H atoms. Find its styx code.
+      <div class="hint">Use $s + t = p$ first.</div>
+      <div class="walk">
+        <div class="ln">$p = 4$, $q = 6$, $s = 4$.</div>
+        <div class="ln">$t = p - s = 0$, $y = p - q/2 - t = 4 - 3 = 1$, $x = q - s = 2$.</div>
+        <div class="ln">Code: <b>4012</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$s$ B–H–B, $t$ B–B–B, $y$ B–B, $x$ BH$_2$ extra H; $s+x=q$, $s+t=p$, $t+y=p-q/2$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Wade's rules">
+    <h2>Step 4 · Count skeletal pairs</h2>
+    <div class="idea">Write the cluster as (BH)$_n$H$_m^{c-}$. Each BH unit gives 2 skeletal electrons, each extra H gives 1, and each negative charge gives 1. Then <b>skeletal pairs $= (2n + m + c)/2$</b>.</div>
+    <table><tr><th>Skeletal pairs</th><th>Type</th><th>Parent polyhedron</th><th>Example</th></tr><tr><td>n + 1</td><td>closo</td><td>n vertices, all filled</td><td>B₆H₆²⁻</td></tr><tr><td>n + 2</td><td>nido</td><td>n + 1 vertices, one empty</td><td>B₅H₉</td></tr><tr><td>n + 3</td><td>arachno</td><td>n + 2 vertices, two empty</td><td>B₄H₁₀</td></tr><tr><td>n + 4</td><td>hypho</td><td>n + 3 vertices, three empty</td><td>B₅H₁₂⁻</td></tr></table>
+    <p>For a borane written as a molecular formula: B₅H₉ = (BH)₅H₄, so m = 4.</p>
+    <div class="example"><span class="tagline">Worked example: classify B$_5$H$_9$.</span>
+      <div class="walk">
+        <div class="ln">$n = 5$, $m = 4$, $c = 0$.</div>
+        <div class="ln">Pairs $= (10 + 4)/2 = 7 = n + 2$.</div>
+        <div class="ln"><b>nido</b>: a square pyramid (an octahedron with one vertex missing).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Classify B$_4$H$_{10}$ and B$_{12}$H$_{12}^{2-}$.
+      <div class="walk">
+        <div class="ln">B$_4$H$_{10}$: $m = 6$; pairs $= (8 + 6)/2 = 7 = n + 3$: <b>arachno</b>.</div>
+        <div class="ln">B$_{12}$H$_{12}^{2-}$: pairs $= (24 + 2)/2 = 13 = n + 1$: <b>closo</b> icosahedron.</div>
+      </div>
+    </div>
+    <div class="remember">Skeletal pairs $n+1$ closo, $n+2$ nido, $n+3$ arachno, $n+4$ hypho.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Carboranes and other fragments">
+    <h2>Step 5 · Swapping one vertex for another</h2>
+    <div class="idea">A main-group vertex E gives (valence electrons $+$ electrons from ligands $-$ 2) skeletal electrons. BH gives 2, CH gives 3, P gives 3, S gives 4.</div>
+    <p>Two of the electrons are left out because they sit outside the cluster, in the external bond or lone pair.</p>
+    <div class="example"><span class="tagline">Worked example: classify C$_2$B$_4$H$_6$.</span>
+      <div class="walk">
+        <div class="ln">Two CH give $2\times3 = 6$; four BH give $4\times2 = 8$.</div>
+        <div class="ln">Total $14$ electrons $= 7$ pairs for $n = 6$ vertices.</div>
+        <div class="ln">$n + 1$: <b>closo</b> octahedron.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Classify C$_2$B$_9$H$_{11}^{2-}$, the dicarbollide ion.
+      <div class="walk">
+        <div class="ln">$2\times3 + 9\times2 + 2 = 26$ electrons $= 13$ pairs.</div>
+        <div class="ln">$n = 11$, so $13 = n + 2$: <b>nido</b> (an icosahedron missing one vertex).</div>
+      </div>
+    </div>
+    <div class="remember">2, 3 and 4.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Metal clusters and isolobality">
+    <h2>Step 6 · The same rules for metals</h2>
+    <div class="idea">A transition-metal vertex gives $v + x - 12$ skeletal electrons, where $v$ is the metal valence electron count and $x$ the electrons given by its ligands.</div>
+    <p>Fragments with the same number, symmetry and occupancy of frontier orbitals are <b>isolobal</b>: CH$_3$ with Mn(CO)$_5$; CH$_2$ with Fe(CO)$_4$; CH with Co(CO)$_3$; BH with Fe(CO)$_3$.</p>
+    <div class="example"><span class="tagline">Worked example: classify [Os$_6$(CO)$_{18}$]$^{2-}$.</span>
+      <div class="walk">
+        <div class="ln">Total electrons $= 6\times8 + 18\times2 + 2 = 86$.</div>
+        <div class="ln">Skeletal electrons $= 86 - 12\times6 = 14$, so $7$ pairs.</div>
+        <div class="ln">$n + 1$ for $n = 6$: <b>closo</b> octahedron.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Classify Fe(CO)$_3$(C$_4$H$_4$).
+      <div class="walk">
+        <div class="ln">Fe(CO)$_3$ gives $8 + 6 - 12 = 2$ electrons; each CH gives 3.</div>
+        <div class="ln">Total $2 + 4\times3 = 14$, that is 7 pairs for $n = 5$ vertices.</div>
+        <div class="ln">$n + 2$: <b>nido</b>, a square pyramid.</div>
+      </div>
+    </div>
+    <div class="remember">$v + x - 12$. CH$_2$ is isolobal with Fe(CO)$_4$; CH with Co(CO)$_3$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Silicates">
+    <h2>Step 7 · Count the shared oxygen atoms</h2>
+    <table><tr><th>Shared O per SiO₄</th><th>Anion</th><th>Class and example</th></tr><tr><td>0</td><td>SiO₄⁴⁻</td><td>ortho; olivine</td></tr><tr><td>1</td><td>Si₂O₇⁶⁻</td><td>pyro; thortveitite</td></tr><tr><td>2</td><td>(SiO₃²⁻)ₙ</td><td>ring or single chain; beryl, pyroxene</td></tr><tr><td>2.5</td><td>(Si₄O₁₁⁶⁻)ₙ</td><td>double chain; amphibole</td></tr><tr><td>3</td><td>(Si₂O₅²⁻)ₙ</td><td>sheet; mica, talc</td></tr><tr><td>4</td><td>SiO₂</td><td>framework; quartz, zeolite</td></tr></table>
+    <div class="idea">Each shared oxygen lowers the charge per Si by one. Charge per Si $= -(4 - \text{number shared})$.</div>
+    <div class="example"><span class="tagline">Worked example: a ring silicate contains six SiO$_4$ tetrahedra, each sharing two oxygen atoms. Write its formula.</span>
+      <div class="walk">
+        <div class="ln">Each Si has $4 - 1 = 3$ oxygen atoms of its own on average.</div>
+        <div class="ln">Charge per Si $= -2$.</div>
+        <div class="ln">Formula: $\text{Si}_6\text{O}_{18}^{12-}$ (as in beryl).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One quarter of the Si in pyrophyllite, Al$_2$(OH)$_2$Si$_4$O$_{10}$, is replaced by Al(III), with K$^+$ for charge balance. Which mineral results? (CSIR June 2019.)
+      <div class="walk">
+        <div class="ln">One Si$^{4+}$ in four becomes Al$^{3+}$: the sheet gains one negative charge.</div>
+        <div class="ln">KAl$_2$(AlSi$_3$)O$_{10}$(OH)$_2$ is <b>muscovite</b>.</div>
+      </div>
+    </div>
+    <div class="remember">SiO$_4^{4-}$, Si$_2$O$_7^{6-}$, (SiO$_3^{2-})_n$, (Si$_2$O$_5^{2-})_n$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Rings and cages">
+    <h2>Step 8 · Borazine, phosphazenes and P4 cages</h2>
+    <ul><li><b>Borazine</b> B$_3$N$_3$H$_6$ is isoelectronic with benzene, but polar B–N bonds make it add HCl easily (H to N, Cl to B).</li><li><b>Phosphazene</b> (NPCl$_2$)$_3$ is a planar six-membered ring with equal P–N bond lengths.</li><li><b>P$_4$S$_3$</b>: a P$_4$ tetrahedron with three edges expanded by S. It has 6 P–S bonds and 3 P–P bonds.</li><li>P$_4$O$_6$ and P$_4$O$_{10}$ have 12 and 16 P–O bonds; P$_4$O$_{10}$ adds four terminal P=O.</li></ul>
+    <div class="example"><span class="tagline">Worked example: count the P–S and P–P bonds in P$_4$S$_3$. (CSIR June 2016.)</span>
+      <div class="walk">
+        <div class="ln">A tetrahedron has 6 edges.</div>
+        <div class="ln">Three edges from the apical P carry an S atom: $3\times2 = 6$ P–S bonds.</div>
+        <div class="ln">The other three edges (the base triangle) stay as P–P bonds: 3.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Borazine reacts with three equivalents of HCl. Where do H and Cl go?
+      <div class="walk">
+        <div class="ln">N is more electronegative and holds the electron density.</div>
+        <div class="ln">H adds to each N and Cl to each B, giving (H$_2$NBHCl)$_3$.</div>
+      </div>
+    </div>
+    <div class="remember">6 P–S and 3 P–P. H adds to N and Cl to B.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 9 · How CSIR asks about clusters</h2>
+    <div class="try"><span class="tagline">📝 Typical Part B</span>
+      Classify the structure of B$_6$H$_{10}$.
+      <div class="walk">
+        <div class="ln">$m = 4$; pairs $= (12 + 4)/2 = 8 = n + 2$.</div>
+        <div class="ln"><b>nido</b> (pentagonal pyramid).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Typical Part C</span>
+      What is the cluster type of [Re$_4$(CO)$_{16}$]$^{2-}$?
+      <div class="walk">
+        <div class="ln">Total electrons $= 4\times7 + 16\times2 + 2 = 62$.</div>
+        <div class="ln">Skeletal electrons $= 62 - 48 = 14$, that is 7 pairs.</div>
+        <div class="ln">$n + 3$ for $n = 4$: <b>arachno</b> (a butterfly shape).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Typical Part C</span>
+      Which closo borane is isoelectronic with C$_2$B$_{10}$H$_{12}$?
+      <div class="walk">
+        <div class="ln">Each CH replaces a BH$^-$.</div>
+        <div class="ln">The answer is $\text{B}_{12}\text{H}_{12}^{2-}$.</div>
+      </div>
+    </div>
+    <div class="remember">Replace each CH by BH$^-$ (C$_2$B$_{10}$H$_{12}$ with B$_{12}$H$_{12}^{2-}$).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 10 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Classify B$_{10}$H$_{14}$.
+      <div class="walk">
+        <div class="ln">$m = 4$; pairs $= (20+4)/2 = 12 = n + 2$: nido.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) Write the formula of the pyrosilicate anion.
+      <div class="walk">
+        <div class="ln">$\text{Si}_2\text{O}_7^{6-}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Classify [Ru$_6$C(CO)$_{17}$]. (The interstitial C gives all 4 of its electrons.)
+      <div class="walk">
+        <div class="ln">Electrons $= 6\times8 + 4 + 17\times2 = 86$.</div>
+        <div class="ln">Skeletal $= 86 - 72 = 14$, 7 pairs $= n+1$: closo octahedron.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) B$_5$H$_{11}$: classify it.
+      <div class="walk">
+        <div class="ln">$m = 6$; pairs $= (10+6)/2 = 8 = n + 3$: arachno.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Show that a closo borane B$_n$H$_n$ needs a charge of $2-$.
+      <div class="walk">
+        <div class="ln">A closo cluster needs $n+1$ pairs, that is $2n+2$ electrons.</div>
+        <div class="ln">$n$ BH units give only $2n$.</div>
+        <div class="ln">The two missing electrons come from a $2-$ charge.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 4 -->
-  <section class="step" data-title="Silicates & phosphazenes">
-    <h2>Step 4 · Silicates, silicones &amp; phosphazenes</h2>
-    <div class="idea">Silicate classification by number of shared oxygens per $\text{SiO}_4^{4-}$ tetrahedron:
-      <ul>
-        <li><b>0 shared (Ortho/nesosilicates):</b> $\text{SiO}_4^{4-}$ (e.g., olivine)</li>
-        <li><b>1 shared (Pyro/sorosilicates):</b> $\text{Si}_2\text{O}_7^{6-}$</li>
-        <li><b>2 shared (Cyclic / Single-chain pyroxenes):</b> $(\text{SiO}_3^{2-})_n$</li>
-        <li><b>2.5 shared (Double-chain amphiboles):</b> $(\text{Si}_4\text{O}_{11}^{6-})_n$</li>
-        <li><b>3 shared (Sheet phyllosilicates):</b> $(\text{Si}_2\text{O}_5^{2-})_n$ (e.g., mica, talc)</li>
-        <li><b>4 shared (3D tectosilicates):</b> $\text{SiO}_2$ (quartz), zeolites (with $\text{Al}^{3+}$ substitution)</li>
-      </ul>
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) How can two electrons hold three atoms together? (2) Why does removing a vertex from a closo cluster keep the number of skeletal pairs?
+      <div class="walk">
+        <div class="ln">(1) Three atomic orbitals give one bonding, and higher, molecular orbitals. The pair fills the bonding one, which spreads over all three atoms.</div>
+        <div class="ln">(2) The pair count is set by the bonding orbitals of the parent polyhedron. Removing a BH vertex and adding H atoms or charge keeps those orbitals filled.</div>
+      </div>
     </div>
-    <div class="remember"><b>Phosphazenes:</b> $(\text{NPCl}_2)_3$ is a planar 6-membered ring with equal $\text{P–N}$ bond lengths due to $d\pi\text{–}p\pi$ island bonding (Dewar model).</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

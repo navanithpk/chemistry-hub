@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>03 · Basics of spectroscopy: rotational, vibrational &amp; Raman · Chemistry Study Hub</title>
+<title>03 · Rotational, vibrational &amp; Raman spectroscopy · Chemistry Study Hub</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <script defer src="../assets/katex/katex.min.js"></script>
 <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
@@ -28,16 +28,16 @@
   <div id="stepnav"></div>
 </nav>
 <main>
-  <h1>Basics of spectroscopy: rotational, vibrational &amp; Raman</h1>
+  <h1>Rotational, vibrational &amp; Raman spectroscopy</h1>
   <p class="meta">Module 2 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>How light probes molecules</h2>
-    <p>Spectroscopy is the study of how electromagnetic radiation interacts with matter. Because molecular energy levels—rotational, vibrational, and electronic—are <b>quantized</b>, a molecule can only absorb or emit photons whose energy matches the gap between two allowed states.</p>
-    <div class="idea">Every spectroscopic transition satisfies the Bohr frequency condition: $$\Delta E = E_2 - E_1 = h\nu = \frac{hc}{\lambda} = hc\bar{\nu}$$ where $\bar{\nu} = 1/\lambda$ is the wavenumber (commonly in $\text{cm}^{-1}$).</div>
-    <p>In CSIR-NET and GATE, spectroscopy problems test whether you can connect a spectrum's line spacing to bond lengths ($r$), force constants ($k$), reduced masses ($\mu$), and selection rules.</p>
+    <h2>Step 1 · How light measures a bond length</h2>
+    <p>A microwave spectrum of carbon monoxide is a ladder of almost equally spaced lines. The spacing alone gives the C–O bond length to better than a picometre. An infrared spectrum gives the stiffness of the same bond, and a Raman spectrum reaches the molecules that the other two cannot see.</p>
+    <div class="idea">Every line in a spectrum is the difference of two energy levels: $\Delta E = h\nu = hc\tilde\nu$. To read a spectrum you need two things: the formula for the levels, and the selection rule that says which jumps are allowed.</div>
+    <p>CSIR asks about line positions, isotope shifts, anharmonicity, Raman shifts and which molecule is active in which technique. These appear in Part B and in Part C.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -45,90 +45,298 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Convert a wavelength of $\lambda = 500\ \text{nm}$ into wavenumber $\bar{\nu}$ in $\text{cm}^{-1}$. <br>
-      (2) Which region of the electromagnetic spectrum probes molecular <b>rotations</b>, and which probes <b>vibrations</b>? <br>
-      (3) What is the reduced mass $\mu$ of a diatomic molecule with masses $m_1$ and $m_2$? <br>
-      (4) Why is $\text{N}_2$ inactive in microwave (rotational) and IR (vibrational) spectroscopy? <br>
-      (5) What is the difference between Stokes and anti-Stokes lines in Raman spectroscopy?
+      (1) Convert a wavelength of 500 nm into a wavenumber in $\text{cm}^{-1}$. <br>
+      (2) Write the reduced mass of two atoms of masses $m_1$ and $m_2$. <br>
+      (3) Which part of the electromagnetic spectrum excites molecular rotation, and which excites vibration? <br>
+      (4) Which of N$_2$ and CO absorbs microwave radiation? <br>
+      (5) In Raman scattering, is a Stokes line at higher or lower wavenumber than the incident light?
       <div class="walk">
-        <div class="ln">(1) $\bar{\nu} = \frac{1}{500 \times 10^{-7}\ \text{cm}} = 20{,}000\ \text{cm}^{-1}$.</div>
-        <div class="ln">(2) <b>Microwave</b> ($\sim 1\text{–}100\ \text{cm}^{-1}$) probes rotations; <b>Infrared (IR)</b> ($\sim 400\text{–}4000\ \text{cm}^{-1}$) probes vibrations.</div>
-        <div class="ln">(3) $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$.</div>
-        <div class="ln">(4) $\text{N}_2$ has no permanent dipole moment (microwave-inactive) and its symmetric stretch produces no change in dipole moment (IR-inactive).</div>
-        <div class="ln">(5) Stokes lines have lower frequency than the incident light ($\nu_0 - \Delta\nu$, molecule gains energy); anti-Stokes lines have higher frequency ($\nu_0 + \Delta\nu$, molecule loses energy).</div>
+        <div class="ln">(1) $\tilde\nu = 1/\lambda = 1/(500\times10^{-7}\ \text{cm}) = 20000\ \text{cm}^{-1}$.</div>
+        <div class="ln">(2) $\mu = \dfrac{m_1m_2}{m_1+m_2}$.</div>
+        <div class="ln">(3) Microwave excites rotation; infrared excites vibration.</div>
+        <div class="ln">(4) CO, because it has a permanent dipole moment. N$_2$ has none.</div>
+        <div class="ln">(5) Lower, because the molecule keeps part of the photon energy.</div>
       </div>
     </div>
-    <div class="remember">Gross selection rules: <b>Microwave</b> requires a permanent dipole moment ($\mu_0 \neq 0$); <b>IR</b> requires a change in dipole moment during vibration ($\frac{\partial\mu}{\partial Q} \neq 0$); <b>Raman</b> requires a change in polarizability ($\frac{\partial\alpha}{\partial Q} \neq 0$).</div>
+    <div class="remember">Pure rotation: a permanent dipole moment. Infrared: the dipole moment must change during the vibration. Raman: the polarisability must change (anisotropic polarisability for rotation).</div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Electromagnetic spectrum & line broadening">
-    <h2>Step 3 · Regions of the spectrum &amp; spectral linewidths</h2>
-    <div class="idea">Different photon energies excite different degrees of freedom:
-      <ul>
-        <li><b>Radiofrequency</b> ($\sim 10^{-3}\ \text{cm}^{-1}$): Nuclear spin (NMR).</li>
-        <li><b>Microwave</b> ($\sim 1\text{–}100\ \text{cm}^{-1}$): Molecular rotation.</li>
-        <li><b>Infrared</b> ($\sim 400\text{–}4000\ \text{cm}^{-1}$): Molecular vibration.</li>
-        <li><b>UV-Visible</b> ($\sim 10{,}000\text{–}50{,}000\ \text{cm}^{-1}$): Valence electronic transitions.</li>
-      </ul>
-    </div>
-    <p>Spectral lines are never infinitely sharp. Three mechanisms broaden them:</p>
-    <ul>
-      <li><b>Natural broadening</b>: From the Heisenberg uncertainty principle, $\Delta E\,\Delta t \ge \hbar/2$. Shorter excited-state lifetimes ($\Delta t$) give broader lines.</li>
-      <li><b>Doppler broadening</b>: Thermal motion of gas-phase molecules shifts observed frequencies; increases with temperature $T$ and decreases with molar mass $M$.</li>
-      <li><b>Collisional (pressure) broadening</b>: Molecular collisions interrupt the phase of radiation; increases with pressure $P$.</li>
-    </ul>
-  </section>
-
-  <!-- STEP 4 -->
-  <section class="step" data-title="Rotational spectroscopy (rigid rotor)">
-    <h2>Step 4 · Rotational spectroscopy of a diatomic rigid rotor</h2>
-    <div class="idea">For a diatomic molecule with moment of inertia $I = \mu r^2$, the rotational energy levels (in $\text{cm}^{-1}$) are:
-      $$F(J) = B J(J + 1), \qquad B = \frac{h}{8\pi^2 c I} \quad (\text{in cm}^{-1})$$
-      where $J = 0, 1, 2, \dots$ is the rotational quantum number and $B$ is the <b>rotational constant</b>.</div>
-    <p><b>Selection rule:</b> $\Delta J = \pm 1$. For absorption ($J \to J + 1$), the transition wavenumber is:</p>
-    $$\bar{\nu}_{J \to J+1} = F(J+1) - F(J) = 2B(J + 1)$$
-    <p>Thus, a rigid rotor spectrum consists of equally spaced lines at $2B, 4B, 6B, \dots$ with a constant spacing of $\Delta\bar{\nu} = 2B$.</p>
-    <div class="example"><span class="tagline">Worked example: Finding bond length from rotational spacing</span>
-      The spacing between adjacent rotational lines of $^{12}\text{C}^{16}\text{O}$ is $3.863\ \text{cm}^{-1}$. Find $B$.
+  <section class="step" data-title="Spectral regions and linewidths">
+    <h2>Step 3 · Regions of the spectrum, and why lines have width</h2>
+    <table><tr><th>Region</th><th>Typical wavenumber / cm⁻¹</th><th>What changes</th></tr><tr><td>Microwave</td><td>1 – 100</td><td>rotation</td></tr><tr><td>Infrared</td><td>400 – 4000</td><td>vibration (with rotation)</td></tr><tr><td>Visible and UV</td><td>12000 – 50000</td><td>valence electrons</td></tr></table>
+    <p>A line is never perfectly sharp. There are three common causes.</p>
+    <ul><li><b>Lifetime (natural) broadening:</b> a state that lives for a time $\tau$ has an energy spread $\delta E \approx \hbar/\tau$.</li><li><b>Doppler broadening:</b> molecules move towards and away from the detector. The width is proportional to $\nu_0\sqrt{T/M}$.</li><li><b>Collision (pressure) broadening:</b> collisions shorten the lifetime. The width grows with pressure.</li></ul>
+    <div class="example"><span class="tagline">Worked example: an excited state has a lifetime of 10 ps. Estimate the linewidth in $\text{cm}^{-1}$. (Use $\delta\tilde\nu \approx 5.3\ \text{cm}^{-1}/(\tau\ \text{in ps})$.)</span>
       <div class="walk">
-        <div class="ln">Line spacing $\Delta\bar{\nu} = 2B = 3.863\ \text{cm}^{-1}$.</div>
-        <div class="ln">Therefore, $B = \dfrac{3.863}{2} = 1.9315\ \text{cm}^{-1}$.</div>
-        <div class="ln">From $B = \dfrac{h}{8\pi^2 c \mu r^2}$, you can solve directly for the bond length $r$.</div>
+        <div class="ln">$\delta\tilde\nu = 1/(2\pi c\tau)$, which gives $5.3/\tau$ with $\tau$ in ps.</div>
+        <div class="ln">$\delta\tilde\nu = 5.3/10 = 0.53\ \text{cm}^{-1}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      If the rotational constant of HCl is $B = 10.59\ \text{cm}^{-1}$, at what wavenumber does the $J = 2 \to 3$ transition occur?
-      <div class="hint">Use $\bar{\nu}_{J \to J+1} = 2B(J + 1)$ with $J = 2$.</div>
+      A gas sample is cooled from 400 K to 100 K. By what factor does the Doppler width of a given line change?
       <div class="walk">
-        <div class="ln">$\bar{\nu}_{2 \to 3} = 2(10.59)(2 + 1) = 6 \times 10.59 = 63.54\ \text{cm}^{-1}$.</div>
+        <div class="ln">The width is proportional to $\sqrt{T}$.</div>
+        <div class="ln">$\sqrt{100/400} = \tfrac12$. The line becomes half as wide.</div>
+      </div>
+    </div>
+    <div class="remember">Lifetime broadening: $\delta E\approx\hbar/\tau$. Doppler width $\propto \nu_0\sqrt{T/M}$. Collision broadening grows with pressure.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Rigid rotor">
+    <h2>Step 4 · Pure rotational spectrum of a diatomic</h2>
+    <div class="idea">$F(J) = BJ(J+1)$ in $\text{cm}^{-1}$, with $B = \dfrac{h}{8\pi^2cI}$ and $I = \mu r^2$. The selection rule is $\Delta J = \pm1$.</div>
+    <p>For absorption $J\to J+1$: $\tilde\nu = F(J+1)-F(J) = B[(J+1)(J+2) - J(J+1)] = 2B(J+1)$.</p>
+    <p>So the lines lie at $2B, 4B, 6B, \dots$ and neighbouring lines are $2B$ apart.</p>
+    <div class="example"><span class="tagline">Worked example: the $J = 0\to1$ line of a diatomic molecule is at $3.9\ \text{cm}^{-1}$. Find the position of the $J = 3\to4$ line. (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">$2B(0+1) = 3.9$, so $2B = 3.9\ \text{cm}^{-1}$.</div>
+        <div class="ln">$J = 3\to4$: $2B(3+1) = 4\times3.9 = 15.6\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Adjacent lines in the rotational spectrum of a molecule are $21.18\ \text{cm}^{-1}$ apart. Find $B$ and the position of the $J = 2\to3$ line.
+      <div class="hint">The spacing between neighbouring lines is $2B$.</div>
+      <div class="walk">
+        <div class="ln">$2B = 21.18$, so $B = 10.59\ \text{cm}^{-1}$.</div>
+        <div class="ln">$J = 2\to3$: $2B\cdot3 = 3\times21.18 = 63.54\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="remember">$F(J) = BJ(J+1)$, $B = h/8\pi^2cI$, $\Delta J = \pm1$; lines at $2B(J+1)$, spacing $2B$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Intensity, distortion, isotopes">
+    <h2>Step 5 · Which line is strongest, and what a heavier atom does</h2>
+    <p>The population of a rotational level is set by two competing factors: the degeneracy grows with $J$, and the Boltzmann factor falls with $J$.</p>
+    <div class="idea">$N_J \propto (2J+1)\,e^{-hcBJ(J+1)/kT}$. The most populated level is $J_{\max} = \sqrt{\dfrac{kT}{2hcB}} - \dfrac12$.</div>
+    <ul><li>A real bond stretches as the molecule spins faster: $F(J) = BJ(J+1) - DJ^2(J+1)^2$. The line spacing then decreases slowly as $J$ increases.</li><li>A heavier isotope leaves the bond length unchanged but raises $I$, so $B\propto 1/\mu$ falls.</li></ul>
+    <div class="example"><span class="tagline">Worked example: for a molecule with $B = 2.0\ \text{cm}^{-1}$ at a temperature where $kT/hc = 200\ \text{cm}^{-1}$, find the most populated level.</span>
+      <div class="walk">
+        <div class="ln">$J_{\max} = \sqrt{200/(2\times2.0)} - 0.5$.</div>
+        <div class="ln">$\sqrt{50} = 7.07$, so $J_{\max} = 6.57$.</div>
+        <div class="ln">The nearest integer is $J = 7$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The rotational constant of HBr is $10\ \text{cm}^{-1}$. Estimate $B$ for DBr. (Take $\mu_{\text{DBr}}\approx2\mu_{\text{HBr}}$.)
+      <div class="walk">
+        <div class="ln">$B\propto1/\mu$ at fixed bond length.</div>
+        <div class="ln">$B_{\text{DBr}} = 10/2 = 5\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="remember">$J_{\max} = \sqrt{kT/2hcB} - \tfrac12$. A heavier isotope keeps $r$ but raises $\mu$, so $B\propto1/\mu$ decreases.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Vibration and anharmonicity">
+    <h2>Step 6 · The harmonic ladder and the real (Morse) ladder</h2>
+    <div class="idea">Harmonic: $G(v) = \tilde\nu_e(v+\tfrac12)$ with $\tilde\nu_e = \dfrac{1}{2\pi c}\sqrt{k/\mu}$ and $\Delta v = \pm1$. Anharmonic: $G(v) = \tilde\nu_e(v+\tfrac12) - \tilde\nu_ex_e(v+\tfrac12)^2$ and $\Delta v = \pm1, \pm2, \dots$</div>
+    <p>Write the three lowest transitions from $v = 0$. Subtract the two level energies for each.</p>
+    <ul><li>Fundamental $0\to1$: $\tilde\nu_e - 2\tilde\nu_ex_e$.</li><li>First overtone $0\to2$: $2\tilde\nu_e - 6\tilde\nu_ex_e$.</li><li>Hot band $1\to2$: $\tilde\nu_e - 4\tilde\nu_ex_e$.</li></ul>
+    <p>The dissociation energy from the Morse levels is $D_e = \dfrac{\tilde\nu_e}{4x_e} = \dfrac{\tilde\nu_e^2}{4\tilde\nu_ex_e}$, and $D_0 = D_e - G(0)$.</p>
+    <div class="example"><span class="tagline">Worked example: for a diatomic, the $0\to1$ band is at $2143\ \text{cm}^{-1}$ and $\tilde\nu_ex_e = 14\ \text{cm}^{-1}$. Find $\tilde\nu_e$ and the first overtone. (CSIR December 2011.)</span>
+      <div class="walk">
+        <div class="ln">$\tilde\nu_e - 2(14) = 2143$, so $\tilde\nu_e = 2171\ \text{cm}^{-1}$.</div>
+        <div class="ln">$0\to2$: $2(2171) - 6(14) = 4342 - 84 = 4258\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A Birge–Sponer plot of $\Delta G_{v+1/2} = \tilde\nu_e - 2\tilde\nu_ex_e(v+1)$ against $(v+1)$ has slope $-14\ \text{cm}^{-1}$ and intercept $2170\ \text{cm}^{-1}$. Estimate $D_e$. (CSIR June 2019.)
+      <div class="hint">Read the two constants from the slope and the intercept first.</div>
+      <div class="walk">
+        <div class="ln">Slope $= -2\tilde\nu_ex_e = -14$, so $\tilde\nu_ex_e = 7\ \text{cm}^{-1}$.</div>
+        <div class="ln">Intercept $= \tilde\nu_e = 2170\ \text{cm}^{-1}$.</div>
+        <div class="ln">$D_e = \dfrac{2170^2}{4\times7} = \dfrac{4708900}{28} = 168175\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="remember">$0\to1$: $\tilde\nu_e - 2\tilde\nu_ex_e$; $0\to2$: $2\tilde\nu_e - 6\tilde\nu_ex_e$; $D_e = \tilde\nu_e^2/4\tilde\nu_ex_e$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Vibration–rotation bands">
+    <h2>Step 7 · The P, Q and R branches</h2>
+    <p>A vibrational transition in a gas changes the rotational state at the same time.</p>
+    <div class="idea">For equal $B$ in both states: R branch ($\Delta J = +1$): $\tilde\nu_0 + 2B(J+1)$. P branch ($\Delta J = -1$): $\tilde\nu_0 - 2BJ$. Here $J$ is the lower-state quantum number.</div>
+    <ul><li>A diatomic in a $\Sigma$ state has no Q branch. There is a gap of $4B$ at the band origin $\tilde\nu_0$.</li><li>A Q branch ($\Delta J = 0$) appears when there is angular momentum about the molecular axis: NO, or a bending mode of a linear molecule.</li><li>If $B_1 &lt; B_0$ (vibration–rotation interaction), R lines crowd together and P lines spread apart.</li></ul>
+    <div class="example"><span class="tagline">Worked example: a band has $\tilde\nu_0 = 2000\ \text{cm}^{-1}$ and $B = 5\ \text{cm}^{-1}$. Find R(0) and P(1).</span>
+      <div class="walk">
+        <div class="ln">R(0): $2000 + 2(5)(1) = 2010\ \text{cm}^{-1}$.</div>
+        <div class="ln">P(1): $2000 - 2(5)(1) = 1990\ \text{cm}^{-1}$.</div>
+        <div class="ln">The gap between them is $20 = 4B$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two neighbouring lines, R(0) and P(1), are found at $2906$ and $2865\ \text{cm}^{-1}$. Estimate the band origin and $B$.
+      <div class="walk">
+        <div class="ln">$\tilde\nu_0 = (2906+2865)/2 = 2885.5\ \text{cm}^{-1}$.</div>
+        <div class="ln">$4B = 2906 - 2865 = 41$, so $B = 10.25\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="remember">R: $\tilde\nu_0 + 2B(J+1)$; P: $\tilde\nu_0 - 2BJ$; gap $4B$. A Q branch needs angular momentum about the axis (NO, bending modes).</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Raman spectra">
+    <h2>Step 8 · Scattering instead of absorption</h2>
+    <div class="idea">Rotational Raman: $\Delta J = 0, \pm2$. Vibrational Raman: $\Delta v = \pm1$. The molecule needs a changing (or, for rotation, anisotropic) polarisability, not a dipole moment.</div>
+    <p>For $J\to J+2$ the Raman shift is $F(J+2) - F(J) = B(4J+6)$.</p>
+    <ul><li>First Stokes line: $J = 0$, shift $6B$, at $\tilde\nu_{\text{inc}} - 6B$.</li><li>Neighbouring rotational Raman lines are $4B$ apart.</li><li>Stokes lines are stronger than anti-Stokes lines, because more molecules start in the lower level.</li></ul>
+    <div class="example"><span class="tagline">Worked example: the rotational constant of $^{14}$N$_2$ is $2\ \text{cm}^{-1}$ and the incident radiation is $20487\ \text{cm}^{-1}$. Find the first Stokes line. (CSIR June 2011.)</span>
+      <div class="walk">
+        <div class="ln">The first Stokes shift is $6B = 6\times2 = 12\ \text{cm}^{-1}$.</div>
+        <div class="ln">Line at $20487 - 12 = 20475\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The adjacent lines of the pure rotational microwave spectrum of an XY molecule are $4\ \text{cm}^{-1}$ apart. It is irradiated with $30000\ \text{cm}^{-1}$ light. Where is the first Stokes line? (CSIR December 2019.)
+      <div class="hint">The microwave spacing is $2B$; the first Raman shift is $6B$.</div>
+      <div class="walk">
+        <div class="ln">Microwave spacing is $2B = 4$, so $B = 2\ \text{cm}^{-1}$.</div>
+        <div class="ln">First Stokes line: $30000 - 6\times2 = 29988\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="remember">At $\tilde\nu_{\text{inc}} - 6B$; further lines are $4B$ apart ($\Delta J = \pm2$).</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Which molecule is active">
+    <h2>Step 9 · Rotors, activity and mutual exclusion</h2>
+    <table><tr><th>Rotor type</th><th>Moments of inertia</th><th>Examples</th></tr><tr><td>Linear</td><td>$I_a = 0$, $I_b = I_c$</td><td>CO, CO₂, N₂O</td></tr><tr><td>Spherical top</td><td>$I_a = I_b = I_c$</td><td>CH₄, SF₆</td></tr><tr><td>Symmetric top</td><td>two equal</td><td>CH₃Cl, NH₃, benzene, allene</td></tr><tr><td>Asymmetric top</td><td>all different</td><td>H₂O, CH₂Cl₂, C₂H₄</td></tr></table>
+    <ul><li>A spherical top has no dipole moment and an isotropic polarisability: it shows neither a pure rotational nor a rotational Raman spectrum (to first order).</li><li>A homonuclear diatomic is microwave-inactive but rotational-Raman-active.</li><li><b>Mutual exclusion:</b> in a molecule with a centre of inversion, no vibration is active in both IR and Raman.</li></ul>
+    <div class="example"><span class="tagline">Worked example: which of CO$_2$ and N$_2$O has vibrations that are active in both IR and Raman?</span>
+      <div class="walk">
+        <div class="ln">CO$_2$ (O=C=O) has a centre of inversion, so no mode is common to both.</div>
+        <div class="ln">N$_2$O (N–N–O) has no centre of inversion, so its modes can be active in both.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of CH$_4$, N$_2$O, C$_2$H$_4$ and CO$_2$ shows both a microwave and a rotational Raman spectrum? (CSIR December 2016.)
+      <div class="walk">
+        <div class="ln">CH$_4$, C$_2$H$_4$ and CO$_2$ have no permanent dipole moment.</div>
+        <div class="ln">N$_2$O has a dipole moment and an anisotropic polarisability. The answer is N$_2$O.</div>
+      </div>
+    </div>
+    <div class="remember">With a centre of inversion no vibration is both IR and Raman active. A spherical top (CH$_4$, SF$_6$) has neither a pure rotational nor a rotational Raman spectrum.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens: rotation">
+    <h2>Step 10 · How CSIR asks about rotational spectra</h2>
+    <div class="try"><span class="tagline">📝 CSIR June 2011</span>
+      The microwave spectrum of a molecule yields three rotational constants. Is the molecule a prolate symmetric top, a spherical top, an asymmetric top or an oblate symmetric top?
+      <div class="walk">
+        <div class="ln">Three different constants mean three different moments of inertia.</div>
+        <div class="ln">It is an <b>asymmetric top</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014</span>
+      The bond length of a homonuclear diatomic molecule can be determined with the help of which pair: (a) rotational and vibrational, (b) rotational and rotational Raman, (c) rotational Raman and electronic, or (d) vibrational and electronic spectroscopy?
+      <div class="walk">
+        <div class="ln">A homonuclear diatomic has no dipole moment, so it has no pure rotational (microwave) spectrum. This rules out (a) and (b).</div>
+        <div class="ln">Rotational Raman spectra give $B$ directly. Rotational fine structure of electronic bands also gives $B$.</div>
+        <div class="ln">The answer is <b>(c)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2018</span>
+      In the pure rotational Raman spectrum of $^{16}$O$_2$ (ground state ${}^3\Sigma_g^-$), which rotational levels are missing?
+      <div class="walk">
+        <div class="ln">$^{16}$O nuclei have spin 0 (bosons), so the total wavefunction must be symmetric under exchange.</div>
+        <div class="ln">The electronic state ${}^3\Sigma_g^-$ is antisymmetric under this exchange, so only odd rotational levels can exist.</div>
+        <div class="ln">The <b>even</b> levels are missing.</div>
+      </div>
+    </div>
+    <div class="remember">From rotational Raman spectra or the rotational structure of electronic bands. Microwave absorption is impossible (no dipole).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens: vibration and Raman">
+    <h2>Step 11 · How CSIR asks about vibrational and Raman spectra</h2>
+    <div class="try"><span class="tagline">📝 CSIR June 2015</span>
+      If the reduced mass of a diatomic molecule is doubled without changing its force constant, how does the vibrational frequency change?
+      <div class="walk">
+        <div class="ln">$\nu\propto\sqrt{k/\mu}$.</div>
+        <div class="ln">Doubling $\mu$ multiplies the frequency by $1/\sqrt2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2016</span>
+      The rotational constant and the fundamental vibrational frequency of HBr are $10\ \text{cm}^{-1}$ and $2000\ \text{cm}^{-1}$. What are the approximate values for DBr?
+      <div class="walk">
+        <div class="ln">$\mu$ is nearly doubled on deuteration.</div>
+        <div class="ln">$B\propto1/\mu$: $10/2 = 5\ \text{cm}^{-1}$.</div>
+        <div class="ln">$\tilde\nu\propto1/\sqrt\mu$: $2000/1.414 = 1414\approx1410\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012</span>
+      How many fundamental vibrational modes of CO$_2$ are common to both the infrared and the Raman spectrum?
+      <div class="walk">
+        <div class="ln">CO$_2$ has a centre of inversion.</div>
+        <div class="ln">By mutual exclusion the number is <b>zero</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\mu$ nearly doubles: $B$ is about halved and $\tilde\nu$ is divided by about $\sqrt2$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) A rotor has $B = 1.93\ \text{cm}^{-1}$. Find the positions of the first two absorption lines.
+      <div class="walk">
+        <div class="ln">$2B = 3.86\ \text{cm}^{-1}$ and $4B = 7.72\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) The O–H stretch is at about $3600\ \text{cm}^{-1}$. Estimate the O–D stretch.
+      <div class="walk">
+        <div class="ln">The reduced mass changes from $16/17 = 0.941$ to $32/18 = 1.778$.</div>
+        <div class="ln">$3600\times\sqrt{0.941/1.778} = 3600\times0.728 \approx 2620\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) A diatomic has $\tilde\nu_e = 1900\ \text{cm}^{-1}$ and $\tilde\nu_ex_e = 15\ \text{cm}^{-1}$. Find the fundamental, the first overtone and the hot band $1\to2$.
+      <div class="walk">
+        <div class="ln">Fundamental: $1900 - 30 = 1870\ \text{cm}^{-1}$.</div>
+        <div class="ln">Overtone: $3800 - 90 = 3710\ \text{cm}^{-1}$.</div>
+        <div class="ln">Hot band: $1900 - 60 = 1840\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) The third and fourth lines of the Stokes rotational Raman spectrum of a diatomic are $8\ \text{cm}^{-1}$ apart. Find $B$.
+      <div class="walk">
+        <div class="ln">Neighbouring rotational Raman lines are $4B$ apart.</div>
+        <div class="ln">$4B = 8$, so $B = 2\ \text{cm}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Derive $J_{\max} = \sqrt{kT/2hcB} - 1/2$ from $N_J\propto(2J+1)e^{-hcBJ(J+1)/kT}$.
+      <div class="walk">
+        <div class="ln">Set $dN_J/dJ = 0$, treating $J$ as continuous. Let $a = hcB/kT$.</div>
+        <div class="ln">$\dfrac{d}{dJ}\left[(2J+1)e^{-aJ(J+1)}\right] = e^{-aJ(J+1)}\left[2 - a(2J+1)^2\right] = 0$.</div>
+        <div class="ln">$(2J+1)^2 = 2/a$, so $2J+1 = \sqrt{2kT/hcB}$.</div>
+        <div class="ln">$J = \sqrt{kT/2hcB} - \tfrac12$.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 5 -->
-  <section class="step" data-title="Vibrational spectroscopy (harmonic & anharmonic)">
-    <h2>Step 5 · Vibrational spectroscopy (IR)</h2>
-    <div class="idea">Treating a diatomic bond as a harmonic oscillator with force constant $k$ gives quantized vibrational levels (in $\text{cm}^{-1}$):
-      $$G(v) = \bar{\nu}_e \left(v + \frac{1}{2}\right), \qquad \bar{\nu}_e = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}}$$
-      where $v = 0, 1, 2, \dots$. The zero-point energy ($v=0$) is $\frac{1}{2}\bar{\nu}_e$.</div>
-    <p><b>Harmonic selection rule:</b> $\Delta v = \pm 1$. Every fundamental transition has the same wavenumber $\bar{\nu}_e$.</p>
-    <p><b>Anharmonicity (Morse potential):</b> Real bonds dissociate at high energy, so levels get closer together:</p>
-    $$G(v) = \bar{\nu}_e\left(v + \frac{1}{2}\right) - \bar{\nu}_e x_e \left(v + \frac{1}{2}\right)^2$$
-    <p>Here $x_e$ is the anharmonicity constant, and overtones ($\Delta v = \pm 2, \pm 3, \dots$) become weakly allowed.</p>
-    <div class="remember">Isotope effect: Since $k$ depends only on the electronic potential, replacing an atom with a heavier isotope increases $\mu$ and <b>decreases</b> $\bar{\nu}_e \propto 1/\sqrt{\mu}$.</div>
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper, as if teaching a friend.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why are rotational lines equally spaced while the rotational energy levels are not? (2) Why does N$_2$ show a rotational Raman spectrum but no microwave spectrum? (3) Why does anharmonicity allow overtones?
+      <div class="walk">
+        <div class="ln">(1) The levels grow as $J(J+1)$, so the gap between neighbours grows linearly, $2B(J+1)$. Successive gaps differ by the constant $2B$.</div>
+        <div class="ln">(2) Its dipole moment is always zero, but its polarisability differs along and across the bond, so it changes as the molecule turns.</div>
+        <div class="ln">(3) The wavefunctions are no longer pure harmonic-oscillator functions, so the dipole integral between $v$ and $v+2$ is no longer zero. The dipole function itself is also not exactly linear in the displacement.</div>
+      </div>
+    </div>
   </section>
 
-  <!-- STEP 6 -->
-  <section class="step" data-title="Raman spectroscopy">
-    <h2>Step 6 · Raman spectroscopy &amp; the mutual exclusion principle</h2>
-    <div class="idea">Raman spectroscopy measures <b>inelastic scattering</b> of monochromatic light (usually a laser).
-      <ul>
-        <li><b>Rotational Raman selection rule:</b> $\Delta J = 0, \pm 2$ (requires anisotropic polarizability; even homonuclear diatomics like $\text{H}_2$ and $\text{N}_2$ are active!).</li>
-        <li><b>Vibrational Raman selection rule:</b> $\Delta v = \pm 1$ (requires $\frac{\partial\alpha}{\partial Q} \neq 0$).</li>
-      </ul>
-    </div>
-    <div class="remember"><b>Rule of Mutual Exclusion:</b> For any molecule with a <b>center of inversion ($i$)</b> (such as $\text{CO}_2$, $\text{C}_2\text{H}_2$, $\text{SF}_6$, or benzene), no vibrational mode can be both IR-active and Raman-active.</div>
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

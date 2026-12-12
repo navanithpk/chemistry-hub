@@ -35,22 +35,10 @@
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Chirality, topicity &amp; Cram/Felkin–Anh selectivity</h2>
-    <p>Stereochemistry in CSIR-NET goes beyond $R/S$ and $E/Z$: it tests axial/planar chirality (allenes, biphenyls, trans-cyclooctene), topicity (homotopic, enantiotopic, diastereotopic), cyclohexane/decalin conformations, and asymmetric induction (Felkin–Anh &amp; Cram's rules).</p>
-    <div class="idea"><b>Topicity &amp; NMR:</b>
-      <ul>
-        <li><b>Homotopic</b> groups: interchangeable by a $C_n$ axis ($n \ge 2$) $\implies$ chemically &amp; NMR equivalent.</li>
-        <li><b>Enantiotopic</b> groups: interchangeable by $\sigma, i, S_n$ $\implies$ equivalent in achiral solvents, distinct in chiral solvents/enzymes.</li>
-        <li><b>Diastereotopic</b> groups: not interchangeable by any symmetry operation $\implies$ <b>chemically non-equivalent</b> (distinct NMR chemical shifts).</li>
-      </ul>
-    </div>
-    <div class="chem-row">
-      <span data-smiles="CC=[C@]=C(C)Cl" data-cap="chiral allene (Rₐ)" data-w="175" data-h="110" data-cip="1"></span>
-      <span data-smiles="O=C(O)c1cccc(-c2cccc(C(=O)O)c2[N+](=O)[O-])c1[N+](=O)[O-]" data-cap="atropisomeric biphenyl" data-w="195" data-h="135"></span>
-      <span data-smiles="C1/C=C/CCCCC1" data-cap="trans-cyclooctene (C₂)" data-w="165" data-h="110"></span>
-      <span data-smiles="CC[C@@H](C)O" data-cap="(R)-2-butanol (diastereotopic CH₂)" data-w="175" data-h="110" data-cip="1"></span>
-      <span data-smiles="c1ccc(Cc2ccc(Cc3ccc(Cc4ccccc4)cc3)cc2)cc1" data-cap="4-ring oligo(benzyl) chain (7 ¹H, 10 ¹³C signals)" data-w="295" data-h="145"></span>
-    </div>
+    <h2>Step 1 · Same atoms, different molecules</h2>
+    <p>One enantiomer of carvone smells of spearmint and the other of caraway. Living systems are chiral and tell them apart.</p>
+    <div class="idea">A molecule is chiral if it cannot be superimposed on its mirror image, that is, if it has no improper axis $S_n$ (no plane, no centre of inversion).</div>
+    <p>CSIR asks for R/S labels, relationships between isomers, topicity, conformations and the face selectivity of additions.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -58,35 +46,266 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) When is an allene ($\text{R}_1\text{R}_2\text{C=C=CR}_3\text{R}_4$) chiral? <br>
-      (2) Which is more stable: <i>cis</i>-decalin or <i>trans</i>-decalin, and why? <br>
-      (3) In cyclohexane, why does <i>tert</i>-butylcyclohexane lock into a single chair conformation? <br>
-      (4) What is the <b>anomeric effect</b> in $\alpha$-pyranosides? <br>
-      (5) In $E2$ elimination of cyclohexyl halides, what is the required stereochemical relationship between $-\text{H}$ and $-\text{X}$?
+      (1) What are enantiomers? <br>
+      (2) What are diastereomers? <br>
+      (3) Does a meso compound rotate plane-polarised light? <br>
+      (4) Which conformer of ethane is lowest in energy? <br>
+      (5) Is an axial or an equatorial methyl group on cyclohexane preferred?
       <div class="walk">
-        <div class="ln">(1) When $\text{R}_1 \neq \text{R}_2$ <b>and</b> $\text{R}_3 \neq \text{R}_4$ (no $\sigma$ or $i$ plane).</div>
-        <div class="ln">(2) <b><i>trans</i>-decalin</b> (by $\sim 2.7\ \text{kcal/mol}$), because <i>cis</i>-decalin has 3 extra gauche-butane interactions; <i>trans</i>-decalin is rigid (cannot ring-flip).</div>
-        <div class="ln">(3) The $-\text{C(CH}_3)_3$ group has a huge $A$-value ($\sim 4.9\ \text{kcal/mol}$), so it strongly prefers the <b>equatorial</b> position.</div>
-        <div class="ln">(4) Electronegative substituents at $\text{C}_1$ prefer the <b>axial</b> position due to $n(\text{O}_{\text{ring}}) \to \sigma^*(\text{C}_1\text{–X})$ hyperconjugation and dipole–dipole minimization.</div>
-        <div class="ln">(5) <b>Trans-diaxial</b> (anti-periplanar).</div>
+        <div class="ln">(1) Non-superimposable mirror images.</div>
+        <div class="ln">(2) Stereoisomers that are not mirror images.</div>
+        <div class="ln">(3) No.</div>
+        <div class="ln">(4) The staggered one.</div>
+        <div class="ln">(5) Equatorial.</div>
+      </div>
+    </div>
+    <div class="remember">$2^n$, fewer if there are meso forms.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="CIP rules">
+    <h2>Step 3 · Giving a configuration</h2>
+    <ul><li>Rank the four groups by atomic number at the first point of difference.</li><li>A double bond counts as two single bonds to the same atom.</li><li>Point the lowest group away from you.</li><li>Trace 1 → 2 → 3: clockwise is R, anticlockwise is S.</li></ul>
+    <div class="idea">If the lowest group points <b>towards</b> you, read the direction and then reverse it.</div>
+    <div class="chem-row">
+      <span data-smiles="CC[C@@H](C)O" data-cap="butan-2-ol" data-w="175" data-h="110" data-cip="1"></span>
+      <span data-smiles="C[C@H](N)C(=O)O" data-cap="alanine" data-w="175" data-h="110" data-cip="1"></span>
+    </div>
+    <div class="example"><span class="tagline">Worked example: rank the groups at C2 of butan-2-ol.</span>
+      <div class="walk">
+        <div class="ln">O is highest: OH is 1.</div>
+        <div class="ln">Ethyl (C,H,H) beats methyl (H,H,H).</div>
+        <div class="ln">Order: OH &gt; C$_2$H$_5$ &gt; CH$_3$ &gt; H.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Rank CHO, CH$_2$OH, OH and H, as in glyceraldehyde.
+      <div class="walk">
+        <div class="ln">OH is first.</div>
+        <div class="ln">CHO counts as (O,O,H) and beats CH$_2$OH (O,H,H).</div>
+        <div class="ln">OH &gt; CHO &gt; CH$_2$OH &gt; H.</div>
+      </div>
+    </div>
+    <div class="remember">Read the 1→2→3 direction and reverse the label.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Chirality without a stereocentre">
+    <h2>Step 4 · Axes and planes</h2>
+    <div class="chem-row">
+      <span data-smiles="CC=[C@]=C(C)Cl" data-cap="a chiral allene" data-w="175" data-h="110"></span>
+      <span data-smiles="O=C(O)c1cccc(-c2cccc(C(=O)O)c2[N+](=O)[O-])c1[N+](=O)[O-]" data-cap="a hindered biphenyl" data-w="205" data-h="140"></span>
+      <span data-smiles="C1/C=C/CCCCC1" data-cap="trans-cyclooctene" data-w="165" data-h="110"></span>
+    </div>
+    <div class="idea">An allene $abC{=}C{=}Ccd$ is chiral when $a\neq b$ <b>and</b> $c\neq d$. A biphenyl with large ortho groups cannot rotate, so its two twisted forms can be separated (atropisomers).</div>
+    <div class="example"><span class="tagline">Worked example: is 1,3-dimethylallene (penta-2,3-diene) chiral?</span>
+      <div class="walk">
+        <div class="ln">Each end carbon carries H and CH$_3$: different at both ends.</div>
+        <div class="ln">The end groups lie in perpendicular planes, so there is no mirror plane: <b>chiral</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is 3-methylbuta-1,2-diene chiral?
+      <div class="walk">
+        <div class="ln">One end carries two H atoms.</div>
+        <div class="ln">It has a mirror plane: <b>achiral</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Allene: the two groups differ at each end. Biphenyl: ortho groups block rotation and each ring is unsymmetrically substituted.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Topicity">
+    <h2>Step 5 · Are two groups the same?</h2>
+    <table><tr><th>Relationship</th><th>Test</th><th>NMR</th></tr><tr><td>homotopic</td><td>exchanged by a Cₙ axis</td><td>identical always</td></tr><tr><td>enantiotopic</td><td>exchanged only by σ, i or Sₙ</td><td>identical in achiral media</td></tr><tr><td>diastereotopic</td><td>no symmetry operation</td><td>different</td></tr></table>
+    <div class="idea">Replace each group in turn by a test atom. Identical products: homotopic. Enantiomers: enantiotopic. Diastereomers: diastereotopic.</div>
+    <div class="example"><span class="tagline">Worked example: what is the relationship of the two CH$_2$ protons of ethanol?</span>
+      <div class="walk">
+        <div class="ln">Replacing each by D gives the (R) and (S) forms of CH$_3$CHDOH.</div>
+        <div class="ln">They are <b>enantiotopic</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the relationship of the two CH$_2$ protons at C3 of butan-2-ol?
+      <div class="walk">
+        <div class="ln">The molecule already has a stereocentre.</div>
+        <div class="ln">Replacement gives diastereomers: <b>diastereotopic</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Replacing each in turn gives identical molecules, enantiomers, or diastereomers.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Acyclic conformations">
+    <h2>Step 6 · Butane and its relatives</h2>
+    <table><tr><th>Conformer of butane</th><th>Dihedral angle</th><th>Relative energy / kJ mol⁻¹</th></tr><tr><td>anti</td><td>180°</td><td>0</td></tr><tr><td>gauche</td><td>60°</td><td>about 3.8</td></tr><tr><td>eclipsed (CH₃/H)</td><td>120°</td><td>about 16</td></tr><tr><td>fully eclipsed</td><td>0°</td><td>about 19</td></tr></table>
+    <div class="idea">Anti butane has a centre of inversion. <b>Gauche butane is chiral</b>: it has only a $C_2$ axis, and its two mirror forms interconvert rapidly.</div>
+    <div class="example"><span class="tagline">Worked example: what symmetry does the gauche conformer of n-butane have? (CSIR June 2013.)</span>
+      <div class="walk">
+        <div class="ln">No plane and no centre remain.</div>
+        <div class="ln">A $C_2$ axis remains, so it is <b>chiral</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does 2-chloroethanol prefer the gauche conformer?
+      <div class="walk">
+        <div class="ln">In the gauche form the O–H can hydrogen bond to Cl.</div>
+        <div class="ln">The gauche effect ($\sigma_{C-H}\to\sigma^*_{C-X}$) also helps.</div>
+      </div>
+    </div>
+    <div class="remember">Only a $C_2$ axis: it is chiral (the two forms interconvert).</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Cyclohexane">
+    <h2>Step 7 · Chairs, A values and decalins</h2>
+    <div class="chem-row">
+      <span data-smiles="C[C@H]1CCC[C@@H](C)C1" data-cap="cis-1,3-dimethyl (e,e)" data-w="175" data-h="115"></span>
+      <span data-smiles="C[C@H]1CC[C@H](C)CC1" data-cap="1,4-dimethylcyclohexane" data-w="175" data-h="115"></span>
+    </div>
+    <table><tr><th>Group</th><th>A value / kcal mol⁻¹</th></tr><tr><td>Cl</td><td>0.5</td></tr><tr><td>OH</td><td>0.9</td></tr><tr><td>CH₃</td><td>1.7</td></tr><tr><td>i-Pr</td><td>2.2</td></tr><tr><td>t-Bu</td><td>about 4.9</td></tr></table>
+    <div class="idea">cis-1,3, trans-1,2 and trans-1,4 isomers can have <b>both</b> groups equatorial. A tert-butyl group holds the ring in one chair.</div>
+    <div class="example"><span class="tagline">Worked example: in the most stable conformation of trans-1-tert-butyl-3-methylcyclohexane, how are the groups placed? (CSIR June 2011.)</span>
+      <div class="walk">
+        <div class="ln">tert-Butyl takes the equatorial position.</div>
+        <div class="ln">For a trans-1,3 pair, one is axial and one equatorial.</div>
+        <div class="ln">So tert-butyl is <b>equatorial</b> and methyl <b>axial</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which is more stable, cis- or trans-decalin?
+      <div class="walk">
+        <div class="ln">trans-Decalin has both ring bonds equatorial.</div>
+        <div class="ln">cis-Decalin has three extra gauche interactions.</div>
+        <div class="ln"><b>trans-Decalin</b>, by about $2.7$ kcal mol$^{-1}$.</div>
+      </div>
+    </div>
+    <div class="remember">trans-1,2; cis-1,3; trans-1,4.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Stereoelectronic effects">
+    <h2>Step 8 · Orbitals must line up</h2>
+    <ul><li><b>E2:</b> H and leaving group anti-periplanar (trans diaxial in a ring).</li><li><b>Anomeric effect:</b> an electronegative group at C1 of a pyranose prefers axial, by $n_O\to\sigma^*_{C-X}$ donation.</li><li><b>Neighbouring group:</b> the helping group attacks from the back of the leaving group.</li></ul>
+    <div class="example"><span class="tagline">Worked example: why does trans-1,2-dibromocyclohexane lose Br$_2$ with iodide much faster than the cis isomer?</span>
+      <div class="walk">
+        <div class="ln">The trans isomer can place both C–Br bonds axial and anti.</div>
+        <div class="ln">The cis isomer always has one axial and one equatorial Br.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which reacts faster in E2 with base: neomenthyl or menthyl chloride?
+      <div class="walk">
+        <div class="ln">Neomenthyl chloride has Cl axial in its stable chair, with anti H atoms ready.</div>
+        <div class="ln">Menthyl chloride must first flip to an unfavourable chair.</div>
+        <div class="ln"><b>Neomenthyl chloride</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Anti-periplanar H and leaving group. Anomeric: an axial preference of electronegative groups at C1 through $n_O\to\sigma^*$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Face selectivity">
+    <h2>Step 9 · Felkin–Anh and chelation</h2>
+    <div class="idea"><b>Felkin–Anh:</b> put the largest (or most electron-withdrawing) group on the α carbon at $90^\circ$ to C=O, on the face opposite the nucleophile, which then approaches past the smallest group at about $107^\circ$.</div>
+    <p><b>Chelation control:</b> a metal such as Mg$^{2+}$ or Zn$^{2+}$ can bind both C=O and an α-OR group. The fixed ring then gives the opposite diastereomer to the Felkin product.</p>
+    <div class="chem-row">
+      <span data-smiles="CO[C@@H](C)C(C)=O" data-cap="3-methoxybutan-2-one" data-w="195" data-h="115" data-cip="1"></span>
+    </div>
+    <div class="example"><span class="tagline">Worked example: does BH$_3$ add to an alkene syn or anti, and with which orientation? (CSIR June 2011.)</span>
+      <div class="walk">
+        <div class="ln">B and H add in one concerted step: syn.</div>
+        <div class="ln">B goes to the less substituted carbon: <b>anti-Markovnikov, syn</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Epoxidation of (R)-cyclohex-2-enol gives two products in the ratio 95:5. What is their relationship? (CSIR June 2012.)
+      <div class="walk">
+        <div class="ln">The oxygen is added to one face or the other.</div>
+        <div class="ln">The original stereocentre is unchanged, so the products are <b>diastereomers</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Felkin–Anh: large group perpendicular to C=O. Chelation: a metal locks C=O and α-OR together and reverses the selectivity.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · Past questions</h2>
+    <div class="try"><span class="tagline">📝 CSIR December 2012</span>
+      What are the configurations at the two stereocentres of (−)-camphor?
+      <div class="walk">
+        <div class="ln">Natural (+)-camphor is (1R,4R).</div>
+        <div class="ln">Its enantiomer, (−)-camphor, is <b>(1S,4S)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012</span>
+      Who first separated a racemic mixture into its enantiomers?
+      <div class="walk">
+        <div class="ln"><b>Louis Pasteur</b>, by sorting crystals of sodium ammonium tartrate by hand.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2011</span>
+      Markovnikov addition of HBr to an unsymmetrical alkene creates one new stereocentre in an achiral substrate. What is the relationship of the two products?
+      <div class="walk">
+        <div class="ln">Br can attack the planar cation from either face equally.</div>
+        <div class="ln">The products are <b>enantiomers</b> (a racemate).</div>
+      </div>
+    </div>
+    <div class="remember">1:1 enantiomers (racemate).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How many stereoisomers does tartaric acid have?
+      <div class="walk">
+        <div class="ln">Three: (R,R), (S,S) and the meso form.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) Is meso-2,3-dibromobutane optically active?
+      <div class="walk">
+        <div class="ln">No: it has an internal mirror plane or centre.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) What are the relationships between H atoms of CH$_2$Cl$_2$?
+      <div class="walk">
+        <div class="ln">A $C_2$ axis exchanges them: homotopic.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) How many stereoisomers has 2,3,4-trihydroxyglutaric acid?
+      <div class="walk">
+        <div class="ln">Four: two meso forms (C3 pseudoasymmetric) and one enantiomeric pair.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Explain why cis-1,2-dimethylcyclohexane is not optically active although each chair is chiral.
+      <div class="walk">
+        <div class="ln">Ring flip turns one chair into its mirror image.</div>
+        <div class="ln">The two have equal energy and interconvert rapidly, so no activity remains.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 3 -->
-  <section class="step" data-title="Asymmetric induction">
-    <h2>Step 3 · Felkin–Anh model &amp; Cram's chelation control</h2>
-    <div class="idea">
-      <ul>
-        <li><b>Felkin–Anh model:</b> The largest (or most electronegative, $\sigma^*_{\text{C–X}}$) group at the $\alpha$-carbon is placed <b>perpendicular</b> to the $\text{C=O}$ bond; the nucleophile attacks along the <b>Bürgi–Dunitz trajectory</b> ($\sim 107^\circ$) past the smallest group.</li>
-        <li><b>Cram's chelation control:</b> When a coordinating metal ($\text{Mg}^{2+}$, $\text{Zn}^{2+}$, $\text{Ti}^{4+}$) chelates both $\text{C=O}$ and an $\alpha$-$\text{OR}/\text{NR}_2$ group, it locks the conformation and reverses selectivity.</li>
-      </ul>
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why can diastereotopic protons differ in NMR even with free rotation? (2) Why does a tert-butyl group not "lock" by itself being large in the axial position?
+      <div class="walk">
+        <div class="ln">(1) No conformer average makes their surroundings identical when a stereocentre is nearby.</div>
+        <div class="ln">(2) It locks because the axial form is very high in energy (1,3-diaxial clashes), so almost all molecules have it equatorial.</div>
+      </div>
     </div>
-    <div class="chem-row">
-      <span data-smiles="CO[C@@H](C)C(C)=O" data-cap="(S)-3-methoxybutan-2-one (Felkin vs chelate)" data-w="195" data-h="115" data-cip="1"></span>
-      <span data-smiles="C[C@H]1CCC[C@@H](C)C1" data-cap="cis-1,3-dimethylcyclohexane (e,e)" data-w="175" data-h="115"></span>
-      <span data-smiles="C[C@H]1CC[C@H](C)CC1" data-cap="trans-1,4-dimethylcyclohexane (e,e)" data-w="175" data-h="115"></span>
-    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

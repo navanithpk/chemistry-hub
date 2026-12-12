@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>01 · CFT, LFT, term symbols &amp; electronic spectra · Chemistry Study Hub</title>
+<title>01 · CFT, term symbols, spectra &amp; mechanisms · Chemistry Study Hub</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <script defer src="../assets/katex/katex.min.js"></script>
 <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
@@ -28,21 +28,16 @@
   <div id="stepnav"></div>
 </nav>
 <main>
-  <h1>CFT, LFT, term symbols &amp; electronic spectra</h1>
+  <h1>CFT, term symbols, spectra &amp; mechanisms</h1>
   <p class="meta">Module 4 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Colors, magnetism &amp; reactivity of transition-metal complexes</h2>
-    <p>Coordination chemistry is the single highest-weightage inorganic topic in CSIR-NET. Every paper tests Crystal Field Stabilization Energy (CFSE), Jahn–Teller distortions, Russell–Saunders term symbols, Orgel/Tanabe–Sugano diagrams, and reaction mechanisms (inert vs. labile, inner- vs. outer-sphere electron transfer).</p>
-    <div class="idea"><b>Core splitting:</b>
-      <ul>
-        <li><b>Octahedral ($O_h$):</b> $t_{2g}$ ($-0.4\Delta_o$) below $e_g$ ($+0.6\Delta_o$).</li>
-        <li><b>Tetrahedral ($T_d$):</b> $e$ ($-0.6\Delta_t$) below $t_2$ ($+0.4\Delta_t$), with $\Delta_t \approx \frac{4}{9}\Delta_o$ (almost always high-spin).</li>
-        <li><b>Square planar ($D_{4h}$):</b> $d_{xz}, d_{yz} &lt; d_{z^2} &lt; d_{xy} \ll d_{x^2-y^2}$ (favored by $d^8$ complexes like $\text{Ni(CN)}_4^{2-}$, $\text{Pt}^{2+}$, $\text{Pd}^{2+}$, $\text{Au}^{3+}$).</li>
-      </ul>
-    </div>
+    <h2>Step 1 · Colour and magnetism from five d orbitals</h2>
+    <p>[Co(H$_2$O)$_6$]$^{2+}$ is pale pink and [CoCl$_4$]$^{2-}$ is deep blue. The metal and its oxidation state are the same. Only the arrangement of ligands differs.</p>
+    <div class="idea">Ligands split the five $d$ orbitals into groups. The size of the splitting and the number of electrons decide colour, magnetism, structure and how fast ligands exchange.</div>
+    <p>This is the largest inorganic topic in CSIR papers. Every paper asks several questions on it.</p>
   </section>
 
   <!-- STEP 2 -->
@@ -50,47 +45,277 @@
     <h2>Step 2 · What do you still remember? A five-question check</h2>
     <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
     <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
-      (1) Calculate the CFSE (in $\Delta_o$) for high-spin $d^5$ and low-spin $d^6$ octahedral complexes. <br>
-      (2) Which $d$-electron configurations show <b>strong</b> Jahn–Teller distortion in an octahedral field? <br>
-      (3) Find the ground-state Russell–Saunders term symbol $^{2S+1}L_J$ for a $d^2$ ion ($\text{V}^{3+}$). <br>
-      (4) Why is $[\text{Mn(H}_2\text{O)}_6]^{2+}$ pale pink (very weak absorption) whereas $[\text{MnO}_4]^-$ is intense purple? <br>
-      (5) Which is substitutionally inert in water: $[\text{Cr(H}_2\text{O)}_6]^{3+}$ or $[\text{Cr(H}_2\text{O)}_6]^{2+}$?
+      (1) How many d electrons do Ti³⁺, Cr³⁺, Fe²⁺ and Cu²⁺ have? <br>
+      (2) How many orbitals are there in a d subshell? <br>
+      (3) State Hund\'s first rule. <br>
+      (4) Which complex is more likely to be high spin: [FeF₆]³⁻ or [Fe(CN)₆]³⁻? <br>
+      (5) Calculate $\sqrt{n(n+2)}$ for $n = 3$.
       <div class="walk">
-        <div class="ln">(1) High-spin $d^5$ ($t_{2g}^3 e_g^2$): $3(-0.4) + 2(+0.6) = 0\,\Delta_o$. Low-spin $d^6$ ($t_{2g}^6 e_g^0$): $6(-0.4) = -2.4\Delta_o + 2P$.</div>
-        <div class="ln">(2) Configurations with unequally occupied $e_g$ orbitals: <b>$d^9$</b>, <b>high-spin $d^4$</b>, and <b>low-spin $d^7$</b>.</div>
-        <div class="ln">(3) $d^2$: $S = 1 \implies 2S+1 = 3$. $L = 2 + 1 = 3 \implies F$. Less than half-filled, so $J = |L - S| = 2 \implies \mathbf{^3F_2}$.</div>
-        <div class="ln">(4) $[\text{Mn(H}_2\text{O)}_6]^{2+}$ ($d^5$ high-spin) is both <b>spin-forbidden</b> ($\Delta S \neq 0$) and <b>Laporte-forbidden</b> ($g \to g$). $[\text{MnO}_4]^-$ has an allowed <b>LMCT</b> (ligand-to-metal charge transfer) band.</div>
-        <div class="ln">(5) $[\text{Cr(H}_2\text{O)}_6]^{3+}$ ($d^3$, high CFSE) is <b>inert</b>; $[\text{Cr(H}_2\text{O)}_6]^{2+}$ ($d^4$, Jahn–Teller distorted) is <b>labile</b>.</div>
+        <div class="ln">(1) 1, 3, 6 and 9.</div>
+        <div class="ln">(2) Five.</div>
+        <div class="ln">(3) The ground state has the largest total spin.</div>
+        <div class="ln">(4) The fluoride complex, because F⁻ is a weak-field ligand.</div>
+        <div class="ln">(5) $\sqrt{15} = 3.87$.</div>
+      </div>
+    </div>
+    <div class="remember">I$^-$ &lt; Br$^-$ &lt; Cl$^-$ &lt; F$^-$ &lt; OH$^-$ &lt; H$_2$O &lt; NCS$^-$ &lt; NH$_3$ &lt; en &lt; NO$_2^-$ &lt; CN$^-$ &lt; CO.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Splitting patterns">
+    <h2>Step 3 · Octahedral, tetrahedral and square planar</h2>
+    <ul><li><b>Octahedral:</b> $t_{2g}$ lies at $-0.4\Delta_o$ and $e_g$ at $+0.6\Delta_o$.</li><li><b>Tetrahedral:</b> $e$ lies below $t_2$, and $\Delta_t \approx \tfrac49\Delta_o$. Almost all tetrahedral complexes are high spin.</li><li><b>Square planar:</b> $d_{x^2-y^2}$ is far above the rest, so $d^8$ ions (Pt$^{2+}$, Pd$^{2+}$, Ni$^{2+}$ with CN$^-$) are diamagnetic.</li></ul>
+    <div class="idea">$\Delta$ increases with the field strength of the ligand, with the metal oxidation state, and down a group ($3d &lt; 4d &lt; 5d$).</div>
+    <div class="example"><span class="tagline">Worked example: which absorbs light of the shortest wavelength: [CoF$_6$]$^{3-}$, [Co(H$_2$O)$_6$]$^{3+}$, [Co(NH$_3$)$_6$]$^{3+}$ or [Co(ox)$_3$]$^{3-}$? (CSIR December 2011.)</span>
+      <div class="walk">
+        <div class="ln">Shortest wavelength means largest $\Delta_o$.</div>
+        <div class="ln">NH$_3$ is the strongest-field ligand in this list: <b>[Co(NH$_3$)$_6$]$^{3+}$</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Say whether [Ni(CN)$_4$]$^{2-}$ and [NiCl$_4$]$^{2-}$ are diamagnetic or paramagnetic. (CSIR June 2011.)
+      <div class="walk">
+        <div class="ln">CN$^-$ gives a square planar $d^8$ complex: all electrons paired, diamagnetic.</div>
+        <div class="ln">Cl$^-$ gives a tetrahedral complex with two unpaired electrons: paramagnetic.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta_t\approx\tfrac49\Delta_o$; strong-field $d^8$ ions are square planar and diamagnetic.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="CFSE and spin state">
+    <h2>Step 4 · Counting the stabilisation energy</h2>
+    <div class="idea">$\text{CFSE} = (-0.4\,n_{t_{2g}} + 0.6\,n_{e_g})\,\Delta_o$, plus $P$ for each electron pair <b>beyond</b> those in the free ion. Low spin wins when $\Delta_o &gt; P$.</div>
+    <div class="example"><span class="tagline">Worked example: find the CFSE of low-spin $d^6$ (for example [Co(NH$_3$)$_6$]$^{3+}$).</span>
+      <div class="walk">
+        <div class="ln">Configuration $t_{2g}^6e_g^0$: $6\times(-0.4) = -2.4\Delta_o$.</div>
+        <div class="ln">It has 3 pairs; the free $d^6$ ion has 1. Extra pairs: 2.</div>
+        <div class="ln">CFSE $= -2.4\Delta_o + 2P$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the CFSE of high-spin $d^4$ and high-spin $d^5$.
+      <div class="walk">
+        <div class="ln">$d^4$: $t_{2g}^3e_g^1$: $3(-0.4) + 0.6 = -0.6\Delta_o$.</div>
+        <div class="ln">$d^5$: $t_{2g}^3e_g^2$: $-1.2 + 1.2 = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">$0$ and $-2.4\Delta_o + 2P$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Magnetic moments">
+    <h2>Step 5 · Spin only, and when it fails</h2>
+    <div class="idea">Spin only: $\mu = \sqrt{n(n+2)}$ BM, where $n$ is the number of unpaired electrons: $1.73, 2.83, 3.87, 4.90, 5.92$ for $n = 1$ to $5$.</div>
+    <ul><li>A ground term $A$ or $E$ has no orbital contribution: $\mu$ is close to spin only.</li><li>A ground term $T$ keeps orbital contribution: $\mu$ is above spin only (octahedral high-spin Co$^{2+}$, tetrahedral Ni$^{2+}$).</li><li>Lanthanide ions use $\mu = g_J\sqrt{J(J+1)}$, because $L$ is not quenched.</li></ul>
+    <div class="example"><span class="tagline">Worked example: a high-spin complex of a 3d ion has $\mu = 2.9$ BM when octahedral and $4.1$ BM when tetrahedral. Choose from Co(III), Ni(II), Cu(II), Co(II). (CSIR June 2018.)</span>
+      <div class="walk">
+        <div class="ln">Octahedral $2.9$ BM means 2 unpaired electrons.</div>
+        <div class="ln">Ni$^{2+}$ ($d^8$) has 2 unpaired electrons in both geometries.</div>
+        <div class="ln">The tetrahedral ground term is $^3T_1$, so orbital contribution raises $\mu$ to about $4.1$. Answer: <b>Ni(II)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Arrange the spin-only moments of [TiF$_6$]$^{3-}$, [CrF$_6$]$^{3-}$, [MnF$_6$]$^{3-}$ and [CoF$_6$]$^{3-}$ in increasing order. (CSIR December 2017.)
+      <div class="walk">
+        <div class="ln">$d^1$: 1 unpaired. $d^3$: 3. $d^4$ high spin: 4. $d^6$ high spin: 4.</div>
+        <div class="ln">Ti &lt; Cr &lt; Mn $=$ Co.</div>
+      </div>
+    </div>
+    <div class="remember">When the ground term is $T$ (orbital contribution not quenched), and for lanthanides, which need $g_J\sqrt{J(J+1)}$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Jahn–Teller distortion">
+    <h2>Step 6 · When an octahedron stretches</h2>
+    <div class="idea">A non-linear molecule with an unevenly filled degenerate set distorts to remove the degeneracy. The effect is <b>strong</b> for uneven $e_g$ filling: $d^9$, high-spin $d^4$ and low-spin $d^7$.</div>
+    <p>Uneven $t_{2g}$ filling gives only a weak distortion. The usual strong case, Cu$^{2+}$, is elongated: two long bonds and four short ones.</p>
+    <div class="example"><span class="tagline">Worked example: which set of configurations gives strong distortion: $t_{2g}^6e_g^1$, $t_{2g}^3e_g^1$, $t_{2g}^6e_g^3$? (CSIR December 2018.)</span>
+      <div class="walk">
+        <div class="ln">In each, $e_g$ holds 1 or 3 electrons.</div>
+        <div class="ln">All three are strongly distorted.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of [Cr(H$_2$O)$_6$]$^{2+}$, [Cr(H$_2$O)$_6$]$^{3+}$ and [Fe(H$_2$O)$_6$]$^{3+}$ has unequal metal–oxygen bond lengths?
+      <div class="walk">
+        <div class="ln">Cr$^{2+}$ is high-spin $d^4$ ($t_{2g}^3e_g^1$): distorted.</div>
+        <div class="ln">Cr$^{3+}$ ($d^3$) and high-spin Fe$^{3+}$ ($d^5$) are even: regular.</div>
+      </div>
+    </div>
+    <div class="remember">$d^9$, high-spin $d^4$, low-spin $d^7$ (odd number in $e_g$).</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Term symbols">
+    <h2>Step 7 · Ground terms in four moves</h2>
+    <ul><li>Fill the orbitals $m_l = 2, 1, 0, -1, -2$ with parallel spins first.</li><li>$S$ = half the number of unpaired electrons; $L = |\sum m_l|$.</li><li>$J = |L - S|$ for a shell less than half full, $J = L + S$ if more than half full.</li><li>Write $^{2S+1}L_J$ with $L = 0,1,2,3,4,5 \to S,P,D,F,G,H$.</li></ul>
+    <div class="idea">The number of microstates of $n$ electrons in $N$ spin orbitals is $\binom{N}{n}$. A term $^{2S+1}L$ contains $(2S+1)(2L+1)$ of them.</div>
+    <div class="example"><span class="tagline">Worked example: find the ground term of $d^3$. (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">Electrons in $m_l = 2, 1, 0$: $L = 3$ (F), $S = 3/2$.</div>
+        <div class="ln">Less than half full: $J = 3 - 3/2 = 3/2$.</div>
+        <div class="ln">Term: $^4F_{3/2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Give the ground terms of Sm$^{3+}$ ($4f^5$) and Eu$^{3+}$ ($4f^6$). (CSIR December 2013.)
+      <div class="hint">For $f$ electrons, $m_l$ runs from 3 to $-3$.</div>
+      <div class="walk">
+        <div class="ln">$4f^5$: $m_l = 3,2,1,0,-1$: $L = 5$, $S = 5/2$, $J = 5/2$: $^6H_{5/2}$.</div>
+        <div class="ln">$4f^6$: $m_l = 3$ to $-2$: $L = 3$, $S = 3$, $J = 0$: $^7F_0$.</div>
+      </div>
+    </div>
+    <div class="remember">$^3F_2$, $^4F_{3/2}$, $^6S_{5/2}$, $^5D_4$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Spectra and selection rules">
+    <h2>Step 8 · Why some bands are weak</h2>
+    <ul><li>Spin rule: $\Delta S = 0$.</li><li>Laporte rule: in a centrosymmetric complex $g\to g$ is forbidden. All $d$–$d$ transitions in $O_h$ are.</li><li>Vibrations and loss of the centre (tetrahedral complexes) relax the Laporte rule.</li></ul>
+    <table><tr><th>Band type</th><th>ε / L mol⁻¹ cm⁻¹</th></tr><tr><td>spin and Laporte forbidden</td><td>below 1</td></tr><tr><td>octahedral d–d</td><td>1 – 100</td></tr><tr><td>tetrahedral d–d</td><td>100 – 1000</td></tr><tr><td>charge transfer</td><td>10³ – 10⁵</td></tr></table>
+    <div class="idea">For $d^3$ and $d^8$ octahedral ions the lowest spin-allowed band gives $\Delta_o$ directly.</div>
+    <div class="example"><span class="tagline">Worked example: why is [Mn(H$_2$O)$_6$]$^{2+}$ very pale? (CSIR December 2014.)</span>
+      <div class="walk">
+        <div class="ln">The ground term is $^6A_{1g}$.</div>
+        <div class="ln">No excited $d^5$ term has spin $5/2$, so every $d$–$d$ band is spin forbidden (and Laporte forbidden).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      [NiL$_6$] has bands at 8500, 15400 and 26000 cm$^{-1}$; [NiL′$_6$] at 10750, 17500 and 28200 cm$^{-1}$. Which pair are L and L′: OH$^-$/N$_3^-$, Cl$^-$/I$^-$, NCS$^-$/RCO$_2^-$, or H$_2$O/NH$_3$? (CSIR June 2016.)
+      <div class="walk">
+        <div class="ln">For $d^8$, $\Delta_o$ is the lowest band: 8500 and 10750.</div>
+        <div class="ln">L′ is stronger by the factor 1.26, as NH$_3$ is relative to H$_2$O. Answer: <b>H$_2$O and NH$_3$</b>.</div>
+      </div>
+    </div>
+    <div class="remember">1–100, 100–1000 and $10^3$–$10^5$ L mol$^{-1}$ cm$^{-1}$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Orgel diagrams and charge transfer">
+    <h2>Step 9 · How many bands to expect</h2>
+    <ul><li>$d^1, d^4, d^6, d^9$ (high spin): a $D$ ground term and one spin-allowed band.</li><li>$d^2, d^3, d^7, d^8$ (high spin): an $F$ ground term and a $P$ term of the same spin, so three spin-allowed bands.</li><li>$d^0$ oxo anions (CrO$_4^{2-}$, MnO$_4^-$) are coloured by ligand-to-metal charge transfer (LMCT).</li></ul>
+    <div class="idea">LMCT moves to lower energy when the metal is easier to reduce. So $\lambda_{\max}$: CrO$_4^{2-}$ &gt; MoO$_4^{2-}$.</div>
+    <div class="example"><span class="tagline">Worked example: [CrF$_6$]$^{3-}$ absorbs at 14900, 22700 and 34400 cm$^{-1}$. Find $\Delta_o$ and assign the first band. (CSIR December 2015.)</span>
+      <div class="walk">
+        <div class="ln">Cr$^{3+}$ is $d^3$ with ground term $^4A_{2g}$.</div>
+        <div class="ln">$\Delta_o$ equals the lowest band: $14900$ cm$^{-1}$, assigned $^4A_{2g}\to{}^4T_{2g}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many spin-allowed $d$–$d$ bands do high-spin and low-spin $d^6$ octahedral complexes generally show? (CSIR December 2017.)
+      <div class="walk">
+        <div class="ln">High spin: $^5T_{2g}\to{}^5E_g$, one band.</div>
+        <div class="ln">Low spin: from $^1A_{1g}$ to $^1T_{1g}$ and $^1T_{2g}$, two bands.</div>
+      </div>
+    </div>
+    <div class="remember">One for $D$ ($d^1,d^4,d^6,d^9$); three for $F$ ($d^2,d^3,d^7,d^8$).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Substitution and electron transfer">
+    <h2>Step 10 · How fast, and by which path</h2>
+    <ul><li><b>Inert:</b> $d^3$ and low-spin $d^6$ (large CFSE). <b>Labile:</b> $d^0$, $d^{10}$, high-spin $d^4$, $d^9$.</li><li><b>Trans effect</b> in Pt(II): CN$^-$, CO &gt; PR$_3$ &gt; I$^-$ &gt; Br$^-$ &gt; Cl$^-$ &gt; NH$_3$ &gt; H$_2$O.</li><li><b>Outer sphere:</b> the electron jumps with both coordination shells intact.</li><li><b>Inner sphere:</b> a ligand bridges the two metals and is often transferred.</li></ul>
+    <div class="example"><span class="tagline">Worked example: how do you make cis-[Pt(NH$_3$)$_2$Cl$_2$] from [PtCl$_4$]$^{2-}$?</span>
+      <div class="walk">
+        <div class="ln">Add the first NH$_3$: it replaces any Cl$^-$.</div>
+        <div class="ln">Cl$^-$ has a larger trans effect than NH$_3$.</div>
+        <div class="ln">So the second NH$_3$ enters trans to Cl, that is cis to the first NH$_3$: the <b>cis</b> isomer.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      [Co(NH$_3$)$_5$Cl]$^{2+}$ is reduced by [Cr(H$_2$O)$_6$]$^{2+}$. Which chromium product forms, and what does it prove?
+      <div class="walk">
+        <div class="ln">The product is [Cr(H$_2$O)$_5$Cl]$^{2+}$.</div>
+        <div class="ln">Cr(III) is inert, so Cl must have bridged Co and Cr during transfer: an inner-sphere path.</div>
+      </div>
+    </div>
+    <div class="remember">$d^3$ and low-spin $d^6$ (also low-spin $d^4$, $d^5$). Inner sphere uses a bridging ligand.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · Past questions</h2>
+    <div class="try"><span class="tagline">📝 CSIR June 2011</span>
+      According to crystal field theory, in which geometries can Ni$^{2+}$ have two unpaired electrons?
+      <div class="walk">
+        <div class="ln">Octahedral: $t_{2g}^6e_g^2$, two unpaired.</div>
+        <div class="ln">Tetrahedral: $e^4t_2^4$, two unpaired.</div>
+        <div class="ln"><b>Both octahedral and tetrahedral.</b></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2016</span>
+      Is the chelate effect mainly due to enthalpy or entropy?
+      <div class="walk">
+        <div class="ln">One bidentate ligand releases two monodentate ligands: the number of particles rises.</div>
+        <div class="ln">It is predominantly due to <b>entropy</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2017</span>
+      The calculated and observed magnetic moments of a lanthanide aqua ion are 0 and about 3.5 BM. Choose from Pm$^{3+}$, Pr$^{3+}$, Eu$^{3+}$, Sm$^{3+}$.
+      <div class="walk">
+        <div class="ln">A calculated value of zero needs $J = 0$: Eu$^{3+}$ ($^7F_0$).</div>
+        <div class="ln">Excited levels with $J &gt; 0$ lie close enough to be populated at room temperature.</div>
+        <div class="ln">Answer: <b>Eu$^{3+}$</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Low-lying excited $J$ levels are thermally populated (and mix in).</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How many microstates does the $^3F$ term contain? (CSIR June 2016.)
+      <div class="walk">
+        <div class="ln">$(2\cdot1+1)(2\cdot3+1) = 3\times7 = 21$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) How many isomers has [Ru(bpy)$_2$Cl$_2$]? (CSIR June 2011.)
+      <div class="walk">
+        <div class="ln">trans (1) and cis, which is a pair of enantiomers (2): <b>3</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) An octahedral M$^{2+}$ ion has $\mu = 4.0$ BM. Which of high-spin Co$^{2+}$ and Fe$^{2+}$ fits better?
+      <div class="walk">
+        <div class="ln">Co$^{2+}$ has 3 unpaired (spin only 3.87); Fe$^{2+}$ has 4 (4.90).</div>
+        <div class="ln"><b>Co$^{2+}$</b>, though real Co(II) values are often higher, 4.3–5.2.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) How many microstates does $d^2$ have, and how many are accounted for by $^3F$ and $^3P$?
+      <div class="walk">
+        <div class="ln">$\binom{10}{2} = 45$.</div>
+        <div class="ln">$^3F$: 21. $^3P$: 9. Together 30; the other 15 are singlets ($^1G$ 9, $^1D$ 5, $^1S$ 1).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Explain why the hydration enthalpies of the $M^{2+}$ ions from Ca to Zn give a double-humped curve.
+      <div class="walk">
+        <div class="ln">The smooth rise comes from the shrinking radius.</div>
+        <div class="ln">On top of it sits the CFSE of the high-spin ions: zero for $d^0$, $d^5$, $d^{10}$ and largest near $d^3$ and $d^8$.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 3 -->
-  <section class="step" data-title="Term symbols & Orgel diagrams">
-    <h2>Step 3 · Term symbols, selection rules &amp; Orgel diagrams</h2>
-    <div class="idea"><b>Selection rules for $d\text{–}d$ electronic spectra:</b>
-      <ul>
-        <li><b>Spin rule:</b> $\Delta S = 0$ (spin-allowed).</li>
-        <li><b>Laporte rule:</b> $\Delta l = \pm 1$ ($g \leftrightarrow u$ allowed; $g \leftrightarrow g$ and $u \leftrightarrow u$ forbidden in centrosymmetric complexes). Vibronic coupling relaxes this weakly ($\varepsilon \sim 1\text{–}100\ \text{M}^{-1}\text{cm}^{-1}$).</li>
-      </ul>
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why are tetrahedral complexes usually high spin? (2) Why is a $d^0$ ion such as Mn(VII) in permanganate coloured?
+      <div class="walk">
+        <div class="ln">(1) $\Delta_t$ is only about $\tfrac49\Delta_o$, smaller than the pairing energy.</div>
+        <div class="ln">(2) A photon moves an electron from an oxygen orbital to an empty metal $d$ orbital: LMCT, which is allowed and intense.</div>
+      </div>
     </div>
-    <p><b>Orgel diagrams</b> (for weak-field / high-spin $D$ and $F$ terms):</p>
-    <ul>
-      <li>$d^1, d^9$ and $d^4, d^6$ have a single $D$ ground term $\implies$ <b>1 spin-allowed band</b> ($T_{2g} \leftrightarrow E_g$).</li>
-      <li>$d^2, d^8$ and $d^3, d^7$ have an $F$ ground term (plus $P$ excited term of same multiplicity) $\implies$ <b>3 spin-allowed bands</b>.</li>
-      <li><b>Hole formalism:</b> $d^{10-n}$ in $O_h$ behaves like $d^n$ in $T_d$ (inverted splitting).</li>
-    </ul>
   </section>
 
-  <!-- STEP 4 -->
-  <section class="step" data-title="Magnetism & reaction mechanisms">
-    <h2>Step 4 · Spin-only magnetism &amp; substitution/redox mechanisms</h2>
-    <div class="idea"><b>Spin-only magnetic moment:</b> $\mu_{\text{eff}} = \sqrt{n(n+2)}\ \mu_B$. Orbital contribution is quenched when $t_{2g}$ is symmetrically occupied ($A_{2g}$ or $E_g$ ground state), but <b>unquenched</b> for $T_{1g}$ or $T_{2g}$ ground states (e.g., high-spin $d^7$ $\text{Co}^{2+}$).</div>
-    <ul>
-      <li><b>Trans effect</b> (square planar $\text{Pt}^{2+}$): $\text{CN}^- \approx \text{CO} \approx \text{NO} &gt; \text{PR}_3 &gt; \text{I}^- &gt; \text{Br}^- &gt; \text{Cl}^- &gt; \text{NH}_3 &gt; \text{H}_2\text{O}$.</li>
-      <li><b>Inner-sphere ET (Taube):</b> Requires a bridging ligand (e.g., $\text{Cl}^-$, $\text{N}_3^-$) and one labile + one inert partner (classic: $[\text{Co(NH}_3)_5\text{Cl}]^{2+} + [\text{Cr(H}_2\text{O)}_6]^{2+}$).</li>
-      <li><b>Outer-sphere ET (Marcus):</b> No bond breaking; faster when both complexes have similar bond lengths (e.g., $[\text{Fe(CN)}_6]^{4-/3-}$).</li>
-    </ul>
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
   </section>
 </main>
 </div>

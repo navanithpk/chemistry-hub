@@ -54,6 +54,101 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "math-01": {
+      2:  [{ book: "mcquarrie", where: "MathChapter G Matrices (linear transformations & matrix multiplication)", pages: [367, 372] },
+           { book: "atkins_pc", where: "§A2.12 Matrix addition and multiplication", pages: [975, 976] }],
+      3:  [{ book: "mcquarrie", where: "MathChapter G Matrices", pages: [367, 375] },
+           { book: "atkins_qm", where: "Further Information 23 Matrices", pages: [549, 550] }],
+      4:  [{ book: "mcquarrie", where: "MathChapter F Determinants", pages: [309, 312] },
+           { book: "mcquarrie_simon", where: "MathChapter E Determinants", pages: [231, 234] }],
+      5:  [{ book: "mcquarrie", where: "MathChapter F Cofactor expansion & properties of determinants", pages: [312, 315] },
+           { book: "levine", where: "§8.3 Determinants", pages: [164, 169] }],
+      7:  [{ book: "mcquarrie", where: "MathChapter H Matrix eigenvalue problems", pages: [427, 430] },
+           { book: "atkins_pc", where: "§A2.14 Eigenvalue equations", pages: [977, 978] }],
+      9:  [{ book: "atkins_qm", where: "Further Information 23 Simultaneous & eigenvalue equations", pages: [551, 552] },
+           { book: "mcquarrie_simon", where: "MathChapter F Matrices", pages: [441, 448] }],
+      13: [{ book: "mcquarrie", where: "MathChapter G Identity, inverse & transpose matrices", pages: [373, 375] }]
+    },
+    "math-02": {
+      2:  [{ book: "mcquarrie", where: "MathChapter G Transpose of a matrix", pages: [375, 375] },
+           { book: "atkins_qm", where: "Further Information 23 Transpose, adjoint & Hermitian matrices", pages: [549, 550] }],
+      3:  [{ book: "atkins_qm", where: "Further Information 23 Complex conjugate, adjoint & Hermitian matrices", pages: [550, 550] }],
+      4:  [{ book: "mcquarrie", where: "MathChapter H Hermitian matrices", pages: [430, 431] }],
+      6:  [{ book: "mcquarrie", where: "MathChapter G Orthogonal matrices", pages: [374, 375] }],
+      7:  [{ book: "atkins_pc", where: "§A2.12 Inverse of a matrix", pages: [976, 976] },
+           { book: "mcquarrie", where: "MathChapter G The inverse of a matrix", pages: [373, 374] }],
+      8:  [{ book: "mcquarrie", where: "MathChapter H Similarity transformation & diagonalisation", pages: [431, 432] },
+           { book: "atkins_pc", where: "§A2.14 Eigenvalue equations & diagonalisation", pages: [977, 978] }],
+      9:  [{ book: "mcquarrie", where: "MathChapter H Real eigenvalues & orthogonal eigenvectors", pages: [430, 432] },
+           { book: "atkins_qm", where: "Further Information 23 Eigenvalue matrix diagonalisation", pages: [551, 552] }],
+      12: [{ book: "atkins_qm", where: "§4.8 Spin", pages: [110, 111] },
+           { book: "levine", where: "§10.1–10.2 Electron spin & ladder operators", pages: [215, 219] }],
+      13: [{ book: "mcquarrie", where: "MathChapter G Non-commuting matrices", pages: [372, 372] },
+           { book: "mcquarrie", where: "§4.4 The commutator of two operators", pages: [153, 156] }]
+    },
+    "math-03": {
+      2:  [{ book: "mcquarrie", where: "MathChapter C Vectors: dot and cross products", pages: [129, 136] },
+           { book: "mcquarrie_simon", where: "MathChapter C Vectors", pages: [105, 112] },
+           { book: "atkins_pc", where: "§A2.3 Vectors", pages: [964, 965] }],
+      4:  [{ book: "mcquarrie", where: "MathChapter C The gradient vector", pages: [137, 139] },
+           { book: "atkins_qm", where: "Further Information 22 Vector properties (gradient, div, curl)", pages: [547, 548] }],
+      7:  [{ book: "atkins_qm", where: "Further Information 22 Divergence, curl & vector identities", pages: [548, 548] }],
+      14: [{ book: "mcquarrie", where: "MathChapter E Spherical coordinates", pages: [255, 262] },
+           { book: "mcquarrie_simon", where: "MathChapter D Spherical coordinates", pages: [147, 152] }]
+    },
+    "math-04": {
+      2: [{ book: "atkins_pc", where: "§A2.4 Differentiation and integration", pages: [965, 966] }],
+      3: [{ book: "atkins_pc", where: "§A2.1 Logarithms and exponentials", pages: [963, 963] },
+          { book: "mcquarrie", where: "MathChapter A Euler's formula & trig exponentials", pages: [48, 48] }],
+      4: [{ book: "atkins_pc", where: "§A2.4 Rules of differentiation (product, quotient, chain)", pages: [966, 966] }],
+      5: [{ book: "atkins_pc", where: "§A2.4 Integration, by parts & partial fractions", pages: [966, 967] }],
+      6: [{ book: "atkins_pc", where: "§A2.4 Definite integrals & area under a curve", pages: [966, 967] }]
+    },
+    "math-05": {
+      2:  [{ book: "atkins_pc", where: "§A2.9(a) Ordinary differential equations (direct integration)", pages: [971, 971] }],
+      3:  [{ book: "atkins_pc", where: "§A2.9(a) First-order linear ODEs (integrating factor)", pages: [971, 972] }],
+      5:  [{ book: "mcquarrie", where: "§2.2–2.3 Linear ODEs with constant coefficients & oscillatory solutions", pages: [56, 61] },
+           { book: "levine", where: "§2.1 Differential equations", pages: [17, 18] }],
+      6:  [{ book: "mcquarrie_simon", where: "§2-3 Oscillatory solutions to differential equations", pages: [44, 46] }],
+      13: [{ book: "atkins_qm", where: "Further Information 12 Dirac delta-function & Green's functions", pages: [532, 533] }]
+    },
+    "math-06": {
+      2:  [{ book: "levine", where: "§4.1 Power-series solution of differential equations", pages: [48, 51] },
+           { book: "atkins_pc", where: "§A2.9(a) Power-series solutions", pages: [972, 972] }],
+      3:  [{ book: "mcquarrie", where: "§6.6 Spherical harmonics & associated Legendre functions", pages: [282, 288] },
+           { book: "atkins_qm", where: "Further Information 9 The angular wavefunction (Legendre polynomials)", pages: [526, 527] }],
+      5:  [{ book: "mcquarrie", where: "§4.6 Eigenfunctions of Hermitian operators are orthogonal", pages: [160, 163] }],
+      7:  [{ book: "atkins_qm", where: "§14.5 Free-particle radial wavefunctions (spherical Bessel functions)", pages: [481, 483] }],
+      9:  [{ book: "mcquarrie", where: "§5.8–5.9 Hermite polynomials & parity", pages: [225, 230] },
+           { book: "atkins_qm", where: "Further Information 7 Harmonic oscillator: standard solution", pages: [523, 524] }],
+      10: [{ book: "mcquarrie", where: "§7.1 Hydrogen-atom radial equation & Laguerre polynomials", pages: [321, 326] },
+           { book: "atkins_qm", where: "Further Information 8 The radial wave equation", pages: [525, 526] }]
+    },
+    "math-07": {
+      2: [{ book: "mcquarrie", where: "§2.4 Superposition of normal modes (Fourier sine series)", pages: [61, 64] },
+          { book: "mcquarrie", where: "§4.8 Expansion in eigenfunctions & Fourier coefficients", pages: [165, 170] },
+          { book: "mcquarrie_simon", where: "§2-4 Superposition of normal modes", pages: [46, 49] }],
+      6: [{ book: "atkins_qm", where: "Further Information 5 The motion of wavepackets (Fourier integrals)", pages: [519, 521] },
+          { book: "atkins_pc", where: "Further Information 13.1 Fourier transform spectroscopy", pages: [471, 473] },
+          { book: "skoog", where: "Feature 25-7 How Does a Fourier Transform IR Spectrometer Work?", pages: [715, 716] }]
+    },
+    "math-08": {
+      2: [{ book: "mcquarrie", where: "MathChapter A Complex numbers & Euler's formula", pages: [45, 49] },
+          { book: "mcquarrie_simon", where: "MathChapter A Complex numbers", pages: [31, 35] },
+          { book: "atkins_pc", where: "§A2.2 Complex numbers and complex functions", pages: [963, 964] },
+          { book: "levine", where: "§1.6 Complex numbers", pages: [13, 16] }]
+    },
+    "math-09": {
+      2:  [{ book: "mcquarrie", where: "§2.1–2.2 The classical wave equation & separation of variables", pages: [54, 58] },
+           { book: "atkins_pc", where: "§A2.9(c) Partial differential equations (separation of variables)", pages: [973, 973] }],
+      3:  [{ book: "mcquarrie", where: "§2.3–2.4 Oscillatory solutions & normal modes of a string", pages: [58, 64] },
+           { book: "mcquarrie_simon", where: "§2-1–2-4 The classical wave equation", pages: [39, 49] }],
+      7:  [{ book: "mcquarrie", where: "§2.5 Vibrating membrane (2D separation of variables)", pages: [65, 68] },
+           { book: "mcquarrie_simon", where: "§2-5 Two-dimensional wave equation (rectangular boundary)", pages: [49, 53] }],
+      8:  [{ book: "mcquarrie", where: "MathChapter E Spherical coordinates & Laplacian", pages: [255, 263] }],
+      9:  [{ book: "atkins_qm", where: "Further Information 12 Green's functions & Dirac delta-function", pages: [532, 533] }],
+      10: [{ book: "atkins_qm", where: "Further Information 12 Green's functions", pages: [532, 533] }]
+    },
     "anal-01": {
       3: [{ book: "skoog", where: "§31C Separation by extraction", pages: [852, 857] }],
       4: [{ book: "skoog", where: "§31E Chromatography: elution and retention", pages: [861, 868] }],
@@ -464,7 +559,7 @@ window.LIBRARY = {
       8: [{ book: "nasipuri", where: "§12.4 Conformation, reactivity and mechanism in rings", pages: [333, 340] },
           { book: "sykes", where: "§4.4.6 Stereochemistry of neighbouring group participation", pages: [93, 98] }],
       9: [{ book: "nasipuri", where: "§13.3 Acyclic stereoselection (Cram and Felkin–Anh)", pages: [389, 400] },
-          { book: "clayden", where: "Ch. 33 Diastereoselectivity: Felkin–Anh & Cram chelation" },
+          { book: "clayden", where: "Ch. 34 Diastereoselectivity: Felkin–Anh & Cram chelation", pages: [887, 894] },
            { book: "carruthers", where: "§1.1.3.1 Stereoselective carbonyl & aldol induction", pages: [31, 40] }]
     },
     "ospec-01": {
@@ -507,8 +602,17 @@ window.LIBRARY = {
       9: [{ book: "jd_lee", where: "§6.7 Thermodynamics of reduction and the Ellingham diagram", pages: [229, 231] }]
     },
     "hsc-04": {
+      3: [{ book: "sykes", where: "§1.2–1.3 Hybridisation and bonding in carbon compounds", pages: [4, 10] }],
       4: [{ book: "sykes", where: "§1.5 Inductive, mesomeric and hyperconjugation effects", pages: [20, 26] }],
-      7: [{ book: "sykes", where: "§7.3–7.4 Orientation of addition to C=C", pages: [184, 188] }]
+      5: [{ book: "sykes", where: "Ch. 5 Carbocations, electron-deficient N and O atoms", pages: [101, 110] }],
+      7: [{ book: "sykes", where: "§7.3–7.4 Orientation of addition to C=C", pages: [184, 188] }],
+      8: [{ book: "sykes", where: "§1.3.6 Benzene and aromaticity", pages: [14, 18] }]
+    },
+    "hsc-01": {
+      1: [{ book: "skoog", where: "§4A Important units of measurement & the mole", pages: [62, 66] },
+          { book: "atkins_pc", where: "Appendix 1 Quantities, units, and molarity", pages: [960, 962] }],
+      2: [{ book: "skoog", where: "§4C Chemical stoichiometry", pages: [75, 78] }],
+      3: [{ book: "skoog", where: "§4B Solutions and their concentrations", pages: [67, 74] }]
     },
     "hsc-02": {
       1:  [{ book: "mcquarrie_simon", where: "§19-7 Enthalpy and the heat at constant pressure", pages: [780, 783] },
@@ -529,7 +633,10 @@ window.LIBRARY = {
     },
     "hsc-jee": {
       1:  [{ book: "jd_lee", where: "§5.9–5.14 Crystal field theory & magnetism", pages: [182, 195] }],
-      2:  [{ book: "jd_lee", where: "Ch. 6 Metallurgy & Ellingham diagrams", pages: [218, 226] }]
+      2:  [{ book: "jd_lee", where: "Ch. 6 Metallurgy & Ellingham diagrams", pages: [218, 226] }],
+      3:  [{ book: "sykes", where: "Ch. 5 Carbocations & reactivity", pages: [101, 110] },
+           { book: "carruthers", where: "§1.1.3 The aldol reaction", pages: [27, 36] }],
+      4:  [{ book: "finar_2", where: "Ch. XVIII Chemotherapy: sulphonamides and antimalarials", pages: [773, 777] }]
     }
   }
 };

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEE Chemistry problem suite · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="hsc-jee" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>JEE Chemistry problem suite (Main &amp; Advanced)</h1>
+  <p class="meta">Higher Secondary Foundations · Problem Suite · Keep a pen and paper ready · <span id="steplabel"></span></p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Coordination chemistry (CFSE &amp; magnetic moment)">
+    <h2>Problem 1 · Coordination chemistry: CFSE &amp; spin-only magnetic moment</h2>
+    <div class="idea">For an octahedral complex, $\text{CFSE} = (-0.4\,n_{t_{2g}} + 0.6\,n_{e_g})\Delta_o$, and the spin-only magnetic moment is $\mu = \sqrt{n(n+2)}\text{ BM}$ where $n$ is the number of unpaired electrons.</div>
+    <div class="try"><span class="tagline">✍️ Your turn (JEE Main style)</span>
+      Find the number of unpaired electrons, spin-only magnetic moment, and CFSE (in units of $\Delta_o$) for $[\text{Fe}(\text{CN})_6]^{4-}$ ($\text{Fe}^{2+}$, $d^6$, strong-field $\text{CN}^-$ ligand).
+      <div class="hint">Strong-field $\text{CN}^-$ pairs all $6$ electrons in $t_{2g}$.</div>
+      <div class="walk">
+        <div class="ln">$\text{Fe}^{2+}$ is $d^6$; with strong-field $\text{CN}^-$, configuration is $t_{2g}^6 e_g^0$.</div>
+        <div class="ln">Unpaired electrons $n = 0$, so $\mu = \sqrt{0(2)} = 0\text{ BM}$ (diamagnetic).</div>
+        <div class="ln">$\text{CFSE} = -0.4(6)\Delta_o + 0.6(0)\Delta_o = -2.4\Delta_o$ (plus pairing energy).</div>
+      </div>
+    </div>
+    <div class="remember">Strong-field ligands ($\text{CN}^-$, $\text{CO}$) cause pairing (low-spin); weak-field ligands ($\text{H}_2\text{O}$, $\text{F}^-$) give high-spin complexes.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Metallurgy (Ellingham &amp; extraction)">
+    <h2>Problem 2 · Metallurgy: Ellingham diagram &amp; extraction</h2>
+    <div class="idea">In an Ellingham diagram ($\Delta G^\circ$ vs $T$), a metal whose oxide line lies lower can reduce the oxide of any metal whose line lies above it; $\text{C} \to \text{CO}$ has a negative slope, making carbon a universal reducing agent at high $T$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn (JEE Main style)</span>
+      Why is $\text{Al}_2\text{O}_3$ reduced electrolytically (Hall-Héroult process) rather than by carbon, whereas $\text{Fe}_2\text{O}_3$ is reduced by $\text{C}/\text{CO}$ in a blast furnace?
+      <div class="hint">Compare the $\Delta G^\circ$ positions of $\text{Al}_2\text{O}_3$ and $\text{Fe}_2\text{O}_3$ relative to $\text{C}/\text{CO}$ at moderate temperatures.</div>
+      <div class="walk">
+        <div class="ln">The $\text{Al}/\text{Al}_2\text{O}_3$ line lies far below the $\text{C}/\text{CO}$ line at normal furnace temperatures, so carbon cannot reduce $\text{Al}_2\text{O}_3$ below $\sim 2000^\circ\text{C}$.</div>
+        <div class="ln">The $\text{Fe}/\text{Fe}_2\text{O}_3$ line lies above the $\text{C}/\text{CO}$ line above $\sim 1073\text{ K}$, so $\text{CO}$/$\text{C}$ reduces $\text{Fe}_2\text{O}_3$ spontaneously.</div>
+      </div>
+    </div>
+    <div class="remember">Lower line on the Ellingham diagram = more stable oxide = stronger reducing agent metal.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Organic chemistry (acidity, carbocations &amp; named reactions)">
+    <h2>Problem 3 · Organic chemistry: carbocation stability &amp; Aldol/Cannizzaro</h2>
+    <div class="idea">Carbocation stability follows $3^\circ &gt; 2^\circ &gt; 1^\circ &gt; \text{CH}_3^+$ (stabilised by $+I$ and hyperconjugation); aldehydes with $\alpha$-H undergo Aldol condensation, while those without $\alpha$-H (e.g., $\text{HCHO}$, $\text{PhCHO}$) undergo Cannizzaro reaction.</div>
+    <div class="try"><span class="tagline">✍️ Your turn (JEE Advanced style)</span>
+      Predict the products when benzaldehyde ($\text{PhCHO}$) is treated with concentrated $\text{NaOH}$ at room temperature.
+      <div class="hint">Does $\text{PhCHO}$ have an $\alpha$-hydrogen?</div>
+      <div class="walk">
+        <div class="ln">$\text{PhCHO}$ has no $\alpha$-hydrogen, so it undergoes disproportionation (Cannizzaro reaction).</div>
+        <div class="ln">One molecule is oxidised to sodium benzoate ($\text{PhCOO}^-\text{Na}^+$) and the other is reduced to benzyl alcohol ($\text{PhCH}_2\text{OH}$).</div>
+      </div>
+    </div>
+    <div class="remember">No $\alpha$-H + conc. $\text{NaOH}$ $\to$ Cannizzaro (alcohol + carboxylate); $\alpha$-H + dil. $\text{NaOH}$ $\to$ Aldol.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Chemistry in everyday life">
+    <h2>Problem 4 · Chemistry in everyday life: drugs, polymers &amp; detergents</h2>
+    <div class="idea">Key NCERT/JEE classifications: Aspirin (analgesic + antipyretic), Penicillin (bactericidal antibiotic), Ranitidine (antacid/antihistamine), Saccharin/Aspartame (artificial sweeteners), and anionic detergents (sodium lauryl sulphate) work in hard water.</div>
+    <div class="try"><span class="tagline">✍️ Your turn (JEE Main style)</span>
+      Why are synthetic detergents preferred over soaps in hard water?
+      <div class="hint">Consider what happens to $\text{Ca}^{2+}$ and $\text{Mg}^{2+}$ ions in hard water.</div>
+      <div class="walk">
+        <div class="ln">Soaps (sodium/potassium salts of fatty acids) react with $\text{Ca}^{2+}$ and $\text{Mg}^{2+}$ in hard water to form insoluble scum.</div>
+        <div class="ln">Synthetic detergents (e.g., sodium alkylbenzenesulphonates) form soluble calcium/magnesium salts, so they lather even in hard water.</div>
+      </div>
+    </div>
+    <div class="remember">Soaps precipitate in hard water ($\text{Ca}^{2+}/\text{Mg}^{2+}$); synthetic detergents remain soluble.</div>
+  </section>
+</main>
+</div>
+</body>
+</html>

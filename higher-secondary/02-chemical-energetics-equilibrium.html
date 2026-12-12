@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HS 02 · Chemical energetics &amp; equilibrium · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="hsc-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Chemical energetics &amp; equilibrium</h1>
+  <p class="meta">Higher Secondary Foundations · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span></p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Enthalpy &amp; ΔH vs ΔU">
+    <h2>Step 1 · First Law, $\Delta H$, and $\Delta U$</h2>
+    <div class="idea">Enthalpy change and internal energy change are related by $\Delta H = \Delta U + \Delta n_g RT$, where $\Delta n_g = n_{\text{gaseous products}} - n_{\text{gaseous reactants}}$.</div>
+    <div class="example"><span class="tagline">Worked example: for $\text{N}_2(g) + 3\text{H}_2(g) \to 2\text{NH}_3(g)$ at $300\text{ K}$, find $\Delta H - \Delta U$ in terms of $R$.</span>
+      <div class="walk">
+        <div class="ln">$\Delta n_g = 2 - (1 + 3) = -2$.</div>
+        <div class="ln">$\Delta H - \Delta U = \Delta n_g RT = (-2) \cdot R \cdot 300 = -600R$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For the combustion of $1\text{ mol}$ of $\text{CO}(g)$: $\text{CO}(g) + \frac{1}{2}\text{O}_2(g) \to \text{CO}_2(g)$ at $400\text{ K}$, find $\Delta H - \Delta U$ in terms of $R$.
+      <div class="hint">Compute $\Delta n_g = n_{\text{prod}}(g) - n_{\text{react}}(g)$.</div>
+      <div class="walk">
+        <div class="ln">$\Delta n_g = 1 - \left(1 + \frac{1}{2}\right) = -\frac{1}{2}$.</div>
+        <div class="ln">$\Delta H - \Delta U = -\frac{1}{2} R (400) = -200R$.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta H = \Delta U + \Delta n_g RT$ (count only gaseous species in $\Delta n_g$).</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Gibbs free energy &amp; spontaneity">
+    <h2>Step 2 · Gibbs free energy and spontaneity</h2>
+    <div class="idea">A process at constant $T$ and $P$ is spontaneous when $\Delta G = \Delta H - T\Delta S &lt; 0$; at equilibrium, $\Delta G = 0$ and $\Delta G^\circ = -RT \ln K$.</div>
+    <div class="example"><span class="tagline">Worked example: a reaction has $\Delta H = +40\text{ kJ mol}^{-1}$ and $\Delta S = +100\text{ J K}^{-1}\text{mol}^{-1}$. Above what temperature is it spontaneous?</span>
+      <div class="walk">
+        <div class="ln">Convert $\Delta S$ to $\text{kJ}$: $\Delta S = 0.100\text{ kJ K}^{-1}\text{mol}^{-1}$.</div>
+        <div class="ln">At equilibrium ($\Delta G = 0$): $T_{\text{eq}} = \frac{\Delta H}{\Delta S} = \frac{40}{0.100} = 400\text{ K}$.</div>
+        <div class="ln">Since $\Delta H > 0$ and $\Delta S > 0$, $\Delta G &lt; 0$ for $T &gt; 400\text{ K}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For a reaction with $\Delta H = -30\text{ kJ mol}^{-1}$ and $\Delta S = -100\text{ J K}^{-1}\text{mol}^{-1}$, find the temperature below which the reaction is spontaneous.
+      <div class="hint">Set $\Delta G = 0$ to find $T_{\text{eq}} = \Delta H / \Delta S$.</div>
+      <div class="walk">
+        <div class="ln">$T_{\text{eq}} = \frac{-30}{-0.100} = 300\text{ K}$.</div>
+        <div class="ln">Since $\Delta H &lt; 0$ and $\Delta S &lt; 0$, the reaction is spontaneous below $300\text{ K}$.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta G = \Delta H - T\Delta S &lt; 0$ for spontaneity; $\Delta G^\circ = -RT\ln K$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Kp, Kc &amp; Le Chatelier">
+    <h2>Step 3 · $K_p$, $K_c$, and Le Chatelier's principle</h2>
+    <div class="idea">Equilibrium constants are related by $K_p = K_c (RT)^{\Delta n_g}$; increasing pressure shifts equilibrium toward fewer gas moles, and increasing temperature shifts equilibrium in the endothermic direction ($\Delta H &gt; 0$).</div>
+    <div class="example"><span class="tagline">Worked example: for $\text{PCl}_5(g) \rightleftharpoons \text{PCl}_3(g) + \text{Cl}_2(g)$, how are $K_p$ and $K_c$ related?</span>
+      <div class="walk">
+        <div class="ln">$\Delta n_g = (1 + 1) - 1 = +1$.</div>
+        <div class="ln">Therefore $K_p = K_c (RT)^1 = K_c RT$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$, what is the relation between $K_p$ and $K_c$?
+      <div class="hint">Find $\Delta n_g$.</div>
+      <div class="walk">
+        <div class="ln">$\Delta n_g = 2 - (1 + 1) = 0$.</div>
+        <div class="ln">Therefore $K_p = K_c (RT)^0 = K_c$.</div>
+      </div>
+    </div>
+    <div class="remember">$K_p = K_c (RT)^{\Delta n_g}$; $K$ depends only on temperature.</div>
+  </section>
+</main>
+</div>
+</body>
+</html>

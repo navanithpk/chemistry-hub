@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Harmonic oscillator &amp; rigid rotor · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qchem-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Harmonic oscillator &amp; rigid rotor</h1>
+  <p class="meta">Module 1 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why the infrared spectrum of HCl is a comb of lines</h2>
+    <p>Every hydrogen chloride molecule does two things at once. Its bond stretches and compresses like a spring, and the whole molecule tumbles end over end.</p>
+    <p>The stretching gives a coarse set of energy levels, the tumbling gives a fine set on top of each. The infrared spectrum is therefore not one line but a comb of lines. Reading that comb tells you the bond force constant and the bond length.</p>
+    <div class="idea">The bond is a <b>harmonic oscillator</b>, with $E_v = (v + \tfrac12)h\nu$. The tumbling is a <b>rigid rotor</b>, with $E_J = hcB\,J(J+1)$.</div>
+    <p>CSIR asks about both in Part B and Part C, directly in this lesson and again in the spectroscopy lesson.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Write the Taylor expansion of $V(x)$ about a minimum at $x_0$, up to the second-order term. <br>
+      (2) Give the angular frequency of a mass $m$ on a spring of force constant $k$. <br>
+      (3) Find the reduced mass $\mu$ of two masses $m_1$ and $m_2$, and evaluate it for $m_1 = 1$ u, $m_2 = 35$ u. <br>
+      (4) Give $H_0$, $H_1$ and $H_2$, the first three Hermite polynomials. <br>
+      (5) Is $x e^{-x^2}$ an even or odd function?
+      <div class="walk">
+        <div class="ln">(1) $V(x)\approx V(x_0) + 0 + \tfrac12V''(x_0)(x - x_0)^2$, because $V'(x_0) = 0$ at a minimum.</div>
+        <div class="ln">(2) $\omega = \sqrt{k/m}$.</div>
+        <div class="ln">(3) $\mu = \dfrac{m_1m_2}{m_1 + m_2}$. For $1$ and $35$: $\mu = \dfrac{35}{36} = 0.972$ u.</div>
+        <div class="ln">(4) $H_0 = 1$, $H_1 = 2y$, $H_2 = 4y^2 - 2$.</div>
+        <div class="ln">(5) Odd: $x\to-x$ gives $(-x)e^{-x^2} = -xe^{-x^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">Reduced mass: $\mu = \dfrac{m_1m_2}{m_1 + m_2}$. For HCl it is $\approx0.97$ u (almost the mass of H).</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The bond as a spring">
+    <h2>Step 3 · Why a bond is a harmonic oscillator, and its frequency</h2>
+    <div class="idea">Near the bottom of the potential well, $V\approx\tfrac12k(x - x_0)^2$ with $k = V''(x_0)$. For a diatomic molecule the oscillating mass is the reduced mass, and $\omega = \sqrt{k/\mu}$, $\tilde\nu = \dfrac{\omega}{2\pi c}$.</div>
+    <div class="example"><span class="tagline">Worked example: carbon monoxide has $k = 1857$ N m$^{-1}$ and $\mu = 6.857$ u. Find $\omega$ and the wavenumber $\tilde\nu$. (Take $1\text{ u} = 1.6605\times10^{-27}$ kg and $c = 2.998\times10^{10}$ cm s$^{-1}$.)</span>
+      <div class="walk">
+        <div class="ln">$\mu = 6.857\times1.6605\times10^{-27} = 1.1386\times10^{-26}$ kg.</div>
+        <div class="ln">$\dfrac{k}{\mu} = \dfrac{1857}{1.1386\times10^{-26}} = 1.631\times10^{29}$ s$^{-2}$.</div>
+        <div class="ln">$\omega = \sqrt{1.631\times10^{29}} = 4.039\times10^{14}$ rad s$^{-1}$.</div>
+        <div class="ln">$\tilde\nu = \dfrac{\omega}{2\pi c} = \dfrac{4.039\times10^{14}}{2\pi\times2.998\times10^{10}} = \dfrac{4.039\times10^{14}}{1.8837\times10^{11}} = 2144$ cm$^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      H–Cl absorbs at $\tilde\nu = 2990$ cm$^{-1}$. Assuming the force constant is the same for D–Cl, find the wavenumber of D–Cl. (Use $\mu_{\text{HCl}} = \dfrac{1\times35}{36}$ u and $\mu_{\text{DCl}} = \dfrac{2\times35}{37}$ u.)
+      <div class="hint">The force constant is unchanged, so $\tilde\nu\propto\mu^{-1/2}$.</div>
+      <div class="walk">
+        <div class="ln">$\mu_{\text{HCl}} = 0.9722$ u and $\mu_{\text{DCl}} = \dfrac{70}{37} = 1.8919$ u.</div>
+        <div class="ln">$\dfrac{\tilde\nu_{\text{DCl}}}{\tilde\nu_{\text{HCl}}} = \sqrt{\dfrac{0.9722}{1.8919}} = \sqrt{0.5139} = 0.7169$.</div>
+        <div class="ln">$\tilde\nu_{\text{DCl}} = 2990\times0.7169 = 2143$ cm$^{-1}$. (The measured value is close to $2145$ cm$^{-1}$.)</div>
+      </div>
+    </div>
+    <div class="remember">$\omega = \sqrt{k/\mu}$ and $\tilde\nu = \dfrac{1}{2\pi c}\sqrt{\dfrac{k}{\mu}}$. Replacing H by D (same $k$) multiplies the frequency by $\approx\dfrac1{\sqrt2} = 0.707$ (for HCl $0.717$).</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Energy levels">
+    <h2>Step 4 · Energy levels and zero-point energy</h2>
+    <div class="idea">The harmonic oscillator has $E_v = \left(v + \tfrac12\right)\hbar\omega$ for $v = 0, 1, 2,\dots$. The levels are equally spaced by $\hbar\omega$, non-degenerate, and the lowest is $E_0 = \tfrac12\hbar\omega$ (zero-point energy).</div>
+    <div class="example"><span class="tagline">Worked example: a normalised state is $\phi = c_0\psi_0 + c_1\psi_1$, with $E_0 = \tfrac12$ and $E_1 = \tfrac32$ (in units of $\hbar\omega$). If $\langle E\rangle = \tfrac76$, find the probability of $\psi_0$. (CSIR December 2015.)</span>
+      <div class="walk">
+        <div class="ln">Let $P_0 = |c_0|^2$. Then $P_1 = 1 - P_0$.</div>
+        <div class="ln">$\langle E\rangle = P_0\cdot\tfrac12 + (1 - P_0)\cdot\tfrac32 = \tfrac32 - P_0$.</div>
+        <div class="ln">Set $\tfrac32 - P_0 = \tfrac76$, so $P_0 = \tfrac32 - \tfrac76 = \tfrac{9 - 7}{6} = \tfrac13$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The oscillator is in $\phi = c_0\psi_0 + c_1\psi_1$ with $\langle E\rangle = \tfrac54\hbar\omega$. Find $|c_1|^2$.
+      <div class="hint">$\langle E\rangle = \left(\tfrac12 + |c_1|^2\right)\hbar\omega$.</div>
+      <div class="walk">
+        <div class="ln">$\langle E\rangle = (1 - |c_1|^2)\tfrac12\hbar\omega + |c_1|^2\tfrac32\hbar\omega = \left(\tfrac12 + |c_1|^2\right)\hbar\omega$.</div>
+        <div class="ln">Set $\tfrac12 + |c_1|^2 = \tfrac54$, so $|c_1|^2 = \tfrac34$.</div>
+      </div>
+    </div>
+    <div class="remember">$E_v = (v + \tfrac12)\hbar\omega$, equally spaced by $\hbar\omega$, with zero-point energy $\tfrac12\hbar\omega$. For $V = x^2$ the force is $F = -2x$ and the force constant is $k = 2$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Wavefunctions, nodes and virial">
+    <h2>Step 5 · Wavefunctions, nodes, parity and the virial theorem</h2>
+    <div class="idea">$\psi_v = N_vH_v(\alpha x)e^{-\alpha^2x^2/2}$ with $\alpha^2 = \dfrac{\mu\omega}{\hbar}$. It has $v$ nodes and parity $(-1)^v$. In every stationary state $\langle x\rangle = 0$, $\langle p\rangle = 0$ and $\langle T\rangle = \langle V\rangle = \tfrac12E_v$.</div>
+    <div class="example"><span class="tagline">Worked example: find the nodes of $\psi_2$, where $H_2(y) = 4y^2 - 2$ and $y = \alpha x$.</span>
+      <div class="walk">
+        <div class="ln">The Gaussian factor $e^{-y^2/2}$ is never zero at finite $y$.</div>
+        <div class="ln">Set $H_2 = 4y^2 - 2 = 0$, so $y^2 = \tfrac12$.</div>
+        <div class="ln">The two nodes are at $y = \pm\dfrac1{\sqrt2}$, which is $v = 2$ nodes in total.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For the state $v = 3$, find $\langle V\rangle$ and $\langle T\rangle$ in units of $\hbar\omega$, and $\langle x^2\rangle$ in terms of $\hbar/\mu\omega$.
+      <div class="hint">$E_3 = \tfrac72\hbar\omega$; use $\langle V\rangle = \tfrac12E$, and $\langle V\rangle = \tfrac12\mu\omega^2\langle x^2\rangle$.</div>
+      <div class="walk">
+        <div class="ln">$E_3 = \left(3 + \tfrac12\right)\hbar\omega = \tfrac72\hbar\omega$.</div>
+        <div class="ln">$\langle V\rangle = \langle T\rangle = \tfrac12E_3 = \tfrac74\hbar\omega$.</div>
+        <div class="ln">$\tfrac12\mu\omega^2\langle x^2\rangle = \tfrac74\hbar\omega$, so $\langle x^2\rangle = \dfrac{7\hbar}{2\mu\omega}$, which equals $\left(v + \tfrac12\right)\dfrac{\hbar}{\mu\omega}$ for $v = 3$.</div>
+      </div>
+    </div>
+    <div class="remember">$\psi_v$ has $v$ nodes and is even or odd. $\psi_v$ is an eigenfunction of $\hat H$ only (not of $\hat T$ or $\hat V$). $\langle x\rangle = \langle p\rangle = 0$, $\langle V\rangle = \langle T\rangle = \tfrac12E_v$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Selection rule and mixing">
+    <h2>Step 6 · Selection rule: why $\Delta v = \pm1$</h2>
+    <div class="idea">A vibrational transition from $\psi_i$ to $\psi_f$ is allowed if $\langle\psi_f|\hat\mu|\psi_i\rangle\neq0$. For a dipole that is linear in $x$ this requires the integrand $\psi_f\,x\,\psi_i$ to be an even function, so the parities of $\psi_f$ and $\psi_i$ must differ, and the full result is $\Delta v = \pm1$.</div>
+    <div class="example"><span class="tagline">Worked example: is the transition $v = 0\to v = 2$ allowed in the harmonic approximation?</span>
+      <div class="walk">
+        <div class="ln">$\psi_0$ is even and $\psi_2$ is even. The dipole operator $x$ is odd.</div>
+        <div class="ln">The integrand $\psi_2\,x\,\psi_0$ is even × odd × even = odd, so the integral over all $x$ is $0$.</div>
+        <div class="ln">Therefore the transition is forbidden. (Real molecules are anharmonic, so weak overtones $\Delta v = 2$ do appear.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Anharmonic states are mixtures of harmonic states: $\Psi_a = a_1\phi_0 + a_2\phi_2 + a_3\phi_4$ and $\Psi_b = b_1\phi_0 + b_2\phi_4 + b_3\phi_6$. Is $\Psi_a\to\Psi_b$ allowed if the dipole operator is linear in $x$? (CSIR June 2016.)
+      <div class="hint">A term $\langle\phi_m|x|\phi_n\rangle$ survives only if $m - n = \pm1$. List the quantum numbers in each state.</div>
+      <div class="walk">
+        <div class="ln">$\Psi_a$ contains $\{0, 2, 4\}$ and $\Psi_b$ contains $\{0, 4, 6\}$.</div>
+        <div class="ln">All numbers are even, so the difference between any pair is even. It can never be $\pm1$.</div>
+        <div class="ln">Every term vanishes, so the transition $\Psi_a\to\Psi_b$ is <b>forbidden</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Harmonic oscillator: $\Delta v = \pm1$ (parity must change). A heteronuclear molecule is needed for infrared absorption because the dipole must change as the bond stretches.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Rigid rotor">
+    <h2>Step 7 · The rigid rotor: levels and degeneracy</h2>
+    <div class="idea">A rigid diatomic with $I = \mu r^2$ has $E_J = \dfrac{\hbar^2}{2I}J(J+1) = hcB\,J(J+1)$, with $J = 0, 1, 2,\dots$ and degeneracy $2J + 1$. In wavenumbers, the term value is $F(J) = BJ(J+1)$ cm$^{-1}$.</div>
+    <div class="example"><span class="tagline">Worked example: find $E_2$, its degeneracy, and the gap $E_2 - E_1$, in units of $hcB$.</span>
+      <div class="walk">
+        <div class="ln">$E_2 = 2(3) = 6$.</div>
+        <div class="ln">Degeneracy $= 2J + 1 = 5$ ($M_J = -2,-1,0,1,2$).</div>
+        <div class="ln">$E_1 = 1(2) = 2$, so $E_2 - E_1 = 6 - 2 = 4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $E_3$, the degeneracy of $J = 3$, and the gap $E_3 - E_2$, in units of $hcB$.
+      <div class="hint">The gap from $J$ to $J + 1$ is $2(J + 1)$.</div>
+      <div class="walk">
+        <div class="ln">$E_3 = 3(4) = 12$.</div>
+        <div class="ln">Degeneracy $= 2(3) + 1 = 7$.</div>
+        <div class="ln">$E_3 - E_2 = 12 - 6 = 6 = 2(2 + 1)$, in agreement with the rule $2(J+1)$ for $J = 2$.</div>
+      </div>
+    </div>
+    <div class="remember">Rigid rotor: $E_J = hcB\,J(J+1)$, degeneracy $2J+1$, gap $E_{J+1} - E_J = 2hcB(J+1)$. Adjacent absorption lines are spaced $2B$ apart.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Numbers: B, I and r">
+    <h2>Step 8 · From bond length to rotational constant</h2>
+    <div class="idea">$I = \mu r^2$ and $B = \dfrac{h}{8\pi^2cI}$ (with $c$ in cm s$^{-1}$, $B$ comes out in cm$^{-1}$). A longer bond gives a larger $I$ and a smaller $B$.</div>
+    <div class="example"><span class="tagline">Worked example: for $^{12}\text{C}^{16}\text{O}$, $r = 112.8$ pm and $\mu = 1.1386\times10^{-26}$ kg. Find $B$ and the wavenumber of the $J = 0\to1$ line.</span>
+      <div class="walk">
+        <div class="ln">$r = 1.128\times10^{-10}$ m, so $r^2 = 1.2724\times10^{-20}$ m$^2$.</div>
+        <div class="ln">$I = \mu r^2 = 1.1386\times10^{-26}\times1.2724\times10^{-20} = 1.449\times10^{-46}$ kg m$^2$.</div>
+        <div class="ln">$B = \dfrac{6.626\times10^{-34}}{8\pi^2\times2.998\times10^{10}\times1.449\times10^{-46}} = \dfrac{6.626\times10^{-34}}{3.429\times10^{-34}} = 1.932$ cm$^{-1}$.</div>
+        <div class="ln">The $J = 0\to1$ line is at $2B(0 + 1) = 3.864$ cm$^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For H$^{35}$Cl, $B = 10.59$ cm$^{-1}$ and $\mu = 1.627\times10^{-27}$ kg. Find the moment of inertia $I$ and the bond length $r$.
+      <div class="hint">$I = \dfrac{h}{8\pi^2cB}$, then $r = \sqrt{I/\mu}$.</div>
+      <div class="walk">
+        <div class="ln">$8\pi^2c = 78.957\times2.998\times10^{10} = 2.367\times10^{12}$.</div>
+        <div class="ln">$I = \dfrac{6.626\times10^{-34}}{2.367\times10^{12}\times10.59} = \dfrac{6.626\times10^{-34}}{2.507\times10^{13}} = 2.643\times10^{-47}$ kg m$^2$.</div>
+        <div class="ln">$r^2 = \dfrac{I}{\mu} = \dfrac{2.643\times10^{-47}}{1.627\times10^{-27}} = 1.625\times10^{-20}$ m$^2$.</div>
+        <div class="ln">$r = 1.275\times10^{-10}$ m $= 127.5$ pm.</div>
+      </div>
+    </div>
+    <div class="remember">$B = \dfrac{h}{8\pi^2cI}\propto\dfrac1{\mu r^2}$. Substituting D for H in a hydride roughly halves $B$ because $\mu$ roughly doubles. The $J = 0\to1$ line is at $2B$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Angular momentum and spin">
+    <h2>Step 9 · Angular momentum: lengths, angles and $j$</h2>
+    <div class="idea">$|\vec L| = \hbar\sqrt{l(l+1)}$ and $L_z = m_l\hbar$, so the angle to the $z$-axis satisfies $\cos\theta = \dfrac{m_l}{\sqrt{l(l+1)}}$. For spin one-half, $|\vec S| = \tfrac{\sqrt3}{2}\hbar$ and $S_z = \pm\tfrac12\hbar$. The total $j$ runs from $|l - s|$ to $l + s$.</div>
+    <div class="example"><span class="tagline">Worked example: find the angle between the spin vector and the $z$-axis for $m_s = +\tfrac12$. (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">$|\vec S| = \hbar\sqrt{s(s+1)} = \hbar\sqrt{\tfrac12\cdot\tfrac32} = \hbar\sqrt{\tfrac34}$.</div>
+        <div class="ln">$S_z = \tfrac12\hbar$.</div>
+        <div class="ln">$\cos\theta = \dfrac{S_z}{|\vec S|} = \dfrac{1/2}{\sqrt3/2} = \dfrac1{\sqrt3}$, so $\theta = \cos^{-1}(1/\sqrt3) = 54.7^\circ$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the possible values of $j$ for an electron in a $d$ orbital, and the smallest angle that $\vec L$ can make with the $z$-axis for $l = 2$.
+      <div class="hint">For a $d$ orbital $l = 2$ and $s = \tfrac12$. The smallest angle has $m_l = l$.</div>
+      <div class="walk">
+        <div class="ln">$j = |2 - \tfrac12|,\dots,2 + \tfrac12$, so $j = \tfrac32$ and $\tfrac52$.</div>
+        <div class="ln">$|\vec L| = \hbar\sqrt{2\cdot3} = \hbar\sqrt6$ and the largest $L_z = 2\hbar$.</div>
+        <div class="ln">$\cos\theta = \dfrac{2}{\sqrt6} = 0.8165$, so $\theta = 35.3^\circ$.</div>
+      </div>
+    </div>
+    <div class="remember">$\cos\theta = \dfrac{m}{\sqrt{l(l+1)}}$; for spin $\tfrac12$ the angle is $\cos^{-1}(1/\sqrt3)$. An $f$ electron ($l = 3$) has $j = \tfrac72$ or $\tfrac52$. The state $\hat L^2,\hat L_z$ are measured together, but $L_x,L_y,L_z$ do not commute.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens: the oscillator">
+    <h2>Step 10 · Exam lens I: oscillator questions</h2>
+    <div class="idea">Most oscillator questions use four facts: levels, parity, $\langle x\rangle = \langle p\rangle = 0$, and "eigenfunction of $\hat H$ only".</div>
+    <div class="try"><span class="tagline">✍️ June 2016 (4-mark), Q23</span>
+      The eigenfunctions of the Hamiltonian $H = T + V$ of a harmonic oscillator are: (a) eigenfunctions of $T$ as well as $V$ &nbsp; (b) of $V$ but not $T$ &nbsp; (c) of $T$ but not $V$ &nbsp; (d) of neither $T$ nor $V$
+      <div class="walk">
+        <div class="ln">Neither $\hat T$ nor $\hat V$ commutes with $\hat H$ separately, because $\hat T$ does not commute with $\hat V$.</div>
+        <div class="ln">Check with $\psi_0\propto e^{-\alpha^2x^2/2}$: $\hat V\psi_0\propto x^2\psi_0$, which is not a multiple of $\psi_0$. The answer is <b>(d)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2015 (4-mark), Q18 and December 2017 (4-mark), Q37</span>
+      (i) For an eigenstate of a 1D harmonic oscillator, $\langle x\rangle$ and $\langle p\rangle$ are: (a) both non-zero (b) $\langle x\rangle = 0$, $\langle p\rangle\neq0$ (c) both zero (d) $\langle x\rangle\neq0$, $\langle p\rangle = 0$. <br>
+      (ii) The symmetry of the eigenfunctions is: (a) all even (b) all odd (c) none (d) each is either even or odd.
+      <div class="walk">
+        <div class="ln">(i) $|\psi_v|^2$ is even, so $\langle x\rangle = \int x|\psi|^2dx = 0$. For $\langle p\rangle$, $\psi_v$ is a real function, so $\int\psi(-i\hbar\psi')dx = -\tfrac{i\hbar}2[\psi^2]^\infty_{-\infty} = 0$. The answer is <b>(c)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) The potential is even, so each eigenfunction has definite parity: <b>(d)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ December 2016 (4-mark), Q30</span>
+      Vibrations are modelled by a harmonic potential $V = x^2$. The correct statement is: (a) force is $2x$ and force constant is $2$ &nbsp; (b) force is $-2x$ and force constant is $2$ &nbsp; (c) force is $2x$ and force constant is $-1$ &nbsp; (d) force is $-2x$ and force constant is $-1$
+      <div class="walk">
+        <div class="ln">$F = -\dfrac{dV}{dx} = -2x$.</div>
+        <div class="ln">Compare $V = \tfrac12kx^2$ with $V = x^2$: $\tfrac12k = 1$, so $k = 2$. The answer is <b>(b)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">Force constant: $k = d^2V/dx^2$ at the minimum, and $F = -dV/dx$. For $V = x^2$, $F = -2x$ and $k = 2$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens: spin and j">
+    <h2>Step 11 · Exam lens II: angular momentum and spin</h2>
+    <div class="idea">The angle formula and the $j$ values appear again as the exam favourites.</div>
+    <div class="try"><span class="tagline">✍️ November 2020 (4-mark), Q45</span>
+      The angle between the $z$-axis and the intrinsic spin angular momentum for $s = \tfrac12$ is: (a) $\cos^{-1}(1/\sqrt2)$ &nbsp; (b) $\cos^{-1}(\sqrt3/2)$ &nbsp; (c) $\cos^{-1}(1/2)$ &nbsp; (d) $\cos^{-1}(1/\sqrt3)$
+      <div class="walk">
+        <div class="ln">By step 9, $\cos\theta = \dfrac{1/2}{\sqrt3/2} = \dfrac1{\sqrt3}$: option <b>(d)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ November 2020 (4-mark), Q46</span>
+      The permitted values of $j$ for an electron in an $f$ orbital are: (a) $7/2$ and $5/2$ &nbsp; (b) $1/2$ and $-1/2$ &nbsp; (c) $9/2$ and $7/2$ &nbsp; (d) $3/2$ and $1/2$
+      <div class="walk">
+        <div class="ln">$l = 3$ and $s = \tfrac12$, so $j = 3 \pm \tfrac12 = \tfrac72, \tfrac52$: option <b>(a)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ December 2016 (4-mark), Q32</span>
+      A constant of motion of the hydrogen atom in the presence of spin–orbit coupling is: (a) $l$ &nbsp; (b) $s$ &nbsp; (c) $l + s$ &nbsp; (d) $l - s$
+      <div class="walk">
+        <div class="ln">Spin–orbit coupling $\propto\vec L\cdot\vec S$ couples $\vec L$ and $\vec S$, so neither is conserved separately.</div>
+        <div class="ln">Only the total $\vec J = \vec L + \vec S$ commutes with $\hat H$: option <b>(c)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">$j = l\pm s$; with spin–orbit coupling the conserved quantity is $\vec J = \vec L + \vec S$. Spin-½: $\theta = 54.7^\circ$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Give $E_4$ of a harmonic oscillator in units of $\hbar\omega$. <br>
+      (2) How many nodes does $\psi_5$ have? <br>
+      (3) Give the degeneracy of the rotational level $J = 4$.
+      <div class="walk">
+        <div class="ln">(1) $E_4 = \tfrac92\hbar\omega$.</div>
+        <div class="ln">(2) $5$ nodes.</div>
+        <div class="ln">(3) $2(4) + 1 = 9$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) A diatomic has $k = 480$ N m$^{-1}$ and $\mu = 1.63\times10^{-27}$ kg. Find $\tilde\nu$ in cm$^{-1}$. ($c = 2.998\times10^{10}$ cm s$^{-1}$.) <br>
+      (5) What is the ratio of the rotational constants $B_{\text{H}_2}/B_{\text{D}_2}$, assuming equal bond lengths? (Use $\mu_{\text{H}_2} = 0.5$ u and $\mu_{\text{D}_2} = 1.0$ u.) <br>
+      (6) Find $\langle T\rangle$ for $v = 2$ in units of $\hbar\omega$.
+      <div class="walk">
+        <div class="ln">(4) $\omega = \sqrt{480/1.63\times10^{-27}} = \sqrt{2.945\times10^{29}} = 5.427\times10^{14}$ rad s$^{-1}$, and $\tilde\nu = \dfrac{5.427\times10^{14}}{1.8837\times10^{11}} = 2881$ cm$^{-1}$.</div>
+        <div class="ln">(5) $B\propto1/\mu$ at equal $r$, so the ratio is $\dfrac{\mu_{\text{D}_2}}{\mu_{\text{H}_2}} = \dfrac{1.0}{0.5} = 2$.</div>
+        <div class="ln">(6) $E_2 = \tfrac52\hbar\omega$, so $\langle T\rangle = \tfrac54\hbar\omega$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Show that $\psi_0 = Ne^{-\alpha^2x^2/2}$ satisfies the oscillator equation, and find $E_0$. <br>
+      (8) For the ground state, find the probability of finding the particle outside the classical turning points. (Use $\text{erf}(1) = 0.8427$.)
+      <div class="hint">For (7) compute $\psi_0''$. For (8) the turning points satisfy $\tfrac12\mu\omega^2x_t^2 = \tfrac12\hbar\omega$, so $\alpha x_t = 1$.</div>
+      <div class="walk">
+        <div class="ln">(7) $\psi_0' = -\alpha^2x\psi_0$ and $\psi_0'' = (\alpha^4x^2 - \alpha^2)\psi_0$.</div>
+        <div class="ln">$-\dfrac{\hbar^2}{2\mu}\psi_0'' + \tfrac12\mu\omega^2x^2\psi_0 = \left[-\dfrac{\hbar^2\alpha^4}{2\mu}x^2 + \dfrac{\hbar^2\alpha^2}{2\mu} + \tfrac12\mu\omega^2x^2\right]\psi_0$. With $\alpha^2 = \mu\omega/\hbar$, the $x^2$ terms cancel.</div>
+        <div class="ln">What remains is $\dfrac{\hbar^2\alpha^2}{2\mu} = \tfrac12\hbar\omega$, so $E_0 = \tfrac12\hbar\omega$.</div>
+        <div class="ln">(8) $P = 2\int_{1}^{\infty}\dfrac{1}{\sqrt\pi}e^{-u^2}du = 1 - \text{erf}(1) = 0.157$. About $16\%$ of the time the particle is found where a classical particle could not be.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why does the harmonic oscillator have a non-zero lowest energy?</li>
+      <li>Why does replacing H by D lower the vibrational frequency but not the force constant?</li>
+      <li>Why is the rotational level $J$ ($2J+1$)-fold degenerate, and why does the spacing increase with $J$?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Pinning the particle near $x = 0$ costs kinetic energy (uncertainty), and moving away costs potential energy. The best compromise is $E_0 = \tfrac12\hbar\omega$, so the particle can never sit still at the bottom.</div>
+        <div class="ln">2. $k$ is set by the electrons, and the electrons are the same for H and D. Only the mass changes, and $\omega = \sqrt{k/\mu}$.</div>
+        <div class="ln">3. The energy depends only on $J$, not on the $z$-projection $M_J$ ($-J,\dots,+J$ gives $2J+1$ orientations). $E_J\propto J(J+1)$, so $E_{J+1} - E_J\propto2(J+1)$ grows linearly.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which offers vibrational frequencies, isotope shifts, rotational constants and angular-momentum problems.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.03 complete</h2>
+    <p>You can now convert a force constant to a wavenumber, use isotope substitution, work with the levels and parity of the oscillator, apply the selection rule, and compute $B$, $I$ and $r$ for a rigid rotor. To consolidate:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> redo the questions of step 10 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['qchem-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

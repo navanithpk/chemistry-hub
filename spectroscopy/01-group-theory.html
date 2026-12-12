@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Symmetry, point groups &amp; character tables · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="spec-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Symmetry, point groups &amp; character tables</h1>
+  <p class="meta">Module 2 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why carbon dioxide has four vibrations but shows only two infrared bands</h2>
+    <p>A linear CO$_2$ molecule has $3\times3 - 5 = 4$ vibrational modes, yet its infrared spectrum shows only two absorption bands. A bent water molecule has $3$ modes and shows $3$ bands.</p>
+    <p>What decides which vibrations are visible is not the energy but the <b>symmetry</b> of each vibration. Group theory turns that into arithmetic.</p>
+    <div class="idea">Every molecule has a <b>point group</b>: the set of operations (rotations, reflections, inversion) that leave it looking unchanged. Each vibration, orbital or electronic state is labelled by an <b>irreducible representation</b> of that group, and the labels tell you what is allowed.</div>
+    <p>CSIR asks about point-group assignment, products of operations, reducing representations and IR/Raman activity in every paper. Every question here is an exercise in counting.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) A point $(x, y, z)$ is reflected in the $xy$-plane. Where does it go? <br>
+      (2) A point $(x, y, z)$ is rotated by $180^\circ$ about the $z$-axis. Where does it go? <br>
+      (3) What is the trace of the $3\times3$ matrix $\begin{pmatrix}1 &amp; 0 &amp; 0\\ 0 &amp; -1 &amp; 0\\ 0 &amp; 0 &amp; -1\end{pmatrix}$? <br>
+      (4) Evaluate $\tfrac1{6}\,[\,1\cdot6\cdot1 + 2\cdot0\cdot1 + 3\cdot2\cdot1\,]$. <br>
+      (5) Name the three classes of the permutation $E$, $C_3$, $C_3^2$, $\sigma_a$, $\sigma_b$, $\sigma_c$ of an equilateral triangle.
+      <div class="walk">
+        <div class="ln">(1) $(x, y, -z)$.</div>
+        <div class="ln">(2) $(-x, -y, z)$.</div>
+        <div class="ln">(3) The trace is $1 - 1 - 1 = -1$.</div>
+        <div class="ln">(4) $\tfrac16[6 + 0 + 6] = 2$.</div>
+        <div class="ln">(5) $\{E\}$, $\{C_3, C_3^2\}$ and $\{\sigma_a,\sigma_b,\sigma_c\}$.</div>
+      </div>
+    </div>
+    <div class="remember">The trace of an operation's $3\times3$ matrix is its character in the Cartesian basis: $E\to3$, $C_2\to-1$, $\sigma\to1$, $i\to-3$, $C_3\to0$, $C_n\to1 + 2\cos\dfrac{2\pi}n$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Elements and operations">
+    <h2>Step 3 · Symmetry elements and operations</h2>
+    <div class="idea">The operations are: $E$ (identity), $C_n$ (rotation by $360^\circ/n$), $\sigma$ (reflection; $\sigma_h$ is horizontal, $\sigma_v$ contains the principal axis, $\sigma_d$ bisects two $C_2$ axes), $i$ (inversion, $(x,y,z)\to(-x,-y,-z)$) and $S_n = \sigma_hC_n$ (rotation followed by reflection in the plane perpendicular to the axis).</div>
+    <div class="example"><span class="tagline">Worked example: a point at $(1,3,5)$ is moved first to $(-1,-3,5)$ and then to $(-1,-3,-5)$. Name the two operations. (CSIR/GATE 2022.)</span>
+      <div class="walk">
+        <div class="ln">First move: $x\to-x$, $y\to-y$, $z$ unchanged. That is a $180^\circ$ rotation about the $z$-axis, $C_2(z)$.</div>
+        <div class="ln">Second move: $(-1,-3,5)\to(-1,-3,-5)$, so only the sign of $z$ changes. That is the reflection in the $xy$-plane, $\sigma(xy)$.</div>
+        <div class="ln">The pair is $C_2(z)$ then $\sigma(xy)$. Together the two moves give $(x,y,z)\to(-x,-y,-z)$, which is the inversion $i$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Where does the operation $S_4(z)$ move the point $(1,2,3)$? Use $C_4(z)$: $(x,y,z)\to(-y,x,z)$ followed by $\sigma(xy)$.
+      <div class="hint">Apply $C_4$ first, then change the sign of $z$.</div>
+      <div class="walk">
+        <div class="ln">$C_4$: $(1,2,3)\to(-2,1,3)$.</div>
+        <div class="ln">$\sigma(xy)$: $(-2,1,3)\to(-2,1,-3)$.</div>
+        <div class="ln">So $S_4(1,2,3) = (-2,1,-3)$. The operation $S_2$ gives $(x,y,z)\to(-x,-y,-z)$, so $S_2 = i$.</div>
+      </div>
+    </div>
+    <div class="remember">$S_n = \sigma_hC_n$ (rotate, then reflect). $S_1 = \sigma$ and $S_2 = i$. Two reflections in planes that meet along an axis give a rotation about that axis: $\sigma_v'\sigma_v'' = C_n$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Powers and products">
+    <h2>Step 4 · Powers of $S_n$ and products of operations</h2>
+    <div class="idea">Because $\sigma_h^2 = E$, even powers of $S_n$ lose the reflection: $S_n^{k} = C_n^k$ for $k$ even. Odd powers keep it: $S_n^k = \sigma_hC_n^k$ for $k$ odd. Then reduce: $C_n^n = E$ and $\sigma_hC_2 = i$.</div>
+    <div class="example"><span class="tagline">Worked example: find the operations equal to $S_6^4$ and $S_3^3$. (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">$S_6^4 = \sigma_h^4C_6^4 = C_6^4$, since $\sigma_h^4 = E$. And $C_6^4 = C_3^2$ ($4/6 = 2/3$ of a turn).</div>
+        <div class="ln">$S_3^3 = \sigma_h^3C_3^3 = \sigma_h\cdot E = \sigma_h$.</div>
+        <div class="ln">So $S_6^4 = C_3^2$ and $S_3^3 = \sigma_h$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $S_6^3$ and $S_3^6$. (CSIR November 2020.) Also say whether $S_4^2 = S_2$.
+      <div class="hint">$S_6^3 = \sigma_h^3C_6^3 = \sigma_hC_2$.</div>
+      <div class="walk">
+        <div class="ln">$S_6^3 = \sigma_h^3C_6^3 = \sigma_hC_2 = i$.</div>
+        <div class="ln">$S_3^6 = \sigma_h^6C_3^6 = E\cdot E = E$.</div>
+        <div class="ln">$S_4^2 = C_4^2 = C_2\neq S_2 = i$, so the statement $S_4^2 = S_2$ is false (CSIR June 2017).</div>
+      </div>
+    </div>
+    <div class="remember">$S_4^2 = C_2$, $S_6^3 = i$, $S_6^2 = C_3$, $S_6^4 = C_3^2$, $S_3^3 = \sigma_h$, $S_3^6 = E$. Perpendicular $C_2$ axes multiply: $C_2(x)C_2(y) = C_2(z)$. Also $C_2(x)\sigma(xy) = \sigma(xz)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Assigning the point group">
+    <h2>Step 5 · Assigning a point group</h2>
+    <div class="idea">Follow the decision sequence. (1) Linear? $C_{\infty v}$ (no inversion centre) or $D_{\infty h}$ (with). (2) Several $C_3$ axes? $T_d$, $O_h$ or $I_h$. (3) Otherwise find the highest $C_n$. (4) Perpendicular $C_2$ axes? Then $D_n$ family: $D_{nh}$ if $\sigma_h$, $D_{nd}$ if $\sigma_d$, else $D_n$. (5) No perpendicular $C_2$: $C_{nh}$ if $\sigma_h$, $C_{nv}$ if $\sigma_v$, $S_{2n}$ if only $S_{2n}$, else $C_n$. (6) No axis: $C_s$, $C_i$ or $C_1$.</div>
+    <div class="example"><span class="tagline">Worked example: assign the point groups of allene (H$_2$C=C=CH$_2$) and of staggered ethane. (CSIR December 2011; GATE 2013.)</span>
+      <div class="walk">
+        <div class="ln">Allene: linear skeleton C=C=C with the two CH$_2$ planes at $90^\circ$. Highest axis: $C_2$ along the chain, which is also an $S_4$ axis. Two perpendicular $C_2$ axes, and two $\sigma_d$ planes. No $\sigma_h$.</div>
+        <div class="ln">Perpendicular $C_2$ axes and $\sigma_d$: $D_{2d}$.</div>
+        <div class="ln">Staggered ethane: $C_3$ along C–C, three perpendicular $C_2$ axes between the C–C midpoint, $\sigma_d$ planes, an inversion centre, no $\sigma_h$. Point group $D_{3d}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Assign the point groups of (a) trans-1,2-dichloroethylene, (b) cis-1,2-dichloroethylene, (c) propyne, (d) SF$_6$, (e) IF$_7$ (pentagonal bipyramid).
+      <div class="hint">For (a), find the axes: a $C_2$ perpendicular to the plane, a $\sigma_h$ (the molecular plane) and $i$. For (b), the $C_2$ lies in the plane.</div>
+      <div class="walk">
+        <div class="ln">(a) $C_2$ perpendicular to the molecular plane, $\sigma_h$ = the molecular plane, and $i$: $C_{2h}$.</div>
+        <div class="ln">(b) $C_2$ in the plane bisecting C=C, two $\sigma_v$ planes (molecular plane and the perpendicular one): $C_{2v}$.</div>
+        <div class="ln">(c) H–C≡C–CH$_3$ has a $C_3$ axis along the chain, three $\sigma_v$ planes, no perpendicular $C_2$: $C_{3v}$.</div>
+        <div class="ln">(d) SF$_6$ is octahedral: $O_h$. (e) IF$_7$ has $C_5$ and five perpendicular $C_2$ and $\sigma_h$: $D_{5h}$.</div>
+      </div>
+    </div>
+    <div class="remember">H$_2$O, cis-C$_2$H$_2$Cl$_2$, SF$_4$, ClF$_3$: $C_{2v}$. NH$_3$, propyne, NSF$_3$: $C_{3v}$. BF$_3$: $D_{3h}$. CH$_4$: $T_d$. SF$_6$: $O_h$. Benzene: $D_{6h}$. Allene: $D_{2d}$. Staggered ethane: $D_{3d}$. Diborane: $D_{2h}$. N$_2$O: $C_{\infty v}$. CO$_2$: $D_{\infty h}$. IF$_7$: $D_{5h}$. trans-C$_2$H$_2$Cl$_2$: $C_{2h}$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Order, classes, irreps">
+    <h2>Step 6 · Order, classes and the number of irreducible representations</h2>
+    <div class="idea">The <b>order</b> $h$ is the number of operations. The number of <b>classes</b> equals the number of irreducible representations. The dimensions $l_i$ of the irreps satisfy $\sum_il_i^2 = h$.</div>
+    <div class="example"><span class="tagline">Worked example: a group contains $E$, $2C_6$, $2C_3$, $C_2$, $3\sigma_d$, $3\sigma_v$. Find the number of classes and the order. (CSIR June 2013.)</span>
+      <div class="walk">
+        <div class="ln">Each label is one class: $E$, $2C_6$, $2C_3$, $C_2$, $3\sigma_d$, $3\sigma_v$. That is $6$ classes.</div>
+        <div class="ln">The order is the total number of operations: $1 + 2 + 2 + 1 + 3 + 3 = 12$.</div>
+        <div class="ln">So there are $6$ irreps, and the group is $C_{6v}$. Check: four one-dimensional irreps and two two-dimensional ones give $4 + 2\times4 = 12$. ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The group $T_d$ has $24$ operations, $5$ classes and two three-dimensional irreps. How many one-dimensional irreps does it have? (GATE 2008.)
+      <div class="hint">$24 = n_1\cdot1 + n_2\cdot4 + 2\cdot9$ where $n_2$ counts two-dimensional irreps; and $n_1 + n_2 + 2 = 5$.</div>
+      <div class="walk">
+        <div class="ln">The two 3-dimensional irreps contribute $2\times9 = 18$ to the sum.</div>
+        <div class="ln">The remaining $5 - 2 = 3$ irreps must contribute $24 - 18 = 6$: so $n_1\cdot1 + n_2\cdot4 = 6$ with $n_1 + n_2 = 3$.</div>
+        <div class="ln">Solve: $n_1 + 4(3 - n_1) = 6$, so $12 - 3n_1 = 6$ and $n_1 = 2$ (and $n_2 = 1$).</div>
+        <div class="ln">$T_d$ has two one-dimensional irreps ($A_1$, $A_2$), one two-dimensional ($E$) and two three-dimensional ($T_1$, $T_2$). Check: $1 + 1 + 4 + 9 + 9 = 24$. ✓</div>
+      </div>
+    </div>
+    <div class="remember">Number of irreps = number of classes; $\sum l_i^2 = h$. $C_{3v}$: $A_1,A_2,E$ with $h = 6$. $C_{2v}$: four 1-D irreps, $h = 4$. $T_d$: $A_1,A_2,E,T_1,T_2$ with $h = 24$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Character tables and labels">
+    <h2>Step 7 · Reading a character table; Mulliken labels</h2>
+    <div class="idea">Mulliken labels: $A$ = symmetric about the principal axis, $B$ = antisymmetric; $E$, $T$ = two- and three-dimensional. Subscript $1$/$2$: symmetric/antisymmetric about a perpendicular $C_2$ (or $\sigma_v$). Subscripts $g$/$u$: symmetric/antisymmetric under inversion. Primes $'$/$''$: symmetric/antisymmetric under $\sigma_h$. Rows of a character table are orthogonal: $\sum_Rg_R\chi_i(R)\chi_j(R) = h\,\delta_{ij}$.</div>
+    <div class="example"><span class="tagline">Worked example: three rows of a $C_{3v}$ table are known, $A_1 = (1,1,1)$ and $E = (2,-1,0)$ over $(E, 2C_3, 3\sigma_v)$. Find the missing irrep. (CSIR June 2017.)</span>
+      <div class="walk">
+        <div class="ln">Let the missing row be $(1, a, b)$ (its dimension is $1$, because $6 = 1 + l^2 + 4$ gives $l = 1$).</div>
+        <div class="ln">Orthogonality with $E$ (weights $1,2,3$): $1\cdot1\cdot2 + 2\cdot a\cdot(-1) + 3\cdot b\cdot0 = 2 - 2a = 0$, so $a = 1$.</div>
+        <div class="ln">Orthogonality with $A_1$: $1 + 2a + 3b = 0$, so $1 + 2 + 3b = 0$ and $b = -1$.</div>
+        <div class="ln">The row is $(1,1,-1)$, which is $A_2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A group of order $4$ has rows $\Gamma_1 = (1,1,1,1)$, $\Gamma_2 = (1,-1,1,-1)$ and $\Gamma_3 = (1,-1,-1,1)$ over $(E, X_1, X_2, X_3)$. Find $\Gamma_4$. (CSIR December 2017.)
+      <div class="hint">All four operations are in different classes, so every weight is $1$. $\Gamma_4$ must be orthogonal to the other three rows.</div>
+      <div class="walk">
+        <div class="ln">Let $\Gamma_4 = (1,a,b,c)$. Orthogonality with $\Gamma_1$: $1 + a + b + c = 0$.</div>
+        <div class="ln">With $\Gamma_2$: $1 - a + b - c = 0$. With $\Gamma_3$: $1 - a - b + c = 0$.</div>
+        <div class="ln">Add the first two equations: $2 + 2b = 0$, so $b = -1$. Add the first and third: $2 + 2c = 0$, so $c = -1$.</div>
+        <div class="ln">Put these into the first equation: $a = -1 - b - c = -1 + 1 + 1 = 1$.</div>
+        <div class="ln">So $\Gamma_4 = (1, 1, -1, -1)$. Check with $\Gamma_3$: $1 - 1 + 1 - 1 = 0$. ✓</div>
+      </div>
+    </div>
+    <div class="remember">The first row is always $A_1$ (all $1$). Characters of $E$ equal the dimension. Rows are orthogonal and normalised so that $\sum_R\chi(R)^2 = h$. A valid $C_{2v}$ row has characters $\pm1$ on $C_2$, $\sigma_v$, $\sigma_v'$ such that the product of $C_2$ and the two $\sigma$ characters is $+1$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Reducing a representation">
+    <h2>Step 8 · Reducing a reducible representation</h2>
+    <div class="idea">Any set of characters $\Gamma$ is a sum of irreps: $\Gamma = \sum n_i\Gamma_i$ with $n_i = \dfrac1h\displaystyle\sum_Rg_R\,\chi_\Gamma(R)\,\chi_i(R)$ ($g_R$ is the number of operations in the class). Multiply term by term, add, divide by $h$.</div>
+    <div class="example"><span class="tagline">Worked example: reduce $\Gamma = (6, 0, 2)$ in $C_{3v}$ over $(E, 2C_3, 3\sigma_v)$. (CSIR June 2016.)</span>
+      <div class="walk">
+        <div class="ln">$h = 6$. Irreps: $A_1 = (1,1,1)$, $A_2 = (1,1,-1)$, $E = (2,-1,0)$.</div>
+        <div class="ln">$n(A_1) = \tfrac16[1\cdot6\cdot1 + 2\cdot0\cdot1 + 3\cdot2\cdot1] = \tfrac16[6 + 0 + 6] = 2$.</div>
+        <div class="ln">$n(A_2) = \tfrac16[1\cdot6\cdot1 + 2\cdot0\cdot1 + 3\cdot2\cdot(-1)] = \tfrac16[6 + 0 - 6] = 0$.</div>
+        <div class="ln">$n(E) = \tfrac16[1\cdot6\cdot2 + 2\cdot0\cdot(-1) + 3\cdot2\cdot0] = \tfrac{12}6 = 2$.</div>
+        <div class="ln">So $\Gamma = 2A_1 + 2E$. Check dimension: $2 + 2\times2 = 6$. ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Reduce $\Gamma = (8, -2, -6, 4)$ in $C_{2v}$ over $(E, C_2, \sigma_v, \sigma_v')$. (CSIR December 2019.) The irreps are $A_1 = (1,1,1,1)$, $A_2 = (1,1,-1,-1)$, $B_1 = (1,-1,1,-1)$, $B_2 = (1,-1,-1,1)$.
+      <div class="hint">$h = 4$ and every class has one operation.</div>
+      <div class="walk">
+        <div class="ln">$n(A_1) = \tfrac14[8 - 2 - 6 + 4] = \tfrac44 = 1$.</div>
+        <div class="ln">$n(A_2) = \tfrac14[8 - 2 + 6 - 4] = \tfrac84 = 2$.</div>
+        <div class="ln">$n(B_1) = \tfrac14[8 + 2 - 6 - 4] = 0$.</div>
+        <div class="ln">$n(B_2) = \tfrac14[8 + 2 + 6 + 4] = \tfrac{20}4 = 5$.</div>
+        <div class="ln">So $\Gamma = A_1 + 2A_2 + 5B_2$. Check: $1 + 2 + 5 = 8$. ✓</div>
+      </div>
+    </div>
+    <div class="remember">$n_i = \dfrac1h\sum_Rg_R\chi_\Gamma(R)\chi_i(R)$. Always check: $\sum n_i\,l_i = \chi_\Gamma(E)$. Example: $(3,1,1,3)$ in $C_{2v}$ gives $n(A_1) = \tfrac14(3 + 1 + 1 + 3) = 2$, and in full $2A_1 + B_2$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Direct products and integrals">
+    <h2>Step 9 · Direct products and when an integral can be non-zero</h2>
+    <div class="idea">The character of a direct product is the product of the characters, row by row. An integral $\int f_1f_2\,d\tau$ over all space is non-zero only if the product $\Gamma_{f_1}\otimes\Gamma_{f_2}$ contains the totally symmetric irrep $A_1$. For one-dimensional irreps, that means $\Gamma_{f_1} = \Gamma_{f_2}$.</div>
+    <div class="example"><span class="tagline">Worked example: in $C_{2v}$, $f_1$ transforms as $A_2$ and $f_2$ as $B_1$. Find the species of $f_1f_2$ and decide whether $\int f_1f_2\,d\tau$ can be non-zero. (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">$A_2 = (1,1,-1,-1)$ and $B_1 = (1,-1,1,-1)$ over $(E, C_2, \sigma_v, \sigma_v')$.</div>
+        <div class="ln">Multiply term by term: $(1\cdot1,\ 1\cdot(-1),\ (-1)\cdot1,\ (-1)\cdot(-1)) = (1,-1,-1,1)$.</div>
+        <div class="ln">That row is $B_2$. It is not $A_1$, so the integral is $0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In $D_3$ ($E, 2C_3, 3C_2$) with $E = (2,-1,0)$, find $E\otimes E$ and reduce it. (CSIR June 2014.) The one-dimensional irreps are $A_1 = (1,1,1)$ and $A_2 = (1,1,-1)$.
+      <div class="hint">Square each character of $E$: $(2\cdot2,\ (-1)(-1),\ 0\cdot0)$.</div>
+      <div class="walk">
+        <div class="ln">$E\otimes E = (4, 1, 0)$.</div>
+        <div class="ln">$n(A_1) = \tfrac16[1\cdot4 + 2\cdot1 + 3\cdot0] = 1$. $n(A_2) = \tfrac16[4 + 2 - 0] = 1$.</div>
+        <div class="ln">$n(E) = \tfrac16[1\cdot4\cdot2 + 2\cdot1\cdot(-1) + 3\cdot0\cdot0] = \tfrac{8 - 2}6 = 1$.</div>
+        <div class="ln">So $E\otimes E = A_1 + A_2 + E$. Check: $1 + 1 + 2 = 4$. ✓</div>
+      </div>
+    </div>
+    <div class="remember">Direct product = row-by-row product. $A\otimes A = A\otimes B\otimes B = A$; $A_2\otimes B_1 = B_2$ in $C_{2v}$. Only the pairing of identical irreps gives $A_1$, so an integral is non-zero only for $\Gamma_1 = \Gamma_2$ (one-dimensional irreps). $E\otimes E = A_1 + A_2 + E$ in $D_3$ and $C_{3v}$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="IR and Raman activity">
+    <h2>Step 10 · Counting vibrations and finding IR and Raman activity</h2>
+    <div class="idea">(1) Count atoms left in place by each operation. (2) Multiply by the character per unmoved atom: $E:3$, $C_2:-1$, $\sigma:1$, $i:-3$, $C_3:0$, $S_4:-1$. This is $\Gamma_{3N}$. (3) Subtract $\Gamma_{\text{trans}}$ (the species of $x,y,z$) and $\Gamma_{\text{rot}}$ ($R_x,R_y,R_z$). (4) A vibration is IR active if it transforms like $x$, $y$ or $z$; Raman active if it transforms like a quadratic term ($x^2, xy, \dots$).</div>
+    <div class="example"><span class="tagline">Worked example: find the vibrational modes of water ($C_{2v}$, molecule in the $yz$-plane) and say which are IR and Raman active.</span>
+      <div class="walk">
+        <div class="ln">Unmoved atoms over $(E, C_2, \sigma(xz), \sigma(yz))$: $(3, 1, 1, 3)$.</div>
+        <div class="ln">$\Gamma_{3N} = (3\cdot3,\ 1\cdot(-1),\ 1\cdot1,\ 3\cdot1) = (9,-1,1,3)$.</div>
+        <div class="ln">Reduce: $3A_1 + A_2 + 2B_1 + 3B_2$ (using step 8, $h = 4$).</div>
+        <div class="ln">$\Gamma_{\text{trans}} = A_1 + B_1 + B_2$ ($z, x, y$) and $\Gamma_{\text{rot}} = A_2 + B_1 + B_2$ ($R_z,R_y,R_x$).</div>
+        <div class="ln">Subtract translations and rotations, species by species: $A_1$: $3 - 1 = 2$; $A_2$: $1 - 0 - 1 = 0$; $B_1$: $2 - 1 - 1 = 0$; $B_2$: $3 - 1 - 1 = 1$.</div>
+        <div class="ln">So $\Gamma_{\text{vib}} = 2A_1 + B_2$: three modes, all IR active ($A_1$ as $z$, $B_2$ as $y$) and all Raman active.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A pyramidal AB$_3$ molecule ($C_{3v}$) has $\Gamma_{3N} = (12, 0, 2)$. Find $\Gamma_{\text{vib}}$ and the Raman-active modes. In $C_{3v}$, $z$ is $A_1$, $(x,y)$ is $E$, $R_z$ is $A_2$, $(R_x,R_y)$ is $E$, and $x^2 + y^2$, $z^2$ are $A_1$, and $(x^2 - y^2, xy)$, $(xz,yz)$ are $E$. (GATE 2020.)
+      <div class="hint">Reduce $(12,0,2)$ with $h = 6$, then subtract $\Gamma_{\text{trans}} = A_1 + E$ and $\Gamma_{\text{rot}} = A_2 + E$.</div>
+      <div class="walk">
+        <div class="ln">$n(A_1) = \tfrac16[12 + 0 + 3\cdot2] = 3$. $n(A_2) = \tfrac16[12 + 0 - 6] = 1$. $n(E) = \tfrac16[24 + 0 + 0] = 4$.</div>
+        <div class="ln">$\Gamma_{3N} = 3A_1 + A_2 + 4E$. Check: $3 + 1 + 8 = 12$. ✓</div>
+        <div class="ln">Subtract $(A_1 + E) + (A_2 + E)$: $\Gamma_{\text{vib}} = 2A_1 + 0A_2 + 2E$. Check: $2 + 4 = 6 = 3N - 6$. ✓</div>
+        <div class="ln">Both $A_1$ and $E$ transform as quadratic terms, so all four modes ($2A_1 + 2E$) are Raman active; all are also IR active ($A_1$ as $z$, $E$ as $x,y$).</div>
+      </div>
+    </div>
+    <div class="remember">$\Gamma_{\text{vib}} = \Gamma_{3N} - \Gamma_{\text{trans}} - \Gamma_{\text{rot}}$. Water: $2A_1 + B_2$. Pyramidal AB$_3$: $2A_1 + 2E$ (all IR and Raman active). CH$_4$ ($T_d$): $A_1 + E + 2T_2$, IR active modes are the $T_2$ ones. Centrosymmetric molecule: mutual exclusion (no mode is both IR and Raman active).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Planar BCl₃ and mutual exclusion">
+    <h2>Step 11 · A worked case: BCl$_3$ ($D_{3h}$) and electronic transitions</h2>
+    <div class="idea">In $D_{3h}$, $A_1'$ is Raman active only ($x^2 + y^2$, $z^2$), $A_2''$ is IR active only ($z$), $E'$ is both ($x,y$ and $x^2 - y^2, xy$), $E''$ is Raman only. For an electronic transition from an $A_1$ ground state, the excited state must transform as $x$, $y$ or $z$: the transition is polarised along that axis.</div>
+    <div class="example"><span class="tagline">Worked example: BCl$_3$ has $\Gamma_{\text{vib}} = A_1' + 2E' + A_2''$. IR bands: $995$, $480$, $244$ cm$^{-1}$. Raman bands: $995$, $471$, $244$ cm$^{-1}$. Which is the $A_1'$ frequency? (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">$A_1'$ is Raman active and IR inactive. So its band appears in the Raman spectrum but not in the IR spectrum.</div>
+        <div class="ln">$E'$ modes ($2$ of them) appear in both: $995$ and $244$ cm$^{-1}$. $A_2''$ is IR only: $480$ cm$^{-1}$.</div>
+        <div class="ln">The remaining Raman band is $471$ cm$^{-1}$: that is the $A_1'$ mode.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In $C_{2v}$, $A_1\to B_1$ is an electronic transition (as in H$_2$O, CSIR December 2016 and June 2012). Using $z\to A_1$, $x\to B_1$, $y\to B_2$, state the polarisation of the allowed transition.
+      <div class="hint">Find which axis transforms as $B_1$, and check that $A_1\otimes B_1\otimes\Gamma_{\text{axis}}$ contains $A_1$.</div>
+      <div class="walk">
+        <div class="ln">$A_1\otimes B_1 = B_1$.</div>
+        <div class="ln">The dipole components are $x\ (B_1)$, $y\ (B_2)$, $z\ (A_1)$. For the integral to contain $A_1$, the dipole component must be $B_1$, which is $x$.</div>
+        <div class="ln">So the transition is allowed, with $x$-polarised light.</div>
+      </div>
+    </div>
+    <div class="remember">Transition $\Gamma_i\to\Gamma_f$ is allowed if $\Gamma_i\otimes\Gamma_{x,y,z}\otimes\Gamma_f\ni A_1$. From $A_1$: $A_1\to A_1$ ($z$), $A_1\to B_1$ ($x$), $A_1\to B_2$ ($y$) and $A_1\to A_2$ forbidden in $C_{2v}$. In BCl$_3$ the $A_1'$ mode is the Raman-only line ($471$ cm$^{-1}$).</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Polarity and chirality">
+    <h2>Step 12 · Polar and chiral molecules from the point group</h2>
+    <div class="idea">A molecule can have a permanent dipole moment only in the groups $C_n$, $C_{nv}$ and $C_s$ (including $C_1$ and $C_{\infty v}$). A molecule can be optically active (chiral) only if it has no improper axis $S_n$ (no mirror plane, no inversion centre, no $S_4$): only the groups $C_n$, $D_n$, $T$, $O$, $I$.</div>
+    <div class="example"><span class="tagline">Worked example: which pair of point groups contains only polar molecules? (a) $C_{2v}$, $D_{\infty h}$ (b) $C_{3v}$, $C_{2h}$ (c) $D_{2h}$, $C_{2h}$ (d) $C_{2v}$, $C_{\infty v}$ (CSIR December 2016.)</span>
+      <div class="walk">
+        <div class="ln">Polar groups: $C_n$, $C_{nv}$, $C_s$. So $C_{2v}$ and $C_{\infty v}$ are polar.</div>
+        <div class="ln">$D_{\infty h}$, $D_{2h}$ and $C_{2h}$ have an inversion centre, so they cannot be polar.</div>
+        <div class="ln">The pair is (d).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Can a molecule of point group $D_{2d}$ (like allene) be chiral? Can one of point group $D_2$?
+      <div class="hint">Look for an improper axis in each group.</div>
+      <div class="walk">
+        <div class="ln">$D_{2d}$ contains $S_4$ and two $\sigma_d$ planes, so it is not chiral. Allene itself is achiral, but an allene with two different substituents on each end ($abC=C=Cab$) has only a $C_2$ axis ($C_2$) and is chiral.</div>
+        <div class="ln">$D_2$ has only proper rotations ($E$, three $C_2$ axes), so a molecule with this symmetry can be chiral.</div>
+      </div>
+    </div>
+    <div class="remember">Polar: $C_n$, $C_{nv}$, $C_s$. Chiral: $C_n$, $D_n$, $T$, $O$, $I$ (no $S_n$ at all). A molecule with $\sigma$, $i$ or $S_{2n}$ is achiral.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Exam lens: point groups and operations">
+    <h2>Step 13 · Exam lens I: assigning groups and handling operations</h2>
+    <div class="idea">Build a short list of the symmetry elements, then match to a point group.</div>
+    <div class="try"><span class="tagline">✍️ December 2012, June 2014, June 2016 and December 2016 (2-mark)</span>
+      (i) The molecule with an $S_6$ element is: (a) B$_2$H$_6$ (b) CH$_4$ (c) PH$_5$ (d) SF$_6$. <br>
+      (ii) The point group of propyne is: (a) $C_3$ (b) $C_{3v}$ (c) $D_3$ (d) $D_{3d}$. <br>
+      (iii) The molecule with an $S_4$ element: (a) ethylene (b) allene (c) benzene (d) 1,3-butadiene.
+      <div class="walk">
+        <div class="ln">(i) $S_6$ is present in $O_h$ (and $D_{3d}$, $D_{6h}$). SF$_6$ is octahedral. Answer <b>(d)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) $C_3$ axis plus three $\sigma_v$ planes: $C_{3v}$, option <b>(b)</b>, in agreement with the book.</div>
+        <div class="ln">(iii) Allene ($D_{2d}$) has $S_4$. Ethylene is $D_{2h}$ (no $S_4$), benzene $D_{6h}$ has $S_6$ and $S_3$, and butadiene is $C_{2h}$. Answer <b>(b)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2019, December 2018, November 2020 and June 2016 (2- and 4-mark)</span>
+      (i) The total number of symmetry elements of diborane is: (a) 2 (b) 4 (c) 6 (d) 8. <br>
+      (ii) N$_2$O belongs to: (a) $D_{\infty h}$ (b) $C_{\infty v}$ (c) $C_{2v}$ (d) $S_2$. <br>
+      (iii) The point group obtained by adding $\sigma_h$ to $C_4$ is: (a) $S_4$ (b) $C_{4h}$ (c) $D_{2h}$ (d) $D_4$. <br>
+      (iv) The product $C_2(x)\,C_2(y)$ is: (a) $E$ (b) $\sigma_{xy}$ (c) $C_2(z)$ (d) $i$.
+      <div class="walk">
+        <div class="ln">(i) Diborane is $D_{2h}$: $E$, $C_2(z)$, $C_2(y)$, $C_2(x)$, $i$, $\sigma(xy)$, $\sigma(xz)$, $\sigma(yz)$, which is $8$: option <b>(d)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) N–N–O is linear and has no inversion centre: $C_{\infty v}$, option <b>(b)</b>, in agreement with the book.</div>
+        <div class="ln">(iii) $C_4$ with $\sigma_h$ is $C_{4h}$: option <b>(b)</b>, in agreement with the book.</div>
+        <div class="ln">(iv) $C_2(x)C_2(y) = C_2(z)$ (as a matrix product $\mathrm{diag}(1,-1,-1)\cdot\mathrm{diag}(-1,1,-1) = \mathrm{diag}(-1,-1,1)$): option <b>(c)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">$S_6\in O_h$ (SF$_6$); $S_4\in D_{2d}$ (allene); propyne $C_{3v}$; diborane $D_{2h}$ with $8$ operations; N$_2$O $C_{\infty v}$; $C_4 + \sigma_h = C_{4h}$; $C_2(x)C_2(y) = C_2(z)$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Exam lens: characters and activity">
+    <h2>Step 14 · Exam lens II: reduction, activity and selection rules</h2>
+    <div class="idea">Reduce with the formula, subtract translations and rotations, then read off IR and Raman activity from the table.</div>
+    <div class="try"><span class="tagline">✍️ June 2019 (4-mark) Q28, November 2020 (4-mark) Q33</span>
+      (i) The number of times $A_1$ appears in $\Gamma = (3,1,1,3)$ of $C_{2v}$ over $(E, C_2, \sigma_v, \sigma_v')$ is: (a) 1 (b) 2 (c) 3 (d) 4. <br>
+      (ii) In $C_{3h}$ ($E, 2C_3, \sigma_h, 2S_3$) with $A' = (1,1,1,1)$ and $A'' = (1,1,-1,-1)$, the reducible $\Gamma_R = (21, 0, 7, -2)$. The coefficients of $A'$ and $A''$ are: (a) 3, 3 (b) 4, 3 (c) 3, 4 (d) 4, 4.
+      <div class="walk">
+        <div class="ln">(i) $n(A_1) = \tfrac14(3 + 1 + 1 + 3) = 2$: option <b>(b)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) $h = 6$ with class sizes $E$: 1, $2C_3$: 2, $\sigma_h$: 1, $2S_3$: 2. $n(A') = \tfrac16[1\cdot21 + 2\cdot0 + 1\cdot7 + 2\cdot(-2)] = \tfrac{24}6 = 4$.</div>
+        <div class="ln">For $A''$ the characters are $(1,1,-1,-1)$, so $n(A'') = \tfrac16[21 + 0 - 7 + 2\cdot(-2)\cdot(-1)] = \tfrac16[21 - 7 + 4] = \tfrac{18}6 = 3$.</div>
+        <div class="ln">The coefficients are $4$ and $3$: option <b>(b)</b>, in agreement with the book. (Caution: the full set of characters in this question does not pass the dimension check once $E'$ and $E''$ are included, so only the two requested coefficients are meaningful.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2015 (4-mark) Q10 and December 2015 (4-mark) Q12</span>
+      (i) The IR-active normal modes of methane belong to: (a) $E + A_1$ (b) $E + A_2$ (c) $T_1$ (d) $T_2$. <br>
+      (ii) The Raman-active modes of trans-1,3-butadiene ($C_{2h}$ with irreps $A_g, B_g, A_u, B_u$) belong to: (a) $A_g$ and $B_g$ (b) $A_g$ and $A_u$ (c) $A_u$ and $B_g$ (d) $B_g$ and $B_u$.
+      <div class="walk">
+        <div class="ln">(i) $\Gamma_{\text{vib}}(\text{CH}_4) = A_1 + E + 2T_2$. Only $T_2$ transforms as $(x,y,z)$: option <b>(d)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) Butadiene has an inversion centre, so Raman-active modes are the $g$ modes: $A_g$ ($x^2,y^2,z^2,xy$) and $B_g$ ($xz,yz$). The $u$ modes are IR active. Option <b>(a)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">$n(A') = 4$ and $n(A'') = 3$ for $\Gamma_R = (21,0,7,-2)$ in $C_{3h}$. Methane IR: $T_2$. Centrosymmetric: Raman $=$ $g$ modes, IR $=$ $u$ modes. BCl$_3$ Raman-only line: $A_1'$.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 15 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) State the point group of NH$_3$ and of BF$_3$. <br>
+      (2) What is $S_2$? <br>
+      (3) How many classes does $C_{3v}$ have?
+      <div class="walk">
+        <div class="ln">(1) NH$_3$: $C_{3v}$. BF$_3$: $D_{3h}$.</div>
+        <div class="ln">(2) $S_2 = i$.</div>
+        <div class="ln">(3) Three: $E$, $2C_3$, $3\sigma_v$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Reduce $\Gamma = (5, -1, 1)$ in $C_{3v}$. <br>
+      (5) Find $S_8^3$ and $S_8^4$. <br>
+      (6) For $\Gamma_{\text{vib}} = 2A_1 + B_2$ of H$_2$O, how many IR bands and how many Raman bands are expected?
+      <div class="walk">
+        <div class="ln">(4) $n(A_1) = \tfrac16[5 + 2(-1) + 3(1)] = \tfrac66 = 1$. $n(A_2) = \tfrac16[5 - 2 - 3] = 0$. $n(E) = \tfrac16[2\cdot5 + 2(-1)(-1) + 0] = \tfrac{12}6 = 2$.</div>
+        <div class="ln">So $\Gamma = A_1 + 2E$. Check the dimension: $1 + 2\times2 = 5$. ✓ A genuine $\Gamma$ must give whole numbers; if you get a fraction, you have made an arithmetic slip.</div>
+        <div class="ln">(5) $S_8^3 = \sigma_hC_8^3$ (odd power, stays an improper operation). $S_8^4 = C_8^4 = C_2$.</div>
+        <div class="ln">(6) All three modes are IR active and all three are Raman active: $3$ IR bands and $3$ Raman bands.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Show that $C_{2v}$ has four irreducible representations, all one-dimensional. <br>
+      (8) For CO$_2$ ($D_{\infty h}$), with vibrational modes $\Sigma_g^+$ (symmetric stretch), $\Pi_u$ (bend, doubly degenerate) and $\Sigma_u^+$ (asymmetric stretch), say which are IR and which are Raman active, and explain the "two bands" in the spectrum.
+      <div class="hint">For (8), $z$ is $\Sigma_u^+$, $(x,y)$ is $\Pi_u$, and $x^2 + y^2$, $z^2$ are $\Sigma_g^+$.</div>
+      <div class="walk">
+        <div class="ln">(7) $C_{2v}$ has four operations, $E$, $C_2$, $\sigma_v$, $\sigma_v'$, and they all commute. In a commuting (Abelian) group every operation is its own class, so there are $4$ classes and therefore $4$ irreps.</div>
+        <div class="ln">The dimensions satisfy $l_1^2 + l_2^2 + l_3^2 + l_4^2 = 4$ with each $l_i\ge1$, which forces $l_i = 1$ for all four.</div>
+        <div class="ln">(8) $\Sigma_g^+$ is Raman active only. $\Pi_u$ and $\Sigma_u^+$ are IR active only. No mode is active in both, as the mutual exclusion rule demands for a centrosymmetric molecule.</div>
+        <div class="ln">So the IR spectrum shows $2$ bands (the doubly degenerate bend counts once, and the asymmetric stretch once), and the Raman spectrum shows $1$ band, the symmetric stretch.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 16 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why does the number of irreps equal the number of classes, and what do the squares of their dimensions add up to?</li>
+      <li>Why must an integral $\int f_1f_2\,d\tau$ vanish unless the product of the two functions contains the totally symmetric species?</li>
+      <li>Why do centrosymmetric molecules obey the rule of mutual exclusion?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. This is the Great Orthogonality Theorem: the rows of the character table, with weights, form an orthogonal set whose size equals the number of classes. The dimensions satisfy $\sum l_i^2 = h$.</div>
+        <div class="ln">2. A physical integral cannot change when the molecule is moved by a symmetry operation. If the integrand changes sign under any operation, the integral equals minus itself, so it is $0$.</div>
+        <div class="ln">3. IR needs a mode that behaves like $x$, $y$ or $z$ (odd under $i$, so $u$). Raman needs one that behaves like a quadratic (even under $i$, so $g$). No mode can be both $g$ and $u$, so each is active in one spectrum only.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which offers $S_n^k$ equivalents, point-group lookups and the reduction of reducible representations.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 2.01 complete</h2>
+    <p>You can now name symmetry operations, multiply and simplify them, assign point groups, count classes and irreps, reduce reducible representations, form direct products, and decide which vibrations and transitions are allowed. To consolidate:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> redo the questions of steps 13 and 14 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['spec-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

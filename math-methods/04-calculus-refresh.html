@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Calculus from scratch · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Calculus from scratch</h1>
+  <p class="meta">Module 0 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why calculus?">
+    <h2>Why calculus exists</h2>
+    <p>Algebra handles things that stay constant: a car moving at a steady $60\text{ km/h}$, or a rectangle with flat sides. Real chemistry and physics are about things that <b>change continuously</b>—a reaction slowing down as reactants are used up, or a wavefunction curving in space.</p>
+    <div class="idea">Calculus has two halves: <b>differentiation</b> measures how fast something is changing at one instant (the slope), and <b>integration</b> adds up infinitely many tiny pieces (the area under a curve).</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Derivatives &amp; the power rule">
+    <h2>Step 2 · What a derivative is &amp; the power rule</h2>
+    <div class="idea">The derivative $\frac{df}{dx}$ (or $f'(x)$) is the slope of the graph of $f(x)$ at $x$; for any power $x^n$, bring the power down in front and subtract $1$ from the exponent: $\frac{d}{dx}(x^n) = n x^{n-1}$.</div>
+    <p>Two quick consequences: the derivative of a constant $c$ is $0$ (a flat line has zero slope), and constants in front just come along for the ride: $\frac{d}{dx}(c\,f(x)) = c\,\frac{df}{dx}$.</p>
+    <div class="example"><span class="tagline">Worked example: differentiate $f(x) = 3x^4 - 5x + 7$.</span>
+      <div class="walk">
+        <div class="ln">Differentiate $3x^4$: bring $4$ down and reduce exponent to $3$: $3 \cdot 4x^3 = 12x^3$.</div>
+        <div class="ln">Differentiate $-5x = -5x^1$: bring $1$ down and reduce exponent to $0$: $-5 \cdot 1x^0 = -5$.</div>
+        <div class="ln">Differentiate $+7$: a constant has slope $0$.</div>
+        <div class="ln">Put them together: $\frac{df}{dx} = 12x^3 - 5$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\frac{df}{dx}$ for $f(x) = 2x^3 + 4x^2 - 9$.
+      <div class="hint">Apply $\frac{d}{dx}(x^n) = n x^{n-1}$ to each term.</div>
+      <div class="walk">
+        <div class="ln">$\frac{d}{dx}(2x^3) = 2 \cdot 3x^2 = 6x^2$.</div>
+        <div class="ln">$\frac{d}{dx}(4x^2) = 4 \cdot 2x^1 = 8x$.</div>
+        <div class="ln">$\frac{d}{dx}(-9) = 0$, so $\frac{df}{dx} = 6x^2 + 8x$.</div>
+      </div>
+    </div>
+    <div class="remember">Power rule: $\frac{d}{dx}(x^n) = n x^{n-1}$; the derivative of any constant is $0$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Exponentials, logs &amp; trig">
+    <h2>Step 3 · Four essential derivatives</h2>
+    <div class="idea">Four functions appear everywhere in chemistry: $\frac{d}{dx}(e^x) = e^x$, $\frac{d}{dx}(\ln x) = \frac{1}{x}$, $\frac{d}{dx}(\sin x) = \cos x$, and $\frac{d}{dx}(\cos x) = -\sin x$.</div>
+    <div class="example"><span class="tagline">Worked example: differentiate $f(x) = 4e^x - 2\cos x$.</span>
+      <div class="walk">
+        <div class="ln">$\frac{d}{dx}(4e^x) = 4e^x$.</div>
+        <div class="ln">$\frac{d}{dx}(-2\cos x) = -2(-\sin x) = +2\sin x$.</div>
+        <div class="ln">Total: $f'(x) = 4e^x + 2\sin x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $g(x) = 3\ln x + 5\sin x$.
+      <div class="hint">Use $\frac{d}{dx}(\ln x) = \frac{1}{x}$ and $\frac{d}{dx}(\sin x) = \cos x$.</div>
+      <div class="walk">
+        <div class="ln">$g'(x) = \frac{3}{x} + 5\cos x$.</div>
+      </div>
+    </div>
+    <div class="remember">$(e^x)' = e^x$, $(\ln x)' = 1/x$, $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Product rule &amp; chain rule">
+    <h2>Step 4 · Product rule and chain rule</h2>
+    <div class="idea">To differentiate a product $u(x)v(x)$, use $(uv)' = u'v + uv'$; to differentiate a function inside a function $f(g(x))$, differentiate the outer function and multiply by the derivative of the inner function: $f'(g(x)) \cdot g'(x)$.</div>
+    <div class="example"><span class="tagline">Worked example: differentiate $\psi(x) = e^{-3x^2}$ (chain rule) and $x e^{-x}$ (product rule).</span>
+      <div class="walk">
+        <div class="ln">For $e^{-3x^2}$: outer is $e^{(\cdot)}$, inner is $-3x^2$ (whose derivative is $-6x$).</div>
+        <div class="ln">Multiply them: $\frac{d}{dx}(e^{-3x^2}) = e^{-3x^2} \cdot (-6x) = -6x\,e^{-3x^2}$.</div>
+        <div class="ln">For $x e^{-x}$: $u = x$ ($u' = 1$) and $v = e^{-x}$ ($v' = -e^{-x}$).</div>
+        <div class="ln">Product rule: $(1)e^{-x} + x(-e^{-x}) = (1 - x)e^{-x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\psi(x) = \sin(4x)$ using the chain rule.
+      <div class="hint">Outer function is $\sin(\cdot)$, inner function is $4x$.</div>
+      <div class="walk">
+        <div class="ln">Derivative of outer $\sin(4x)$ is $\cos(4x)$; derivative of inner $4x$ is $4$.</div>
+        <div class="ln">$\frac{d}{dx}\sin(4x) = 4\cos(4x)$.</div>
+      </div>
+    </div>
+    <div class="remember">Product rule: $(uv)' = u'v + uv'$; Chain rule: $[f(g(x))]' = f'(g(x))g'(x)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Integrals &amp; the power rule">
+    <h2>Step 5 · Integrals: running differentiation backwards</h2>
+    <div class="idea">An integral $\int f(x)\,dx$ asks "what function has derivative $f(x)$?"; for powers ($n \neq -1$), add $1$ to the exponent and divide by the new exponent: $\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$.</div>
+    <div class="example"><span class="tagline">Worked example: find $\int (6x^2 + 4)\,dx$.</span>
+      <div class="walk">
+        <div class="ln">For $6x^2$: raise power to $3$ and divide by $3$: $6 \cdot \frac{x^3}{3} = 2x^3$.</div>
+        <div class="ln">For $4 = 4x^0$: raise power to $1$ and divide by $1$: $4x$.</div>
+        <div class="ln">Add the constant of integration $C$: $2x^3 + 4x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\int (4x^3 - 2x)\,dx$.
+      <div class="hint">Add $1$ to each exponent and divide by the new exponent.</div>
+      <div class="walk">
+        <div class="ln">$\int 4x^3\,dx = 4\cdot\frac{x^4}{4} = x^4$.</div>
+        <div class="ln">$\int (-2x)\,dx = -2\cdot\frac{x^2}{2} = -x^2$.</div>
+        <div class="ln">Answer: $x^4 - x^2 + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Power rule for integrals ($n \neq -1$): $\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$; and $\int \frac{1}{x}\,dx = \ln|x| + C$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Definite integrals (area)">
+    <h2>Step 6 · Definite integrals: plugging in limits</h2>
+    <div class="idea">A definite integral $\int_a^b f(x)\,dx$ gives the exact area under $f(x)$ from $x = a$ to $x = b$: find an antiderivative $F(x)$, then compute $F(b) - F(a)$.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $\int_0^2 3x^2\,dx$.</span>
+      <div class="walk">
+        <div class="ln">An antiderivative of $3x^2$ is $F(x) = x^3$.</div>
+        <div class="ln">Evaluate at the top limit minus the bottom limit: $F(2) - F(0) = 2^3 - 0^3 = 8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\int_1^3 2x\,dx$.
+      <div class="hint">Antiderivative of $2x$ is $x^2$.</div>
+      <div class="walk">
+        <div class="ln">$F(x) = x^2$.</div>
+        <div class="ln">$F(3) - F(1) = 3^2 - 1^2 = 9 - 1 = 8$.</div>
+      </div>
+    </div>
+    <div class="remember">$\int_a^b f(x)\,dx = F(b) - F(a)$, where $F'(x) = f(x)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <div class="idea">Before using calculus in Quantum Chemistry, check these three ideas on paper:</div>
+    <ol>
+      <li>In one sentence, what is the geometric meaning of $\frac{df}{dx}$ versus $\int_a^b f(x)\,dx$?</li>
+      <li>Why do we add $+C$ to an indefinite integral, but not to a definite integral?</li>
+      <li>Differentiate $e^{-2x}$ and integrate $x^2$ from $0$ to $1$.</li>
+    </ol>
+  </section>
+</main>
+</div>
+</body>
+</html>

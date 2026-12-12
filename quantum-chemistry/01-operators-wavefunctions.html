@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Operators, observables &amp; wavefunctions · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qchem-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Operators, observables &amp; wavefunctions</h1>
+  <p class="meta">Module 1 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why a molecule is described by a function</h2>
+    <p>In classical mechanics you describe a molecule by listing the position and momentum of every atom. Quantum mechanics replaces that list by a single function $\psi$, the <b>wavefunction</b>.</p>
+    <p>You cannot read an energy or a momentum off $\psi$ by looking at it. You extract each property by <b>acting on $\psi$ with an operator</b>.</p>
+    <div class="idea">Every measurable quantity (energy, momentum, angular momentum) corresponds to a linear, Hermitian operator $\hat A$. The only values a measurement can return are the eigenvalues of $\hat A$.</div>
+    <p>CSIR asks about operators in almost every paper: Hermiticity, commutators, eigenvalues, expectation values and superpositions. The questions are short, and each one takes about one minute once the rules are automatic.</p>
+    <p>Every later lesson (box, oscillator, hydrogen atom, perturbation theory, group theory) uses the rules of this lesson.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Differentiate $f(x) = x\,e^{-ax^2}$ with respect to $x$. <br>
+      (2) State the integration-by-parts formula $\int u\,dv$. <br>
+      (3) Write the complex conjugate of $(2 + 3i)$ and of $e^{ikx}$. <br>
+      (4) Evaluate $\displaystyle\int_0^{L}\sin^2\!\left(\dfrac{\pi x}{L}\right)dx$. <br>
+      (5) Expand $\dfrac{d}{dx}\big(x\,f(x)\big)$.
+      <div class="walk">
+        <div class="ln">(1) By the product rule, $f' = e^{-ax^2} + x(-2ax)e^{-ax^2} = (1 - 2ax^2)e^{-ax^2}$.</div>
+        <div class="ln">(2) $\int u\,dv = uv - \int v\,du$.</div>
+        <div class="ln">(3) $(2+3i)^* = 2 - 3i$ and $(e^{ikx})^* = e^{-ikx}$ for real $k$ and $x$.</div>
+        <div class="ln">(4) Use $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$: the integral is $\tfrac12 L - 0 = L/2$.</div>
+        <div class="ln">(5) $\dfrac{d}{dx}(xf) = f + x\dfrac{df}{dx}$.</div>
+      </div>
+    </div>
+    <div class="remember">To find a commutator, always act on a test function $f(x)$ and use the product rule: $\dfrac{d}{dx}(xf) = f + x f'$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Observables become operators">
+    <h2>Step 3 · The dictionary: observable → operator</h2>
+    <div class="idea">To go from a classical quantity to its operator, keep $x$ as "multiply by $x$" and replace the momentum $p_x$ by $-i\hbar\,\dfrac{d}{dx}$.</div>
+    <div class="example"><span class="tagline">Worked example: write the Hamiltonian operator of a particle of mass $m$ in the one-dimensional potential $V(x) = \tfrac12 k x^2$.</span>
+      <div class="walk">
+        <div class="ln">Classically $E = \dfrac{p_x^2}{2m} + V(x)$.</div>
+        <div class="ln">Replace $p_x \to -i\hbar\dfrac{d}{dx}$. Then $\hat p_x^{\,2} = \left(-i\hbar\dfrac{d}{dx}\right)\left(-i\hbar\dfrac{d}{dx}\right) = (-i\hbar)^2\dfrac{d^2}{dx^2} = -\hbar^2\dfrac{d^2}{dx^2}$.</div>
+        <div class="ln">So $\hat T = \dfrac{\hat p_x^{\,2}}{2m} = -\dfrac{\hbar^2}{2m}\dfrac{d^2}{dx^2}$.</div>
+        <div class="ln">Therefore $\hat H = -\dfrac{\hbar^2}{2m}\dfrac{d^2}{dx^2} + \tfrac12 k x^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The operator for the $z$-component of orbital angular momentum is $\hat L_z = -i\hbar\dfrac{\partial}{\partial\varphi}$. Apply it to the function $\Phi(\varphi) = e^{3i\varphi}$ and state what you find.
+      <div class="hint">Differentiate $e^{3i\varphi}$ with respect to $\varphi$ and multiply by $-i\hbar$.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial}{\partial\varphi}e^{3i\varphi} = 3i\,e^{3i\varphi}$.</div>
+        <div class="ln">$\hat L_z\Phi = -i\hbar\,(3i)\,e^{3i\varphi} = (-i)(3i)\hbar\,e^{3i\varphi} = 3\hbar\,\Phi$, because $(-i)(i) = 1$.</div>
+        <div class="ln">So $\Phi$ is an eigenfunction of $\hat L_z$ with eigenvalue $3\hbar$ ($m_l = 3$).</div>
+      </div>
+    </div>
+    <div class="remember">$\hat x = x\cdot$, $\hat p_x = -i\hbar\dfrac{d}{dx}$, $\hat T = -\dfrac{\hbar^2}{2m}\dfrac{d^2}{dx^2}$, $\hat H = \hat T + \hat V$, and $\hat L_z = -i\hbar\dfrac{\partial}{\partial\varphi}$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Hermitian operators">
+    <h2>Step 4 · Linear and Hermitian operators</h2>
+    <div class="idea">An operator $\hat A$ is <b>Hermitian</b> if $\displaystyle\int\psi_1^*\,\hat A\psi_2\,d\tau = \int(\hat A\psi_1)^*\psi_2\,d\tau$ for all acceptable $\psi_1,\psi_2$. Hermitian operators have real eigenvalues, so they can represent measurements.</div>
+    <div class="example"><span class="tagline">Worked example: show that $\hat p_x = -i\hbar\dfrac{d}{dx}$ is Hermitian for functions that vanish at $\pm\infty$.</span>
+      <div class="walk">
+        <div class="ln">Start with $I = \displaystyle\int_{-\infty}^{\infty}\psi_1^*\left(-i\hbar\dfrac{d\psi_2}{dx}\right)dx$.</div>
+        <div class="ln">Integrate by parts, with $u = \psi_1^*$ and $dv = -i\hbar\,\psi_2'\,dx$: $I = \Big[-i\hbar\,\psi_1^*\psi_2\Big]_{-\infty}^{\infty} + i\hbar\displaystyle\int_{-\infty}^{\infty}\dfrac{d\psi_1^*}{dx}\psi_2\,dx$.</div>
+        <div class="ln">The boundary term is $0$ because $\psi_1,\psi_2\to 0$ at $\pm\infty$.</div>
+        <div class="ln">So $I = \displaystyle\int_{-\infty}^{\infty}\left(i\hbar\dfrac{d\psi_1^*}{dx}\right)\psi_2\,dx$.</div>
+        <div class="ln">Now $(\hat p_x\psi_1)^* = \left(-i\hbar\dfrac{d\psi_1}{dx}\right)^* = +i\hbar\dfrac{d\psi_1^*}{dx}$, so $I = \displaystyle\int(\hat p_x\psi_1)^*\psi_2\,dx$. Hence $\hat p_x$ is Hermitian.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Decide whether $\hat A = i\dfrac{d^2}{dx^2}$ is Hermitian, for functions that vanish at $\pm\infty$ together with their first derivatives.
+      <div class="hint">Integrate by parts twice. Then compare the factor $+i$ with the factor in $(\hat A\psi_1)^*$.</div>
+      <div class="walk">
+        <div class="ln">Two integrations by parts (all boundary terms vanish) give $\displaystyle\int\psi_1^*\left(i\psi_2''\right)dx = i\int\psi_1^{*\prime\prime}\psi_2\,dx$.</div>
+        <div class="ln">But $(\hat A\psi_1)^* = (i\psi_1'')^* = -i\,\psi_1^{*\prime\prime}$.</div>
+        <div class="ln">So $\langle\psi_1|\hat A\psi_2\rangle = -\langle\hat A\psi_1|\psi_2\rangle$. The operator is <b>anti-Hermitian</b>, not Hermitian.</div>
+      </div>
+    </div>
+    <div class="remember">Hermitian: $x$, $\hat p_x = -i\hbar\,d/dx$, $d^2/dx^2$, $\hat H$. Not Hermitian: $d/dx$ (anti-Hermitian), $i\,d^2/dx^2$, $i\hbar x$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Adjoints and building Hermitian operators">
+    <h2>Step 5 · The adjoint $\hat A^\dagger$ and how to build Hermitian operators</h2>
+    <div class="idea">The adjoint $\hat A^\dagger$ is defined by $\langle\psi_1|\hat A\psi_2\rangle = \langle\hat A^\dagger\psi_1|\psi_2\rangle$. Three rules: $(\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger$, $(c\hat A)^\dagger = c^*\hat A^\dagger$, and $\left(\dfrac{d}{dx}\right)^\dagger = -\dfrac{d}{dx}$.</div>
+    <div class="example"><span class="tagline">Worked example: for $\hat A = -\dfrac{d}{dx} + x$, find $\hat A^\dagger$ and decide whether $\hat A\hat A^\dagger$ is Hermitian. (CSIR June 2011.)</span>
+      <div class="walk">
+        <div class="ln">$\left(-\dfrac{d}{dx}\right)^\dagger = -\left(\dfrac{d}{dx}\right)^\dagger = +\dfrac{d}{dx}$, and $x^\dagger = x$.</div>
+        <div class="ln">Therefore $\hat A^\dagger = \dfrac{d}{dx} + x \neq \hat A$, so $\hat A$ is not Hermitian. It is also not anti-Hermitian, because $\hat A^\dagger \neq -\hat A$.</div>
+        <div class="ln">Now $(\hat A\hat A^\dagger)^\dagger = (\hat A^\dagger)^\dagger\hat A^\dagger = \hat A\hat A^\dagger$.</div>
+        <div class="ln">So $\hat A\hat A^\dagger$ is Hermitian. In the same way, $\hat A^\dagger\hat A$ is Hermitian.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      With $\hat A = -\dfrac{d}{dx} + x$ and a test function $f(x)$, find $\hat A\hat A^\dagger f$ and $\hat A^\dagger\hat A f$, and hence the commutator $[\hat A,\hat A^\dagger]$.
+      <div class="hint">$\hat A^\dagger f = f' + xf$. Apply $\hat A = -d/dx + x$ to this; then do the other order.</div>
+      <div class="walk">
+        <div class="ln">$\hat A\hat A^\dagger f = \left(-\dfrac{d}{dx} + x\right)(f' + xf) = -f'' - f - xf' + xf' + x^2 f = -f'' - f + x^2 f$.</div>
+        <div class="ln">$\hat A^\dagger\hat A f = \left(\dfrac{d}{dx} + x\right)(-f' + xf) = -f'' + f + xf' - xf' + x^2 f = -f'' + f + x^2 f$.</div>
+        <div class="ln">Subtract: $[\hat A,\hat A^\dagger]f = (-f - f)\ = -2f$, so $[\hat A,\hat A^\dagger] = -2$.</div>
+        <div class="ln">This is the algebra of the harmonic-oscillator ladder operators (lesson 03): $\hat A$ is proportional to a raising operator.</div>
+      </div>
+    </div>
+    <div class="remember">$(\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger$, so $\hat A\hat A^\dagger$ and $\hat A^\dagger\hat A$ are always Hermitian; $\hat A + \hat A^\dagger$ is Hermitian but $\hat A - \hat A^\dagger$ is not.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Eigenvalue equations">
+    <h2>Step 6 · Eigenfunctions and eigenvalues</h2>
+    <div class="idea">If $\hat A\psi = a\psi$ with $a$ a constant, then $\psi$ is an <b>eigenfunction</b> of $\hat A$ and $a$ is the <b>eigenvalue</b>. Measuring $A$ on this state gives $a$ with certainty.</div>
+    <div class="example"><span class="tagline">Worked example: is $\psi(x) = e^{-3x^2}$ an eigenfunction of $\hat A = \dfrac{d^2}{dx^2} - 36x^2$? If so, find the eigenvalue.</span>
+      <div class="walk">
+        <div class="ln">$\psi' = -6x\,e^{-3x^2}$.</div>
+        <div class="ln">$\psi'' = -6e^{-3x^2} + (-6x)(-6x)e^{-3x^2} = (36x^2 - 6)e^{-3x^2}$.</div>
+        <div class="ln">$\hat A\psi = (36x^2 - 6)e^{-3x^2} - 36x^2e^{-3x^2} = -6\,e^{-3x^2}$.</div>
+        <div class="ln">So $\hat A\psi = -6\psi$: yes, with eigenvalue $-6$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is $\psi(x) = \sin 4x$ an eigenfunction of $\hat T = -\dfrac{\hbar^2}{2m}\dfrac{d^2}{dx^2}$? Is it an eigenfunction of $\hat p_x$? Give the eigenvalue where it exists.
+      <div class="hint">Differentiate twice for $\hat T$; differentiate once for $\hat p_x$ and see what function you get.</div>
+      <div class="walk">
+        <div class="ln">$\psi'' = -16\sin 4x$, so $\hat T\psi = -\dfrac{\hbar^2}{2m}(-16)\sin 4x = \dfrac{8\hbar^2}{m}\psi$. Yes, with eigenvalue $\dfrac{8\hbar^2}{m}$.</div>
+        <div class="ln">$\hat p_x\psi = -i\hbar(4\cos 4x)$, which is $\cos 4x$ and not a multiple of $\sin 4x$. So $\sin 4x$ is <b>not</b> an eigenfunction of $\hat p_x$.</div>
+        <div class="ln">$\sin 4x$ is a mixture of $e^{4ix}$ and $e^{-4ix}$, with momenta $+4\hbar$ and $-4\hbar$.</div>
+      </div>
+    </div>
+    <div class="remember">$e^{ikx}$ is a common eigenfunction of $\hat p_x$ (eigenvalue $\hbar k$) and $\hat T$ (eigenvalue $\hbar^2k^2/2m$); $\sin kx$ is an eigenfunction of $\hat T$ only.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Commutators">
+    <h2>Step 7 · Commutators</h2>
+    <div class="idea">The commutator is $[\hat A,\hat B] = \hat A\hat B - \hat B\hat A$. The basic one is $[\hat x,\hat p_x] = i\hbar$.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $[\hat x,\hat p_x]$ by acting on a test function $f(x)$.</span>
+      <div class="walk">
+        <div class="ln">$\hat x\hat p_x f = x\left(-i\hbar f'\right) = -i\hbar\,xf'$.</div>
+        <div class="ln">$\hat p_x\hat x f = -i\hbar\dfrac{d}{dx}(xf) = -i\hbar(f + xf') = -i\hbar f - i\hbar\,xf'$.</div>
+        <div class="ln">Subtract: $[\hat x,\hat p_x]f = -i\hbar\,xf' - (-i\hbar f - i\hbar\,xf') = i\hbar f$.</div>
+        <div class="ln">Remove $f$: $[\hat x,\hat p_x] = i\hbar$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\left[\dfrac{d}{dx},\,x^2\right]$ by acting on a test function $f(x)$.
+      <div class="hint">Compute $\dfrac{d}{dx}(x^2 f) - x^2\dfrac{df}{dx}$.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac{d}{dx}(x^2f) = 2xf + x^2f'$.</div>
+        <div class="ln">Subtract $x^2f'$: the result is $2xf$.</div>
+        <div class="ln">Therefore $\left[\dfrac{d}{dx},x^2\right] = 2x$.</div>
+      </div>
+    </div>
+    <div class="remember">$[\hat x,\hat p_x] = i\hbar$, and $[\hat A,\hat B] = -[\hat B,\hat A]$. Two Hermitian operators have a commutator that is anti-Hermitian, so its eigenvalues are imaginary.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Commutator rules">
+    <h2>Step 8 · Commutator rules that save time</h2>
+    <div class="idea">The product rule for commutators is $[\hat A,\hat B\hat C] = [\hat A,\hat B]\hat C + \hat B[\hat A,\hat C]$. It lets you avoid test functions.</div>
+    <div class="example"><span class="tagline">Worked example: find $[\hat x,\hat p_x^{\,2}]$. (CSIR December 2011 and June 2021.)</span>
+      <div class="walk">
+        <div class="ln">$[\hat x,\hat p_x\hat p_x] = [\hat x,\hat p_x]\hat p_x + \hat p_x[\hat x,\hat p_x]$.</div>
+        <div class="ln">Substitute $[\hat x,\hat p_x] = i\hbar$: $= i\hbar\,\hat p_x + \hat p_x\,i\hbar = 2i\hbar\,\hat p_x$.</div>
+        <div class="ln">So $[\hat x,\hat p_x^{\,2}] = 2i\hbar\,\hat p_x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $[\hat H,\hat x]$ for $\hat H = \dfrac{\hat p_x^{\,2}}{2m} + V(x)$. (CSIR November 2020.)
+      <div class="hint">$V(x)$ commutes with $\hat x$. Use $[\hat p_x^{\,2},\hat x] = -[\hat x,\hat p_x^{\,2}]$.</div>
+      <div class="walk">
+        <div class="ln">$[V(x),\hat x] = 0$, so only the kinetic term survives.</div>
+        <div class="ln">$[\hat H,\hat x] = \dfrac{1}{2m}[\hat p_x^{\,2},\hat x] = -\dfrac{1}{2m}[\hat x,\hat p_x^{\,2}] = -\dfrac{1}{2m}(2i\hbar\,\hat p_x)$.</div>
+        <div class="ln">Therefore $[\hat H,\hat x] = -\dfrac{i\hbar}{m}\hat p_x$.</div>
+      </div>
+    </div>
+    <div class="remember">$[\hat x,\hat p_x^{\,2}] = 2i\hbar\,\hat p_x$; $[\hat H,\hat x] = -\dfrac{i\hbar}{m}\hat p_x$; $[\hat x,[\hat x,\hat p_x]] = 0$ (the inner commutator is a constant); $[\hat T,\hat p_x] = 0$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Normalisation and expectation values">
+    <h2>Step 9 · Normalisation and expectation values</h2>
+    <div class="idea">A state is <b>normalised</b> when $\int|\psi|^2d\tau = 1$. For a normalised state the average value of $A$ is $\langle A\rangle = \int\psi^*\hat A\psi\,d\tau$. If $\psi$ is not normalised, divide by $\int\psi^*\psi\,d\tau$.</div>
+    <div class="example"><span class="tagline">Worked example: normalise $\psi(x) = N e^{-ax^2}$ on $(-\infty,\infty)$ with $a>0$. Use $\displaystyle\int_{-\infty}^{\infty}e^{-2ax^2}dx = \sqrt{\dfrac{\pi}{2a}}$.</span>
+      <div class="walk">
+        <div class="ln">Require $|N|^2\displaystyle\int_{-\infty}^{\infty}e^{-2ax^2}dx = 1$.</div>
+        <div class="ln">So $|N|^2\sqrt{\dfrac{\pi}{2a}} = 1$.</div>
+        <div class="ln">Therefore $N = \left(\dfrac{2a}{\pi}\right)^{1/4}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Normalise $\psi(x) = N\sin\left(\dfrac{\pi x}{L}\right)$ on $0\le x\le L$, and find $\langle x\rangle$ in this state.
+      <div class="hint">For $\langle x\rangle$, note that $|\psi|^2$ is symmetric about $x = L/2$.</div>
+      <div class="walk">
+        <div class="ln">$|N|^2\displaystyle\int_0^L\sin^2\left(\dfrac{\pi x}{L}\right)dx = |N|^2\dfrac{L}{2} = 1$, so $N = \sqrt{2/L}$.</div>
+        <div class="ln">$|\psi|^2$ is symmetric about the midpoint, so the average position is the midpoint: $\langle x\rangle = L/2$.</div>
+      </div>
+    </div>
+    <div class="remember">$\langle A\rangle = \dfrac{\int\psi^*\hat A\psi\,d\tau}{\int\psi^*\psi\,d\tau}$. If $\psi = \hat A\phi$ and both are normalised, then $\hat A$ is unitary.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Superpositions and probabilities">
+    <h2>Step 10 · Superpositions: probabilities and average energy</h2>
+    <div class="idea">If $\Psi = c_1\psi_1 + c_2\psi_2$ with $\psi_1,\psi_2$ orthonormal energy eigenfunctions, then $P(E_i) = \dfrac{|c_i|^2}{|c_1|^2+|c_2|^2}$ and $\langle E\rangle = \sum_i P(E_i)E_i$.</div>
+    <div class="example"><span class="tagline">Worked example: $\Psi = \sqrt{\tfrac14}\,\psi_1 + \sqrt{\tfrac34}\,\psi_2$. Find the probability of measuring $E_1$ and the value of $\langle E\rangle$. (CSIR June 2013.)</span>
+      <div class="walk">
+        <div class="ln">The state is normalised: $\tfrac14 + \tfrac34 = 1$.</div>
+        <div class="ln">$P(E_1) = |c_1|^2 = \tfrac14$ and $P(E_2) = \tfrac34$.</div>
+        <div class="ln">$\langle E\rangle = \tfrac14E_1 + \tfrac34E_2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A particle is in the state $\phi = \psi_1 + 3\psi_2$ (not normalised), where $\hat H\psi_i = E_i\psi_i$. Find $\langle E\rangle$. (CSIR June 2021.)
+      <div class="hint">First find $\int\phi^*\phi\,d\tau$ using orthonormality.</div>
+      <div class="walk">
+        <div class="ln">$\int\phi^*\phi\,d\tau = 1^2 + 3^2 = 10$.</div>
+        <div class="ln">$\int\phi^*\hat H\phi\,d\tau = 1^2E_1 + 3^2E_2 = E_1 + 9E_2$.</div>
+        <div class="ln">$\langle E\rangle = \dfrac{E_1 + 9E_2}{10}$.</div>
+      </div>
+    </div>
+    <div class="remember">Probability of an outcome is $|c_i|^2$ divided by $\sum|c_j|^2$; a measurement can only give an eigenvalue, never the weighted average itself (unless the state is an eigenstate).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Constants of motion and uncertainty">
+    <h2>Step 11 · Constants of motion and the uncertainty principle</h2>
+    <div class="idea">A quantity $A$ is a <b>constant of motion</b> when $[\hat A,\hat H] = 0$. If $[\hat A,\hat B]\neq 0$, then $\Delta A\,\Delta B \ge \tfrac12\left|\langle[\hat A,\hat B]\rangle\right|$. For $x$ and $p_x$ this gives $\Delta x\,\Delta p_x\ge\hbar/2$.</div>
+    <div class="example"><span class="tagline">Worked example: $\hat A$ is Hermitian and does not commute with $\hat H$. If $\hat H\psi = E\psi$, show that $\langle\psi|[\hat A,\hat H]|\psi\rangle = 0$. (CSIR June 2016.)</span>
+      <div class="walk">
+        <div class="ln">$\langle\psi|\hat A\hat H|\psi\rangle = E\langle\psi|\hat A|\psi\rangle$, because $\hat H\psi = E\psi$.</div>
+        <div class="ln">$\langle\psi|\hat H\hat A|\psi\rangle = \langle\hat H\psi|\hat A\psi\rangle = E^*\langle\psi|\hat A|\psi\rangle = E\langle\psi|\hat A|\psi\rangle$, because $\hat H$ is Hermitian and $E$ is real.</div>
+        <div class="ln">Subtract: $\langle\psi|[\hat A,\hat H]|\psi\rangle = E\langle A\rangle - E\langle A\rangle = 0$.</div>
+        <div class="ln">So the average is zero in any eigenstate of $\hat H$ (a stationary state).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Now let $\psi_1$ be an eigenfunction of $\hat A$ with eigenvalue $a$ (not of $\hat H$). Show that $\langle\psi_1|[\hat A,\hat H]|\psi_1\rangle$ is also zero.
+      <div class="hint">Use the same idea, with $\hat A$ acting to the left on $\langle\psi_1|$.</div>
+      <div class="walk">
+        <div class="ln">$\langle\psi_1|\hat A\hat H\psi_1\rangle = \langle\hat A\psi_1|\hat H\psi_1\rangle = a\langle\psi_1|\hat H|\psi_1\rangle$.</div>
+        <div class="ln">$\langle\psi_1|\hat H\hat A\psi_1\rangle = a\langle\psi_1|\hat H|\psi_1\rangle$.</div>
+        <div class="ln">Their difference is $0$. So both averages in the CSIR question vanish.</div>
+      </div>
+    </div>
+    <div class="remember">In an eigenstate of $\hat H$ (or of $\hat A$), $\langle[\hat A,\hat H]\rangle = 0$. A constant of motion satisfies $[\hat H,\hat A] = 0$ (the hydrogen atom with spin–orbit coupling conserves $j$, not $l$ or $s$ separately).</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens: Hermiticity">
+    <h2>Step 12 · Exam lens I: Hermitian operators</h2>
+    <div class="idea">Hermiticity questions test three facts: $(d/dx)^\dagger = -d/dx$, products of Hermitian operators, and the factor $i$.</div>
+    <div class="try"><span class="tagline">✍️ December 2011 (2-mark), Q3</span>
+      Which of the following operators is <b>not</b> Hermitian? (a) $\dfrac{\hbar}{i}\dfrac{d}{dx}$ &nbsp; (b) $i\dfrac{d^2}{dx^2}$ &nbsp; (c) $\dfrac{d^2}{dx^2}$ &nbsp; (d) $x^2$
+      <div class="walk">
+        <div class="ln">(a) equals $-i\hbar\,d/dx = \hat p_x$, which is Hermitian.</div>
+        <div class="ln">(c) and (d) are real operators that are Hermitian by the integration-by-parts argument.</div>
+        <div class="ln">(b) is $i\times$ a Hermitian operator, so it is anti-Hermitian (step 4). The answer is <b>(b)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2012 (2-mark), Q9</span>
+      For an operator $\hat A$ and its adjoint $\hat A^\dagger$, the INCORRECT statement is: (a) $\hat A\hat A^\dagger$ is Hermitian &nbsp; (b) $\hat A\hat A^\dagger + \hat A^\dagger\hat A$ is Hermitian &nbsp; (c) $\hat A + \hat A^\dagger$ is Hermitian &nbsp; (d) $\hat A - \hat A^\dagger$ is Hermitian
+      <div class="walk">
+        <div class="ln">$(\hat A - \hat A^\dagger)^\dagger = \hat A^\dagger - \hat A = -(\hat A - \hat A^\dagger)$, so $\hat A - \hat A^\dagger$ is anti-Hermitian.</div>
+        <div class="ln">The incorrect statement is <b>(d)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2013 (2-mark), Q15 — the book's key looks wrong</span>
+      The Hermitian conjugate of $\dfrac{d}{dx}$, written $\left(\dfrac{d}{dx}\right)^\dagger$, equals: (a) $-\dfrac{d}{dx}$ &nbsp; (b) $\dfrac{d}{dx}$ &nbsp; (c) $i\dfrac{d}{dx}$ &nbsp; (d) $-i\dfrac{d}{dx}$
+      <div class="walk">
+        <div class="ln">By step 4, $\int\psi_1^*\psi_2'\,dx = -\int\psi_1^{*\prime}\psi_2\,dx$, so $\left(\dfrac{d}{dx}\right)^\dagger = -\dfrac{d}{dx}$: option <b>(a)</b>.</div>
+        <div class="ln">The printed answer key of the Badgujar book lists (c) for this question. A factor $i$ cannot appear in an adjoint of a real operator, so I believe the key is mistaken; check the question against the original paper if you can.</div>
+      </div>
+    </div>
+    <div class="remember">$\left(\dfrac{d}{dx}\right)^\dagger = -\dfrac{d}{dx}$, so $\dfrac{d}{dx}$ is anti-Hermitian, $i\dfrac{d}{dx}$ is Hermitian, and $i\dfrac{d^2}{dx^2}$ is not.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Exam lens: commutators">
+    <h2>Step 13 · Exam lens II: commutators and expectation values</h2>
+    <div class="idea">Reduce every commutator to $[\hat x,\hat p_x] = i\hbar$ using the product rule.</div>
+    <div class="try"><span class="tagline">✍️ June 2015 (2-mark), Q19</span>
+      The value of $[\hat x,[\hat x,\hat p_x]]$ is: (a) $i\hbar x$ &nbsp; (b) $-i\hbar$ &nbsp; (c) $i\hbar$ &nbsp; (d) $0$
+      <div class="walk">
+        <div class="ln">The inner commutator is the constant $i\hbar$.</div>
+        <div class="ln">A constant commutes with $\hat x$, so $[\hat x,i\hbar] = 0$: option <b>(d)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2014 (2-mark), Q20</span>
+      The commutator of the kinetic energy operator $\hat T_x$ with $\hat p_x$ in one dimension is: (a) $i\hbar$ &nbsp; (b) $i\hbar\,d/dx$ &nbsp; (c) $0$ &nbsp; (d) $i\hbar x$
+      <div class="walk">
+        <div class="ln">$\hat T_x = \hat p_x^{\,2}/2m$, and $\hat p_x$ commutes with any power of itself.</div>
+        <div class="ln">So $[\hat T_x,\hat p_x] = 0$: option <b>(c)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2021 (2-mark), Q48</span>
+      The commutator $[\hat x,\hat p_x^{\,2}]$ is equivalent to: (a) $-2i\hbar\hat p_x$ &nbsp; (b) $2i\hbar\hat p_x$ &nbsp; (c) $i\hbar\hat p_x$ &nbsp; (d) $i\hbar\hat p_x^{\,2}$
+      <div class="walk">
+        <div class="ln">Step 8 gives $2i\hbar\hat p_x$, which is option <b>(b)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">Quick exam values: $[\hat x,\hat p_x^{\,2}] = 2i\hbar\hat p_x$, $[\hat x,[\hat x,\hat p_x]] = 0$, $[\hat T,\hat p_x] = 0$, and $\dfrac{d}{dx}$, $\dfrac{d^2}{dx^2}$ share the eigenfunction $e^{ikx}$ (June 2017).</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 14 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Give the operator for $p_x^{\,2}$ in terms of $d^2/dx^2$. <br>
+      (2) State the eigenvalue of $\hat p_x$ for $\psi = e^{5ix}$. <br>
+      (3) Is $\hat A = x\dfrac{d}{dx}$ Hermitian? (Test it with $\hat A^\dagger = \left(\dfrac{d}{dx}\right)^\dagger x$.)
+      <div class="walk">
+        <div class="ln">(1) $\hat p_x^{\,2} = -\hbar^2\dfrac{d^2}{dx^2}$.</div>
+        <div class="ln">(2) $\hat p_x e^{5ix} = -i\hbar(5i)e^{5ix} = 5\hbar\,e^{5ix}$, so the eigenvalue is $5\hbar$.</div>
+        <div class="ln">(3) $\hat A^\dagger = \left(\dfrac{d}{dx}\right)^\dagger x = -\dfrac{d}{dx}x = -1 - x\dfrac{d}{dx} \neq \hat A$, so $\hat A$ is not Hermitian.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Find $[\hat x^2,\hat p_x]$. <br>
+      (5) $\Psi = \dfrac{1}{\sqrt5}\psi_1 + \dfrac{2}{\sqrt5}\psi_2$ with $E_1 = 2$ and $E_2 = 7$ (arbitrary units). Find $\langle E\rangle$. <br>
+      (6) $\psi(x) = Ne^{-x^2/2}$ is normalised on $(-\infty,\infty)$. Find $N$, given $\int_{-\infty}^{\infty}e^{-x^2}dx = \sqrt\pi$.
+      <div class="walk">
+        <div class="ln">(4) $[\hat x^2,\hat p_x] = [\hat x,\hat p_x]\hat x + \hat x[\hat x,\hat p_x] = 2i\hbar\,\hat x$.</div>
+        <div class="ln">(5) $P_1 = \tfrac15$ and $P_2 = \tfrac45$, so $\langle E\rangle = \tfrac15(2) + \tfrac45(7) = \tfrac{2 + 28}{5} = 6$.</div>
+        <div class="ln">(6) $N^2\sqrt\pi = 1$, so $N = \pi^{-1/4}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Prove that two Hermitian operators $\hat A,\hat B$ give a Hermitian product $\hat A\hat B$ only when they commute. <br>
+      (8) Prove that eigenfunctions of a Hermitian operator belonging to different eigenvalues are orthogonal.
+      <div class="hint">For (7) take the adjoint of $\hat A\hat B$. For (8) use $\langle\psi_1|\hat A\psi_2\rangle$ in two ways.</div>
+      <div class="walk">
+        <div class="ln">(7) $(\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger = \hat B\hat A$. This equals $\hat A\hat B$ only if $\hat A\hat B = \hat B\hat A$.</div>
+        <div class="ln">(8) Let $\hat A\psi_1 = a_1\psi_1$ and $\hat A\psi_2 = a_2\psi_2$ with $a_1\neq a_2$.</div>
+        <div class="ln">Then $\langle\psi_1|\hat A\psi_2\rangle = a_2\langle\psi_1|\psi_2\rangle$, and also $= \langle\hat A\psi_1|\psi_2\rangle = a_1^*\langle\psi_1|\psi_2\rangle = a_1\langle\psi_1|\psi_2\rangle$ (real eigenvalues).</div>
+        <div class="ln">Subtract: $(a_2 - a_1)\langle\psi_1|\psi_2\rangle = 0$. Since $a_2\neq a_1$, $\langle\psi_1|\psi_2\rangle = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 15 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why must an operator that represents a measurement be Hermitian?</li>
+      <li>What does $[\hat A,\hat B] = 0$ allow you to do, and what does $[\hat A,\hat B]\neq 0$ forbid?</li>
+      <li>A state is a mixture $c_1\psi_1 + c_2\psi_2$ of two energy eigenstates. Why can a single measurement never return $\langle E\rangle$?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Hermitian operators have real eigenvalues, and measured values are real numbers. Their eigenfunctions are orthogonal, so the probabilities $|c_i|^2$ add to 1.</div>
+        <div class="ln">2. If they commute, $A$ and $B$ can be sharp together (common eigenfunctions). If they do not, the uncertainty product has a lower bound $\tfrac12|\langle[\hat A,\hat B]\rangle|$.</div>
+        <div class="ln">3. A single measurement returns one eigenvalue, $E_1$ or $E_2$. The number $\langle E\rangle$ is the average over many identically prepared systems, and it is generally not an eigenvalue.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which offers commutator, eigenvalue and superposition problems.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.01 complete</h2>
+    <p>You can now translate observables into operators, test Hermiticity, evaluate commutators by the product rule, compute probabilities and expectation values for a superposition, and explain why $\langle[\hat A,\hat H]\rangle = 0$ in a stationary state. To consolidate:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> redo the three Exam-lens questions of step 12 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['qchem-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

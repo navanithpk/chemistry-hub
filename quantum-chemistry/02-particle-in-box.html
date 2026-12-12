@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Particle in a 1D &amp; 3D box · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qchem-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Particle in a 1D &amp; 3D box</h1>
+  <p class="meta">Module 1 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why carrots are orange</h2>
+    <p>$\beta$-Carotene absorbs blue light, so carrots look orange. Its long chain of alternating double bonds lets the $\pi$ electrons roam from one end of the molecule to the other, but not beyond the ends.</p>
+    <p>Treat such an electron as a particle moving freely along a line of length $L$, with walls at both ends. That model is the <b>particle in a box</b>.</p>
+    <div class="idea">Confinement forces quantisation. A particle in a 1D box of length $L$ has energies $E_n = \dfrac{n^2h^2}{8mL^2}$ with $n = 1, 2, 3, \dots$, and the lowest energy is not zero.</div>
+    <p>The same model explains why a longer conjugated chain absorbs at a longer wavelength, and it prepares you for the 3D box, degeneracy, the hydrogen atom and the Fermi gas of electrons in a metal.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Solve $\dfrac{d^2\psi}{dx^2} = -k^2\psi$. <br>
+      (2) For which values of $\theta$ does $\sin\theta = 0$? <br>
+      (3) Evaluate $\displaystyle\int_0^L\sin^2\!\left(\dfrac{\pi x}{L}\right)dx$. <br>
+      (4) Write $\sin^2\theta$ in terms of $\cos 2\theta$. <br>
+      (5) What is the condition for a function to be normalised?
+      <div class="walk">
+        <div class="ln">(1) $\psi = A\sin kx + B\cos kx$.</div>
+        <div class="ln">(2) $\theta = 0, \pm\pi, \pm2\pi, \dots$, that is $\theta = n\pi$ with $n$ an integer.</div>
+        <div class="ln">(3) $L/2$ (as in lesson 01).</div>
+        <div class="ln">(4) $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$.</div>
+        <div class="ln">(5) $\int|\psi|^2d\tau = 1$.</div>
+      </div>
+    </div>
+    <div class="remember">The equation $\psi'' = -k^2\psi$ has the general solution $\psi = A\sin kx + B\cos kx$, and $\sin\theta = 0$ when $\theta = n\pi$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Solving the box">
+    <h2>Step 3 · Solving the 1D box from the boundary conditions</h2>
+    <div class="idea">Inside the box $V = 0$. The wavefunction must be zero at both walls, and that single requirement quantises the energy.</div>
+    <div class="example"><span class="tagline">Worked example: derive $\psi_n(x)$ and $E_n$ for a particle of mass $m$ in a box $0\le x\le L$ with infinite walls.</span>
+      <div class="walk">
+        <div class="ln">Inside the box the equation is $-\dfrac{\hbar^2}{2m}\psi'' = E\psi$, that is $\psi'' = -k^2\psi$ with $k^2 = \dfrac{2mE}{\hbar^2}$.</div>
+        <div class="ln">The general solution is $\psi = A\sin kx + B\cos kx$.</div>
+        <div class="ln">At $x = 0$: $\psi(0) = B = 0$. So $\psi = A\sin kx$.</div>
+        <div class="ln">At $x = L$: $A\sin kL = 0$. Since $A\neq0$, $kL = n\pi$, so $k = \dfrac{n\pi}{L}$ with $n = 1, 2, 3, \dots$ ($n = 0$ would give $\psi\equiv0$).</div>
+        <div class="ln">Energy: $E_n = \dfrac{\hbar^2k^2}{2m} = \dfrac{\hbar^2n^2\pi^2}{2mL^2} = \dfrac{n^2h^2}{8mL^2}$, using $\hbar = h/2\pi$.</div>
+        <div class="ln">Normalise: $A^2\displaystyle\int_0^L\sin^2\dfrac{n\pi x}{L}dx = A^2\dfrac{L}{2} = 1$, so $A = \sqrt{2/L}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The walls of a box are at $x = -a$ and $x = +a$ (length $2a$). Find the allowed energies $E_n$ in terms of $a$, and the energy difference $E_3 - E_2$.
+      <div class="hint">The length is $L = 2a$. Substitute into $E_n = n^2h^2/8mL^2$.</div>
+      <div class="walk">
+        <div class="ln">$L^2 = 4a^2$, so $E_n = \dfrac{n^2h^2}{8m\cdot4a^2} = \dfrac{n^2h^2}{32ma^2}$.</div>
+        <div class="ln">$E_3 - E_2 = \dfrac{(9 - 4)h^2}{32ma^2} = \dfrac{5h^2}{32ma^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">1D box: $\psi_n = \sqrt{\dfrac{2}{L}}\sin\dfrac{n\pi x}{L}$, $E_n = \dfrac{n^2h^2}{8mL^2}$, $n = 1,2,3,\dots$; $n = 0$ is forbidden because then $\psi = 0$ everywhere.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Nodes, spacing and scaling">
+    <h2>Step 4 · Nodes, level spacing and how $E$ scales</h2>
+    <div class="idea">The level $n$ has $n - 1$ internal nodes. The energy grows as $n^2$, so the gaps grow with $n$; the energy falls as $1/L^2$ and as $1/m$.</div>
+    <div class="example"><span class="tagline">Worked example: in a box the gap $E_2 - E_1$ is $6$ units. Find $E_3 - E_2$. (CSIR June 2013.)</span>
+      <div class="walk">
+        <div class="ln">$E_n = n^2E_1$, so $E_2 - E_1 = (4 - 1)E_1 = 3E_1$.</div>
+        <div class="ln">Set $3E_1 = 6$, which gives $E_1 = 2$ units.</div>
+        <div class="ln">$E_3 - E_2 = (9 - 4)E_1 = 5E_1 = 5\times2 = 10$ units.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A particle in a box of length $2L$ is in the level $n = 8$. Express its energy in terms of $h$, $m$ and $L$. (CSIR June 2019.)
+      <div class="hint">Replace the length in the formula by $2L$, so $(2L)^2 = 4L^2$.</div>
+      <div class="walk">
+        <div class="ln">$E_8 = \dfrac{8^2h^2}{8m(2L)^2} = \dfrac{64h^2}{32mL^2}$.</div>
+        <div class="ln">$\dfrac{64}{32} = 2$, so $E_8 = \dfrac{2h^2}{mL^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$E_n = n^2E_1$; the gap $E_{n+1} - E_n = (2n+1)E_1$; doubling $L$ divides every energy by 4.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Probabilities and averages">
+    <h2>Step 5 · Probabilities and expectation values in the box</h2>
+    <div class="idea">The probability of finding the particle between $x_1$ and $x_2$ is $\int_{x_1}^{x_2}|\psi_n|^2dx$. For every state $\langle x\rangle = L/2$ and $\langle p_x\rangle = 0$, while $\langle p_x^2\rangle = \dfrac{n^2h^2}{4L^2}$.</div>
+    <div class="example"><span class="tagline">Worked example: find the probability of finding the particle between $L/4$ and $3L/4$ in the state $n = 1$. (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">$P = \dfrac{2}{L}\displaystyle\int_{L/4}^{3L/4}\sin^2\dfrac{\pi x}{L}dx = \dfrac1L\int_{L/4}^{3L/4}\left(1 - \cos\dfrac{2\pi x}{L}\right)dx$.</div>
+        <div class="ln">Integrate: $P = \dfrac1L\left[x - \dfrac{L}{2\pi}\sin\dfrac{2\pi x}{L}\right]_{L/4}^{3L/4}$.</div>
+        <div class="ln">The first part is $\dfrac1L\left(\dfrac{3L}{4} - \dfrac L4\right) = \dfrac12$.</div>
+        <div class="ln">The second part: $\sin\dfrac{3\pi}{2} = -1$ and $\sin\dfrac\pi2 = 1$, so $-\dfrac{1}{2\pi}\left[(-1) - (1)\right] = +\dfrac1\pi$.</div>
+        <div class="ln">$P = \dfrac12 + \dfrac1\pi \approx 0.818$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the probability of finding the particle between $L/4$ and $3L/4$ in the state $n = 2$.
+      <div class="hint">Now $|\psi_2|^2 = \dfrac2L\sin^2\dfrac{2\pi x}{L}$, so the cosine term is $\cos\dfrac{4\pi x}{L}$.</div>
+      <div class="walk">
+        <div class="ln">$P = \dfrac1L\displaystyle\int_{L/4}^{3L/4}\left(1 - \cos\dfrac{4\pi x}{L}\right)dx = \dfrac1L\left[x - \dfrac{L}{4\pi}\sin\dfrac{4\pi x}{L}\right]_{L/4}^{3L/4}$.</div>
+        <div class="ln">At $x = 3L/4$: $\sin3\pi = 0$. At $x = L/4$: $\sin\pi = 0$. So the sine terms vanish.</div>
+        <div class="ln">$P = \dfrac1L\cdot\dfrac L2 = \dfrac12$.</div>
+      </div>
+    </div>
+    <div class="remember">In a box: $\langle x\rangle = L/2$ for every $n$, $\langle p\rangle = 0$, $\langle p^2\rangle = 2mE_n = \dfrac{n^2h^2}{4L^2}$, and so $\Delta p = \dfrac{nh}{2L}$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Numbers: eV and nm">
+    <h2>Step 6 · Putting numbers in: electron energies in eV and wavelengths in nm</h2>
+    <div class="idea">For an electron, $\dfrac{h^2}{8m_e} = 0.376\ \text{eV nm}^2$. With $L$ in nm, $E_1 = \dfrac{0.376}{L^2}$ eV. To convert a transition energy to a wavelength use $\lambda\ (\text{nm}) = \dfrac{1240}{\Delta E\ (\text{eV})}$.</div>
+    <div class="example"><span class="tagline">Worked example: an electron is confined to a box of length $0.50$ nm. Find $E_1$, $E_2$, and the wavelength of the $n = 1\to2$ transition.</span>
+      <div class="walk">
+        <div class="ln">$L^2 = 0.50^2 = 0.25\ \text{nm}^2$.</div>
+        <div class="ln">$E_1 = \dfrac{0.376}{0.25} = 1.504$ eV.</div>
+        <div class="ln">$E_2 = 4E_1 = 6.016$ eV.</div>
+        <div class="ln">$\Delta E = E_2 - E_1 = 3E_1 = 4.512$ eV.</div>
+        <div class="ln">$\lambda = \dfrac{1240}{4.512} = 274.8$ nm (ultraviolet).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An electron is in a box of length $1.00$ nm. Find the wavelength of the $n = 1\to2$ transition.
+      <div class="hint">$E_1 = 0.376/L^2$, and the gap is $3E_1$.</div>
+      <div class="walk">
+        <div class="ln">$E_1 = \dfrac{0.376}{1.00} = 0.376$ eV.</div>
+        <div class="ln">$\Delta E = 3\times0.376 = 1.128$ eV.</div>
+        <div class="ln">$\lambda = \dfrac{1240}{1.128} = 1099$ nm, in the near infrared. A longer box gives a longer wavelength.</div>
+      </div>
+    </div>
+    <div class="remember">Electron in a box: $E_1 = \dfrac{0.376}{L^2}$ eV (with $L$ in nm), and $\lambda\ (\text{nm}) = 1240/\Delta E\ (\text{eV})$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Free-electron model for polyenes">
+    <h2>Step 7 · Free-electron model for conjugated polyenes</h2>
+    <div class="idea">A conjugated polyene with $N$ $\pi$-electrons ($N$ even) fills the levels $n = 1,\dots,N/2$ with two electrons each. So HOMO $= N/2$, LUMO $= N/2 + 1$, and $\Delta E = (N+1)\dfrac{h^2}{8mL^2} = (N+1)E_1$.</div>
+    <div class="example"><span class="tagline">Worked example: 1,3,5-hexatriene has $6$ $\pi$-electrons and an effective box length $L = 0.70$ nm. Find the HOMO→LUMO wavelength.</span>
+      <div class="walk">
+        <div class="ln">Six electrons fill $n = 1,2,3$, so HOMO $= 3$ and LUMO $= 4$.</div>
+        <div class="ln">$\Delta E = E_4 - E_3 = (16 - 9)E_1 = 7E_1$.</div>
+        <div class="ln">$E_1 = \dfrac{0.376}{0.70^2} = \dfrac{0.376}{0.49} = 0.767$ eV.</div>
+        <div class="ln">$\Delta E = 7\times0.767 = 5.37$ eV.</div>
+        <div class="ln">$\lambda = \dfrac{1240}{5.37} = 231$ nm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      1,3-Butadiene has $4$ $\pi$-electrons and an effective box length $L = 0.55$ nm. Find the HOMO→LUMO wavelength.
+      <div class="hint">Four electrons fill $n = 1, 2$. So $\Delta E = (N+1)E_1 = 5E_1$.</div>
+      <div class="walk">
+        <div class="ln">HOMO $= 2$ and LUMO $= 3$, so $\Delta E = (9 - 4)E_1 = 5E_1$.</div>
+        <div class="ln">$E_1 = \dfrac{0.376}{0.55^2} = \dfrac{0.376}{0.3025} = 1.243$ eV.</div>
+        <div class="ln">$\Delta E = 5\times1.243 = 6.215$ eV, and $\lambda = \dfrac{1240}{6.215} = 199.5$ nm.</div>
+      </div>
+    </div>
+    <div class="remember">Polyene with $N$ $\pi$-electrons: HOMO $= N/2$, LUMO $= N/2 + 1$, $\Delta E = (N+1)E_1$. A longer chain has larger $L$ and larger $N$, but $\Delta E\propto(N+1)/L^2$ still falls, so the absorption red-shifts.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="2D and rectangular boxes">
+    <h2>Step 8 · Two-dimensional and rectangular boxes</h2>
+    <div class="idea">For a rectangle with sides $L_x$ and $L_y$ the variables separate: $E = \dfrac{h^2}{8m}\left(\dfrac{n_x^2}{L_x^2} + \dfrac{n_y^2}{L_y^2}\right)$ with $n_x,n_y\ge1$. A square box gives degenerate pairs $(n_x,n_y)\leftrightarrow(n_y,n_x)$.</div>
+    <div class="example"><span class="tagline">Worked example: a particle moves in a rectangle with sides $2a$ and $a$. Find the energy and degeneracy of the first excited state. (CSIR June 2016.)</span>
+      <div class="walk">
+        <div class="ln">Use units $\dfrac{h^2}{8ma^2}$. Then $E = \dfrac{n_x^2}{4} + n_y^2$, since $L_x^2 = 4a^2$.</div>
+        <div class="ln">$(1,1)$: $\tfrac14 + 1 = \tfrac54$. This is the ground state.</div>
+        <div class="ln">$(2,1)$: $\tfrac44 + 1 = 2$. $(3,1)$: $\tfrac94 + 1 = \tfrac{13}4$. $(1,2)$: $\tfrac14 + 4 = \tfrac{17}4$.</div>
+        <div class="ln">The lowest of these above the ground state is $(2,1)$ with $E = 2\,\dfrac{h^2}{8ma^2}$, and no other pair gives $2$, so it is non-degenerate.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      List the first three distinct energy levels (in units $E_0 = \dfrac{h^2}{8mL^2}$) of a particle in a <b>square</b> box of side $L$, with their degeneracies.
+      <div class="hint">$E = (n_x^2 + n_y^2)E_0$. Try $(1,1)$, $(1,2)$, $(2,2)$, $(1,3)$.</div>
+      <div class="walk">
+        <div class="ln">$(1,1)$: $E = 2E_0$, degeneracy $1$.</div>
+        <div class="ln">$(1,2)$ and $(2,1)$: $E = 5E_0$, degeneracy $2$.</div>
+        <div class="ln">$(2,2)$: $E = 8E_0$, degeneracy $1$. (Next, $(1,3)$ and $(3,1)$ give $10E_0$ with degeneracy $2$.)</div>
+      </div>
+    </div>
+    <div class="remember">Square box: levels $2, 5, 8, 10, 13, \dots$ in units $E_0$, with degeneracies $1, 2, 1, 2, 2$. Stretching one side splits the degeneracy.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="3D box and degeneracy">
+    <h2>Step 9 · The cubic box and degeneracy</h2>
+    <div class="idea">For a cube of side $L$, $E = (n_x^2 + n_y^2 + n_z^2)E_0$ with $E_0 = \dfrac{h^2}{8mL^2}$ and $n_i\ge1$. Count the degeneracy by listing every ordered triple with the same sum of squares.</div>
+    <div class="example"><span class="tagline">Worked example: find the degeneracy of the level with $E = 14E_0$. (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">Find triples with $n_x^2 + n_y^2 + n_z^2 = 14$. Try $1 + 4 + 9 = 14$, so $\{1,2,3\}$.</div>
+        <div class="ln">Check for others: $14 - 1 = 13 = 4 + 9$ only; no triple with a repeated value (e.g. $4 + 4 + 6$) works.</div>
+        <div class="ln">The three different numbers can be ordered in $3! = 6$ ways.</div>
+        <div class="ln">So the degeneracy is $6$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the degeneracy of the level with $E = 27E_0$ in a cubic box. (CSIR December 2019.)
+      <div class="hint">Find all ways to write $27$ as a sum of three squares of positive integers: try $25 + 1 + 1$ and $9 + 9 + 9$.</div>
+      <div class="walk">
+        <div class="ln">$25 + 1 + 1 = 27$ gives $(5,1,1)$ with $3$ orderings.</div>
+        <div class="ln">$9 + 9 + 9 = 27$ gives $(3,3,3)$ with $1$ ordering.</div>
+        <div class="ln">No other triple works (e.g. $16 + 9 + 2$ and $16 + 4 + 7$ fail). The degeneracy is $3 + 1 = 4$.</div>
+      </div>
+    </div>
+    <div class="remember">Cubic box: ground state $(1,1,1) = 3E_0$ (non-degenerate), then $6E_0$ (degeneracy 3), $9E_0$ (3), $11E_0$ (3), $12E_0$ (1), $14E_0$ (6), and $27E_0$ (4). Degeneracy of $\{a,b,c\}$ is $6$ if all differ, $3$ if two are equal, $1$ if all are equal.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Gaps and filling electrons">
+    <h2>Step 10 · Gaps between levels and filling with electrons</h2>
+    <div class="idea">Spacing depends on dimension. Count levels, not states. To fill electrons, put two in each spatial level and count a degenerate level as several orbitals.</div>
+    <div class="example"><span class="tagline">Worked example: three non-interacting electrons are in a 2D square box. Find the ground-state energy in units $E_0 = h^2/8mL^2$. (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">The square-box levels are $2E_0$ (one orbital), then $5E_0$ (two orbitals).</div>
+        <div class="ln">Two electrons fill $(1,1)$: $2\times2E_0 = 4E_0$.</div>
+        <div class="ln">The third electron goes into $(2,1)$ or $(1,2)$: $+5E_0$.</div>
+        <div class="ln">Total: $4 + 5 = 9E_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Compare $\Delta_1$, $\Delta_2$, $\Delta_3$, the gaps between the first excited level and the ground level for a 1D box, a 2D square box and a 3D cubic box with the same side $L$. (CSIR June 2015.)
+      <div class="hint">1D: $E_n = n^2E_0$. 2D first excited $= 5E_0$, ground $= 2E_0$. 3D first excited $= 6E_0$, ground $= 3E_0$.</div>
+      <div class="walk">
+        <div class="ln">$\Delta_1 = (4 - 1)E_0 = 3E_0$.</div>
+        <div class="ln">$\Delta_2 = (5 - 2)E_0 = 3E_0$.</div>
+        <div class="ln">$\Delta_3 = (6 - 3)E_0 = 3E_0$.</div>
+        <div class="ln">All three are equal, so $\Delta_1 = \Delta_2 = \Delta_3$. The cause: raising one quantum number from $1$ to $2$ always adds $3E_0$.</div>
+      </div>
+    </div>
+    <div class="remember">First-excited minus ground gap is $3E_0$ in 1D, 2D and 3D. A level counts once per distinct energy: in 2D and 3D the first and second excited levels can be the same level.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens: the 1D box">
+    <h2>Step 11 · Exam lens I: one-dimensional box questions</h2>
+    <div class="idea">Write $E_n = n^2E_1$ first, then substitute the numbers.</div>
+    <div class="try"><span class="tagline">✍️ December 2011 (2-mark), Q4</span>
+      A particle is in a 1D box of length $2a$ ($V = \infty$ for $x<-a$ and $x>a$, $V = 0$ between). The energy difference between $n = 3$ and $n = 2$ is: (a) $\dfrac{5h^2}{8ma^2}$ &nbsp; (b) $\dfrac{9h^2}{8ma^2}$ &nbsp; (c) $\dfrac{9h^2}{32ma^2}$ &nbsp; (d) $\dfrac{5h^2}{32ma^2}$
+      <div class="walk">
+        <div class="ln">From step 3, $E_3 - E_2 = \dfrac{5h^2}{32ma^2}$: option <b>(d)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2017 (2-mark), Q33</span>
+      A particle is in its ground state in a 1D box on the interval $(0, 8)$. The probability of finding it between $4.0 - \delta/2$ and $4.0 + \delta/2$ ($\delta$ very small) is close to: (a) $\delta/4$ &nbsp; (b) $\delta/3$ &nbsp; (c) $\delta/2$ &nbsp; (d) $\delta$
+      <div class="hint">Treat $|\psi|^2$ as constant over the tiny interval; evaluate it at $x = 4$.</div>
+      <div class="walk">
+        <div class="ln">$L = 8$, so $|\psi_1(x)|^2 = \dfrac{2}{8}\sin^2\dfrac{\pi x}{8}$.</div>
+        <div class="ln">At $x = 4$: $\sin^2\dfrac\pi2 = 1$, so $|\psi_1|^2 = \dfrac14$.</div>
+        <div class="ln">$P\approx|\psi_1|^2\delta = \dfrac\delta4$: option <b>(a)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ December 2018 (4-mark), Q46</span>
+      The difference between the average positions $\langle x\rangle$ in the states $n = 1$ and $n = 2$ of a 1D box of length $L$ is: (a) $L/4$ &nbsp; (b) $L/2$ &nbsp; (c) $L/3$ &nbsp; (d) $0$
+      <div class="walk">
+        <div class="ln">For every $n$, $|\psi_n|^2$ is symmetric about $L/2$, so $\langle x\rangle = L/2$.</div>
+        <div class="ln">The difference is $L/2 - L/2 = 0$: option <b>(d)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">$\langle x\rangle = L/2$ for all $n$; $P\approx|\psi|^2\,\delta x$ for a narrow window; an energy difference $E_{n_2} - E_{n_1} = (n_2^2 - n_1^2)E_1$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens: 2D and 3D boxes">
+    <h2>Step 12 · Exam lens II: two- and three-dimensional boxes</h2>
+    <div class="idea">List the triples (or pairs), compute the sum of squares, and count orderings.</div>
+    <div class="try"><span class="tagline">✍️ December 2015 (2-mark), Q28</span>
+      The degeneracy of an excited state of a particle in a 3D cubic box, whose energy is three times the ground-state energy, is: (a) 3 &nbsp; (b) 2 &nbsp; (c) 1 &nbsp; (d) 4
+      <div class="walk">
+        <div class="ln">The ground state has $3E_0$, so the required energy is $9E_0$.</div>
+        <div class="ln">The triple $(2,2,1)$ gives $4 + 4 + 1 = 9$ with $3$ orderings. No other triple of positive integers sums to $9$.</div>
+        <div class="ln">The degeneracy is $3$: option <b>(a)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ November 2020 (2-mark), Q44</span>
+      The expectation value of $\hat p^2$ for a particle in a cubic box of side $\ell$ in the state $\psi_{n_x,n_y,n_z}$ with $(n_x,n_y,n_z) = (2,3,2)$ is: (a) $\dfrac{17h^2}{4\ell^2}$ &nbsp; (b) $\dfrac{7h^2}{4\ell^2}$ &nbsp; (c) $\dfrac{3h^2}{\ell^2}$ &nbsp; (d) $\dfrac{13h^2}{4\ell^2}$
+      <div class="hint">$\langle p^2\rangle = 2mE$, and $E = \dfrac{h^2}{8m\ell^2}(n_x^2 + n_y^2 + n_z^2)$.</div>
+      <div class="walk">
+        <div class="ln">$n_x^2 + n_y^2 + n_z^2 = 4 + 9 + 4 = 17$.</div>
+        <div class="ln">$\langle p^2\rangle = 2mE = 2m\cdot\dfrac{17h^2}{8m\ell^2} = \dfrac{17h^2}{4\ell^2}$: option <b>(a)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ December 2017 (4-mark), Q38</span>
+      The difference between the second and first excited-state energies ($\Delta E$) for a particle in a 1D box, a 2D square box and a 3D cubic box with the same side is such that: (a) all three equal &nbsp; (b) $\Delta E_{1D} > \Delta E_{2D} > \Delta E_{3D}$ &nbsp; (c) $\Delta E_{1D} > \Delta E_{2D} = \Delta E_{3D}$ &nbsp; (d) $\Delta E_{1D} < \Delta E_{2D} < \Delta E_{3D}$
+      <div class="hint">Write the lowest three <i>distinct</i> energies in each box.</div>
+      <div class="walk">
+        <div class="ln">1D: levels $1, 4, 9$, so $\Delta E = 5E_0$.</div>
+        <div class="ln">2D square: levels $2, 5, 5, 8$. The first excited level ($5$) is doubly degenerate, so the second excited <i>state</i> has the same energy, and $\Delta E = 0$.</div>
+        <div class="ln">3D cube: levels $3, 6, 6, 6, 9$, so the first and second excited states both have $6E_0$ and $\Delta E = 0$.</div>
+        <div class="ln">So $\Delta E_{1D} > \Delta E_{2D} = \Delta E_{3D}$: option <b>(c)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">If the first excited level is degenerate, the "second excited state" has the same energy and the gap between them is $0$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How many internal nodes does $\psi_5$ have in a 1D box? <br>
+      (2) By what factor does $E_1$ change if $L$ is doubled? <br>
+      (3) Give the energy $E_{2,1,1}$ of a cubic box in terms of $E_0 = h^2/8mL^2$.
+      <div class="walk">
+        <div class="ln">(1) $n - 1 = 4$ internal nodes.</div>
+        <div class="ln">(2) $E_1\propto1/L^2$, so it becomes $\tfrac14$ of its value.</div>
+        <div class="ln">(3) $E_{2,1,1} = (4 + 1 + 1)E_0 = 6E_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Find the degeneracy of the level with $E = 11E_0$ in a cubic box. <br>
+      (5) An electron is in a box of length $0.60$ nm. Find the energy of $n = 2$ in eV. (Take $h^2/8m_e = 0.376$ eV nm².) <br>
+      (6) A box of length $L$ is perturbed by shortening it to $0.9L$. By what percentage does $E_1$ change?
+      <div class="walk">
+        <div class="ln">(4) $9 + 1 + 1 = 11$ gives $(3,1,1)$ with $3$ orderings. No other triple works. Degeneracy $= 3$.</div>
+        <div class="ln">(5) $E_1 = \dfrac{0.376}{0.36} = 1.044$ eV, and $E_2 = 4E_1 = 4.18$ eV.</div>
+        <div class="ln">(6) $E_1\propto L^{-2}$, so the ratio is $\dfrac{1}{0.81} = 1.235$: an increase of about $23.5\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Show that the $\psi_n$ of a 1D box are orthogonal, by evaluating $\displaystyle\int_0^L\psi_1\psi_2\,dx$. <br>
+      (8) Show that $\langle p_x\rangle = 0$ in every state although $\langle p_x^2\rangle\neq 0$, and explain physically.
+      <div class="hint">For (7) use $\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]$. For (8) write $\psi_n$ as a sum of two travelling waves.</div>
+      <div class="walk">
+        <div class="ln">(7) $\dfrac2L\displaystyle\int_0^L\sin\dfrac{\pi x}{L}\sin\dfrac{2\pi x}{L}dx = \dfrac1L\int_0^L\left[\cos\dfrac{\pi x}{L} - \cos\dfrac{3\pi x}{L}\right]dx = \dfrac1L\left[\dfrac{L}{\pi}\sin\dfrac{\pi x}{L} - \dfrac{L}{3\pi}\sin\dfrac{3\pi x}{L}\right]_0^L = 0$.</div>
+        <div class="ln">(8) $\sin kx = \dfrac{1}{2i}(e^{ikx} - e^{-ikx})$ is an equal mixture of momentum $+\hbar k$ and $-\hbar k$, so the average momentum is $0$.</div>
+        <div class="ln">Each measurement gives $\pm\hbar k$, so $\langle p^2\rangle = \hbar^2k^2 = 2mE_n\neq0$. The particle bounces between the walls.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why is $n = 0$ not allowed, and what does that say about the lowest possible energy?</li>
+      <li>Why does lengthening a conjugated chain shift its absorption to longer wavelengths?</li>
+      <li>Why is the level $14E_0$ of a cubic box six-fold degenerate, but $27E_0$ four-fold?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. With $n = 0$ the wavefunction is zero everywhere, so there is no particle. The smallest energy is $E_1 = h^2/8mL^2 > 0$ (zero-point energy). A particle confined to a region of size $L$ must have momentum uncertainty of order $\hbar/L$, hence kinetic energy.</div>
+        <div class="ln">2. $\Delta E = (N+1)h^2/8mL^2$. Adding two carbons adds two electrons ($N$ grows linearly) but $L$ grows with the chain, and $L^2$ grows faster than $N+1$. So $\Delta E$ decreases and $\lambda$ increases.</div>
+        <div class="ln">3. For $14 = 1 + 4 + 9$ all three numbers differ, giving $3! = 6$ orderings. For $27$ there are two different triples, $(5,1,1)$ with $3$ orderings and $(3,3,3)$ with $1$, so $3 + 1 = 4$.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which offers box energies, probabilities, polyene transitions and degeneracy counts.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.02 complete</h2>
+    <p>You can now derive the box levels from the boundary conditions, compute probabilities and averages, convert box energies to eV and nm, apply the free-electron model to polyenes, and count degeneracies in 2D and 3D boxes. To consolidate:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> redo the three questions of step 12 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['qchem-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

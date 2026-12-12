@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Hydrogen atom &amp; atomic orbitals · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qchem-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Hydrogen atom &amp; atomic orbitals</h1>
+  <p class="meta">Module 1 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why every orbital label in chemistry comes from one equation</h2>
+    <p>The labels $1s$, $2p$, $3d$ and $4f$ that you use for every atom come from solving the Schrödinger equation for a single electron in the Coulomb field of a nucleus, $V(r) = -\dfrac{Ze^2}{4\pi\varepsilon_0r}$.</p>
+    <p>That equation is solved exactly. The solutions are labelled by three quantum numbers $n$, $l$, $m_l$, and they are the building blocks of the periodic table, of chemical bonding and of atomic spectra.</p>
+    <div class="idea">The hydrogenic wavefunction is $\psi_{nlm}(r,\theta,\varphi) = R_{nl}(r)\,Y_l^m(\theta,\varphi)$. The energy depends only on $n$, the shape on $l$, and the orientation on $m_l$.</div>
+    <p>CSIR asks about energies, degeneracy, nodes, identifying an orbital from its formula, and average radius, often in Part B and again in Part C.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Evaluate $\displaystyle\int_0^\infty r^3e^{-ar}dr$. <br>
+      (2) How many values of $m$ are there for a given $l$? <br>
+      (3) Give the value of the Bohr radius $a_0$ and the ionisation energy of hydrogen. <br>
+      (4) What is the volume element $d\tau$ in spherical polar coordinates? <br>
+      (5) How many values of $l$ are there for a given $n$?
+      <div class="walk">
+        <div class="ln">(1) $\displaystyle\int_0^\infty r^ne^{-ar}dr = \dfrac{n!}{a^{n+1}}$, so for $n = 3$ the value is $\dfrac{6}{a^4}$.</div>
+        <div class="ln">(2) $m = -l,\dots,+l$, which is $2l + 1$ values.</div>
+        <div class="ln">(3) $a_0 = 52.9$ pm and the ionisation energy is $13.6$ eV.</div>
+        <div class="ln">(4) $d\tau = r^2\sin\theta\,dr\,d\theta\,d\varphi$.</div>
+        <div class="ln">(5) $l = 0,1,\dots,n-1$, which is $n$ values.</div>
+      </div>
+    </div>
+    <div class="remember">$\displaystyle\int_0^\infty r^ne^{-ar}dr = \dfrac{n!}{a^{n+1}}$; $d\tau = r^2\sin\theta\,dr\,d\theta\,d\varphi$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Energies and degeneracy">
+    <h2>Step 3 · Energy levels, degeneracy and the virial theorem</h2>
+    <div class="idea">$E_n = -\dfrac{Z^2}{n^2}\times13.6$ eV $= -\dfrac{Z^2}{n^2}hcR_H$. The orbital degeneracy of level $n$ is $\sum_{l=0}^{n-1}(2l+1) = n^2$ (or $2n^2$ with spin). For a Coulomb potential $\langle V\rangle = 2E$ and $\langle T\rangle = -E$.</div>
+    <div class="example"><span class="tagline">Worked example: a one-electron ion has $Z = 5$ and an energy of about $-13.6$ eV. Find $n$ and the orbital degeneracy of this level. (CSIR December 2016.)</span>
+      <div class="walk">
+        <div class="ln">$E_n = -13.6\,\dfrac{Z^2}{n^2}$ eV. Setting this equal to $-13.6$ eV gives $\dfrac{Z^2}{n^2} = 1$.</div>
+        <div class="ln">So $n = Z = 5$.</div>
+        <div class="ln">Orbital degeneracy $= n^2 = 25$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the ground-state energy, the kinetic energy and the potential energy of He$^+$ ($Z = 2$), in eV. (CSIR June 2016.)
+      <div class="hint">$E_1 = -13.6Z^2$; then $\langle V\rangle = 2E$ and $\langle T\rangle = -E$.</div>
+      <div class="walk">
+        <div class="ln">$E_1 = -13.6\times4 = -54.4$ eV.</div>
+        <div class="ln">$\langle V\rangle = 2E_1 = -108.8$ eV.</div>
+        <div class="ln">$\langle T\rangle = -E_1 = +54.4$ eV. Check: $T + V = 54.4 - 108.8 = -54.4$ eV $= E_1$.</div>
+      </div>
+    </div>
+    <div class="remember">$E_n = -13.6\,Z^2/n^2$ eV; orbital degeneracy $n^2$; $\langle V\rangle = 2E$, $\langle T\rangle = -E$. Only one-electron species have $E_{2s} = E_{2p}$ (e.g. Li$^{2+}$, not Li).</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Spectral lines">
+    <h2>Step 4 · Spectral series and selection rule</h2>
+    <div class="idea">$\tilde\nu = R_HZ^2\left(\dfrac1{n_1^2} - \dfrac1{n_2^2}\right)$ with $R_H = 109\,678$ cm$^{-1}$. Lyman: $n_1 = 1$; Balmer: $n_1 = 2$; Paschen: $n_1 = 3$. An electric-dipole transition needs $\Delta l = \pm1$.</div>
+    <div class="example"><span class="tagline">Worked example: an He$^+$ line has nearly the same wavelength as H$_\alpha$ ($3\to2$ of hydrogen). Between which levels does it occur? (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">For hydrogen, $\tilde\nu\propto\dfrac1{2^2} - \dfrac1{3^2} = \dfrac{9 - 4}{36} = \dfrac5{36}$.</div>
+        <div class="ln">For He$^+$, $\tilde\nu\propto4\left(\dfrac1{n_1^2} - \dfrac1{n_2^2}\right)$. Set this equal to $\dfrac5{36}$: $\dfrac1{n_1^2} - \dfrac1{n_2^2} = \dfrac5{144}$.</div>
+        <div class="ln">Try $n_1 = 4$, $n_2 = 6$: $\dfrac1{16} - \dfrac1{36} = \dfrac{9 - 4}{144} = \dfrac5{144}$. ✓</div>
+        <div class="ln">So the transition is $6\to4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the wavenumber and wavelength of the first line of the Lyman series of hydrogen ($2\to1$). Take $R_H = 109\,678$ cm$^{-1}$.
+      <div class="hint">$\tilde\nu = R_H\left(1 - \tfrac14\right)$.</div>
+      <div class="walk">
+        <div class="ln">$\tilde\nu = 109\,678\times\tfrac34 = 82\,258$ cm$^{-1}$.</div>
+        <div class="ln">$\lambda = \dfrac1{\tilde\nu} = \dfrac{1}{82\,258}$ cm $= 1.2157\times10^{-5}$ cm $= 121.6$ nm (ultraviolet).</div>
+      </div>
+    </div>
+    <div class="remember">Lyman lines end on $n = 1$ and lie in the ultraviolet ($121.6$ nm first line); Balmer lines end on $n = 2$ and are visible. Electric-dipole transitions require $\Delta l = \pm1$, so $1s\leftarrow4s$ is forbidden but $1s\leftarrow4p$ is allowed.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Nodes and identifying orbitals">
+    <h2>Step 5 · Radial functions, nodes and identifying an orbital</h2>
+    <div class="idea">Radial nodes $= n - l - 1$, angular nodes $= l$, total nodes $= n - 1$. Near $r = 0$, $R_{nl}\propto r^l$. With $\rho = Zr/a_0$: $R_{10}\propto e^{-\rho}$, $R_{20}\propto(2 - \rho)e^{-\rho/2}$, $R_{21}\propto\rho e^{-\rho/2}$, $R_{31}\propto\rho(6 - \rho)e^{-\rho/3}$, $R_{32}\propto\rho^2e^{-\rho/3}$.</div>
+    <div class="example"><span class="tagline">Worked example: the radial part of a hydrogenic function is $r(\alpha - r)e^{-\beta r}$. Identify the orbital. (CSIR December 2015.)</span>
+      <div class="walk">
+        <div class="ln">The function vanishes at $r = \alpha$, which is one radial node, so $n - l - 1 = 1$.</div>
+        <div class="ln">Near $r = 0$ it behaves as $r^1$, so $l = 1$.</div>
+        <div class="ln">Then $n = 1 + l + 1 = 3$. The orbital is $3p$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An orbital has two radial nodes and two angular nodes. Identify it. (CSIR December 2013.)
+      <div class="hint">Angular nodes give $l$; then $n - l - 1 = 2$.</div>
+      <div class="walk">
+        <div class="ln">Two angular nodes means $l = 2$ (a $d$ orbital).</div>
+        <div class="ln">$n - l - 1 = 2$, so $n = 2 + 2 + 1 = 5$.</div>
+        <div class="ln">The orbital is $5d$.</div>
+      </div>
+    </div>
+    <div class="remember">Radial nodes $= n - l - 1$; angular nodes $= l$; total $n - 1$; $R_{nl}\sim r^l$ as $r\to0$. The $2s$ orbital has its node at $r = 2a_0/Z$, because $R_{20}\propto(2 - Zr/a_0)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Reading the quantum numbers">
+    <h2>Step 6 · Reading $(n, l, m)$ from a written wavefunction</h2>
+    <div class="idea">The radial part fixes $n$ and $l$ (powers of $r$ and the exponent $e^{-Zr/na_0}$). The angular part fixes $l$ and $m$: $\cos\theta\leftrightarrow p_z$ ($l=1$, $m=0$), $3\cos^2\theta - 1\leftrightarrow d_{z^2}$ ($l=2$, $m=0$).</div>
+    <div class="example"><span class="tagline">Worked example: $\psi\propto r^2e^{-r/3a_0}(3\cos^2\theta - 1)$. Find $n$, $l$ and $m$. (CSIR June 2019.)</span>
+      <div class="walk">
+        <div class="ln">The angular factor $3\cos^2\theta - 1$ is the $l = 2$, $m = 0$ harmonic, since it has no $\varphi$ dependence.</div>
+        <div class="ln">The exponent $e^{-r/na_0}$ with $n = 3$ gives $e^{-r/3a_0}$, matching the given function.</div>
+        <div class="ln">Check: $R_{32}\propto\rho^2e^{-\rho/3}$ has no radial node and $r^2$ at small $r$. ✓ So $(n,l,m) = (3,2,0)$, the $3d_{z^2}$ orbital.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The radial function of a hydrogen atom state is $(6r - r^2)e^{-r/3}$ (in atomic units). Find a possible angular part. (CSIR June 2017.)
+      <div class="hint">Find the radial node, then the power of $r$ at small $r$, then $l$.</div>
+      <div class="walk">
+        <div class="ln">The function is zero at $6 - r = 0$, i.e. $r = 6$: one radial node.</div>
+        <div class="ln">At small $r$ it goes as $r^1$, so $l = 1$.</div>
+        <div class="ln">$n - l - 1 = 1$ gives $n = 3$, and the exponent $e^{-r/3}$ agrees. So the orbital is $3p$.</div>
+        <div class="ln">A possible angular part is $\cos\theta$ ($p_z$), which is $l = 1$, $m = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">$\cos\theta\to p_z$ ($l=1$); $3\cos^2\theta - 1\to d_{z^2}$ ($l = 2$); $5\cos^3\theta - 3\cos\theta\to f_{z^3}$ ($l = 3$). The real orbitals $p_x,p_y$ are not $L_z$ eigenfunctions, but $p_z$ ($m = 0$) is.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Average and most probable radius">
+    <h2>Step 7 · Radial distribution: $r_{\text{mp}}$ and $\langle r\rangle$</h2>
+    <div class="idea">The probability of finding the electron between $r$ and $r + dr$ is $P(r)\,dr = r^2R_{nl}^2\,dr$. For the $1s$ orbital $r_{\text{mp}} = a_0/Z$ and $\langle r\rangle = \dfrac{3a_0}{2Z}$. In general $\langle r\rangle_{nl} = \dfrac{a_0}{2Z}\left[3n^2 - l(l+1)\right]$.</div>
+    <div class="example"><span class="tagline">Worked example: verify $\langle r\rangle = \tfrac32a_0$ for the hydrogen $1s$ orbital, $\psi_{1s} = \dfrac1{\sqrt{\pi a_0^3}}e^{-r/a_0}$. (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">$\langle r\rangle = \displaystyle\int_0^\infty r\cdot4\pi r^2|\psi|^2dr = \dfrac{4}{a_0^3}\int_0^\infty r^3e^{-2r/a_0}dr$.</div>
+        <div class="ln">Use $\displaystyle\int_0^\infty r^3e^{-ar}dr = \dfrac{6}{a^4}$ with $a = \dfrac2{a_0}$: the integral is $\dfrac{6a_0^4}{16}$.</div>
+        <div class="ln">$\langle r\rangle = \dfrac4{a_0^3}\cdot\dfrac{6a_0^4}{16} = \dfrac{24}{16}a_0 = 1.5\,a_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\langle r\rangle$ for the $1s$ electron of He$^+$, and for the $2p$ electron of hydrogen. (CSIR November 2020 for the first.)
+      <div class="hint">Use $\langle r\rangle = \dfrac{a_0}{2Z}[3n^2 - l(l+1)]$.</div>
+      <div class="walk">
+        <div class="ln">He$^+$ $1s$: $\langle r\rangle = \dfrac{a_0}{2\times2}[3 - 0] = \dfrac34a_0 = 0.75\,a_0$.</div>
+        <div class="ln">H $2p$: $n = 2$, $l = 1$, so $\langle r\rangle = \dfrac{a_0}{2}[12 - 2] = 5a_0$.</div>
+      </div>
+    </div>
+    <div class="remember">$1s$: $r_{\text{mp}} = a_0/Z$ and $\langle r\rangle = 1.5a_0/Z$. General: $\langle r\rangle = \dfrac{a_0}{2Z}[3n^2 - l(l+1)]$. The average radius is larger than the most probable radius because $P(r)$ has a long tail.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Shielding and Slater's rules">
+    <h2>Step 8 · Many-electron atoms: shielding and Slater's rules</h2>
+    <div class="idea">In an atom with several electrons each electron feels $Z^* = Z - S$, with $S$ the shielding. Slater's rules for $S$: electrons in the same group count $0.35$ each ($0.30$ for $1s$); for an $s$ or $p$ electron, those in the $(n-1)$ shell count $0.85$ and those deeper count $1.00$; for a $d$ or $f$ electron, all electrons in groups to the left count $1.00$.</div>
+    <div class="example"><span class="tagline">Worked example: find $Z^*$ for a $3d$ electron and for a $4s$ electron in iron ($Z = 26$, $1s^22s^22p^63s^23p^63d^64s^2$).</span>
+      <div class="walk">
+        <div class="ln">Groups: $(1s)(2s,2p)(3s,3p)(3d)(4s,4p)$.</div>
+        <div class="ln">$3d$ electron: other $3d$ electrons $5\times0.35 = 1.75$; all electrons to the left $(2 + 8 + 8) = 18$, each $1.00$, so $18$; the $4s$ electrons contribute $0$.</div>
+        <div class="ln">$S = 1.75 + 18 = 19.75$, so $Z^*(3d) = 26 - 19.75 = 6.25$.</div>
+        <div class="ln">$4s$ electron: other $4s$ electron $0.35$; the $n - 1 = 3$ shell has $2 + 6 + 6 = 14$ electrons, so $14\times0.85 = 11.9$; deeper shells have $2 + 8 = 10$ electrons, so $10\times1.00 = 10$.</div>
+        <div class="ln">$S = 0.35 + 11.9 + 10 = 22.25$, so $Z^*(4s) = 26 - 22.25 = 3.75$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $Z^*$ for a $2p$ electron in nitrogen ($1s^22s^22p^3$, $Z = 7$).
+      <div class="hint">$2s$ and $2p$ form one group: the other $4$ electrons in the group count $0.35$ each; the $1s$ electrons are in the $(n-1)$ shell.</div>
+      <div class="walk">
+        <div class="ln">Same group: $2s^2$ and two other $2p$ electrons $= 4$ electrons, so $4\times0.35 = 1.40$.</div>
+        <div class="ln">$1s^2$: $2\times0.85 = 1.70$.</div>
+        <div class="ln">$S = 1.40 + 1.70 = 3.10$, so $Z^* = 7 - 3.10 = 3.90$.</div>
+      </div>
+    </div>
+    <div class="remember">Slater: same group $0.35$; for $s,p$: $(n-1)$ shell $0.85$, deeper $1.00$; for $d,f$: everything to the left $1.00$. $Z^*$ rises across a period, so atoms shrink.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exam lens: orbitals">
+    <h2>Step 9 · Exam lens I: identifying orbitals and energies</h2>
+    <div class="idea">Work out $n$ and $l$ first, then count nodes or substitute into the energy formula.</div>
+    <div class="try"><span class="tagline">✍️ December 2013 (2-mark), Q18</span>
+      The energy of the $2s$ and $2p$ orbitals is the same for: (a) Li &nbsp; (b) Li$^{2+}$ &nbsp; (c) Be$^{2+}$ &nbsp; (d) H$^-$
+      <div class="walk">
+        <div class="ln">The energy is independent of $l$ only for a one-electron species.</div>
+        <div class="ln">Li$^{2+}$ has one electron. Be$^{2+}$ has two, and H$^-$ has two. Li has three.</div>
+        <div class="ln">The answer is <b>(b)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ December 2016 (2-mark), Q31 — I disagree with the book's key</span>
+      The transition that belongs to the Lyman series in the hydrogen spectrum is: (a) $1s\leftarrow4s$ &nbsp; (b) $1s\leftarrow4p$ &nbsp; (c) $2s\leftarrow4s$ &nbsp; (d) $2s\leftarrow4p$
+      <div class="walk">
+        <div class="ln">Lyman lines end at $n = 1$, so only (a) and (b) are possible.</div>
+        <div class="ln">An electric-dipole transition needs $\Delta l = \pm1$. $4s\to1s$ has $\Delta l = 0$, so it is not observed. $4p\to1s$ has $\Delta l = 1$, so it is.</div>
+        <div class="ln">By the selection rule I choose <b>(b)</b>. The Badgujar key lists (a). Both options end on $n = 1$, so the question may only be asking about the series; I mark this as unresolved.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2012 (2-mark), Q10 and November 2020 (4-mark), Q57</span>
+      (i) For a hydrogen-like atom the energy of the orbital with principal quantum number $n$ is proportional to: (a) $n^2Z^2$ (b) $-Z^2/n$ (c) $-Z/n$ (d) $-Z^2/n^2$. <br>
+      (ii) For an electron in the $1s$ orbital of He$^+$, $\langle r\rangle$ is: (a) $\tfrac32a_0$ (b) $\tfrac34a_0$ (c) $3a_0$ (d) $\tfrac12a_0$.
+      <div class="walk">
+        <div class="ln">(i) $E_n = -13.6Z^2/n^2$: option <b>(d)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) $\langle r\rangle = 1.5a_0/Z = 0.75a_0$: option <b>(b)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">One-electron species only: $E\propto-Z^2/n^2$ with no $l$ dependence. Lyman means final $n = 1$; the selection rule $\Delta l = \pm1$ decides which line is actually seen.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens: degeneracy and nodes">
+    <h2>Step 10 · Exam lens II: degeneracy and wavefunction identification</h2>
+    <div class="idea">Degeneracy is $n^2$ for orbitals; the quantum numbers are read from the functional form.</div>
+    <div class="try"><span class="tagline">✍️ December 2017 (2-mark), Q35</span>
+      The number of degenerate spatial orbitals of a hydrogen-like atom with $n = 6$ is: (a) 12 &nbsp; (b) 6 &nbsp; (c) 72 &nbsp; (d) 36
+      <div class="walk">
+        <div class="ln">Degeneracy $= n^2 = 36$: option <b>(d)</b>, in agreement with the book. The values $12$ and $72$ are traps ($2n$, $2n^2$ with spin).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2019 (4-mark), Q51</span>
+      An un-normalised hydrogen wavefunction is $r^2e^{-r/3}(3\cos^2\theta - 1)$ (atomic units). The quantum numbers $n$, $l$, $m$ are respectively: (a) 2, 2, 0 &nbsp; (b) 2, 1, 1 &nbsp; (c) 3, 2, 0 &nbsp; (d) 3, 1, 1
+      <div class="walk">
+        <div class="ln">$3\cos^2\theta - 1$ is $l = 2$, $m = 0$. The exponent $e^{-r/3}$ means $n = 3$.</div>
+        <div class="ln">The answer is $(3,2,0)$: option <b>(c)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ December 2011 (2-mark), Q5</span>
+      A hydrogen atom is placed in an electric field along the $y$-axis. The orbital that mixes most with the $1s$ orbital is: (a) $2s$ &nbsp; (b) $2p_x$ &nbsp; (c) $2p_y$ &nbsp; (d) $2p_z$
+      <div class="walk">
+        <div class="ln">The perturbation is $eEy$, which behaves like the function $y$, so it transforms like $p_y$.</div>
+        <div class="ln">A matrix element $\langle\psi|y|1s\rangle$ is non-zero only if $\psi$ has $p_y$ symmetry (odd in $y$, even in $x$ and $z$). The answer is <b>(c)</b>, in agreement with the book (this is the Stark effect, lesson 05).</div>
+      </div>
+    </div>
+    <div class="remember">Orbital degeneracy $n^2$ (not $2n$ or $2n^2$); an electric field along $y$ mixes $1s$ with $np_y$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How many radial nodes does $3s$ have? <br>
+      (2) How many nodes in total does $4f$ have? <br>
+      (3) What is the energy of the $n = 2$ level of hydrogen in eV?
+      <div class="walk">
+        <div class="ln">(1) $n - l - 1 = 3 - 0 - 1 = 2$.</div>
+        <div class="ln">(2) $n - 1 = 3$ (all of them angular, since $4 - 3 - 1 = 0$ radial).</div>
+        <div class="ln">(3) $E_2 = -13.6/4 = -3.4$ eV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Find the ionisation energy of Li$^{2+}$ from its ground state. <br>
+      (5) Find the wavelength of the Balmer H$_\alpha$ line ($3\to2$) with $R_H = 109\,678$ cm$^{-1}$. <br>
+      (6) Find $\langle r\rangle$ for the $3d$ orbital of hydrogen.
+      <div class="walk">
+        <div class="ln">(4) $E_1 = -13.6\times9 = -122.4$ eV, so the ionisation energy is $122.4$ eV.</div>
+        <div class="ln">(5) $\tilde\nu = 109\,678\times\tfrac5{36} = 15\,233$ cm$^{-1}$, so $\lambda = \dfrac1{15\,233}$ cm $= 656.5$ nm.</div>
+        <div class="ln">(6) $\langle r\rangle = \dfrac{a_0}2[3\times9 - 6] = \dfrac{21}{2}a_0 = 10.5\,a_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) For $1s$, find the radius $r_{\text{mp}}$ by maximising $P(r) = 4r^2e^{-2r/a_0}/a_0^3$. <br>
+      (8) For $2s$, $R_{20}\propto(2 - \rho)e^{-\rho/2}$. Show that the $2s$ orbital is orthogonal to $1s$ by checking $\int_0^\infty R_{10}R_{20}r^2dr = 0$ (take $Z = 1$, $a_0 = 1$).
+      <div class="hint">For (7) set $dP/dr = 0$. For (8) expand $r^2(2 - r)e^{-3r/2}$ and use $\int r^ne^{-ar} = n!/a^{n+1}$ with $a = \tfrac32$.</div>
+      <div class="walk">
+        <div class="ln">(7) $\dfrac{dP}{dr}\propto2re^{-2r/a_0} - \dfrac{2r^2}{a_0}e^{-2r/a_0} = 2re^{-2r/a_0}\left(1 - \dfrac r{a_0}\right) = 0$, so $r = a_0$.</div>
+        <div class="ln">(8) The integral is $2\displaystyle\int r^2e^{-3r/2}dr - \int r^3e^{-3r/2}dr = 2\cdot\dfrac{2}{(3/2)^3} - \dfrac{6}{(3/2)^4}$.</div>
+        <div class="ln">$(3/2)^3 = 27/8$ and $(3/2)^4 = 81/16$. So the first term is $\dfrac{4\cdot8}{27} = \dfrac{32}{27}$ and the second is $\dfrac{6\cdot16}{81} = \dfrac{32}{27}$.</div>
+        <div class="ln">The difference is $0$. ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why does the energy of a hydrogenic atom depend only on $n$, while in Li the $2s$ and $2p$ orbitals differ?</li>
+      <li>Why is $\langle r\rangle = 1.5a_0$ larger than $r_{\text{mp}} = a_0$ for the $1s$ orbital?</li>
+      <li>Why does a $3s$ orbital have two radial nodes but a $3d$ orbital has none?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. The pure $1/r$ potential has a hidden symmetry that makes all $l$ of one $n$ degenerate. In Li, the other electrons shield the nucleus, and a $2s$ electron penetrates closer to the nucleus (larger $Z^*$), so $2s$ lies lower than $2p$.</div>
+        <div class="ln">2. $P(r)$ rises from zero, peaks at $a_0$, then falls with a long tail at large $r$. The average is pulled outward by the tail.</div>
+        <div class="ln">3. Radial nodes $= n - l - 1$: for $3s$ this is $2$ and for $3d$ it is $0$. A higher $l$ forces the electron away from the nucleus through the centrifugal barrier, which uses up the "nodes" of the given $n$ as angular ones.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which offers nodes, energies, average radii and Slater-rule problems.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.04 complete</h2>
+    <p>You can now find hydrogenic energies and degeneracies, read $(n,l,m)$ from a wavefunction, count nodes, compute $\langle r\rangle$, identify spectral lines and estimate $Z^*$ with Slater's rules. To consolidate:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> redo the questions of step 9 and step 10 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['qchem-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

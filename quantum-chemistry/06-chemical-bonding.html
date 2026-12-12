@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Chemical bonding: MO, VB &amp; Hückel theory · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qchem-06" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Chemical bonding: MO, VB &amp; Hückel theory</h1>
+  <p class="meta">Module 1 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why oxygen is attracted to a magnet and nitrogen is not</h2>
+    <p>Liquid oxygen sticks to the poles of a strong magnet. Liquid nitrogen does not. Both are diatomic molecules with plenty of electrons, and a simple Lewis picture sees no difference.</p>
+    <p>Molecular orbital (MO) theory explains it: the last two electrons of O$_2$ occupy two separate $\pi^*$ orbitals with parallel spins.</p>
+    <div class="idea">Build molecular orbitals as linear combinations of atomic orbitals (LCAO). Add the orbitals in phase for a bonding MO, and out of phase for an antibonding MO.</div>
+    <p>This lesson covers the three pictures CSIR tests: <b>MO theory</b> (diatomics and the Hückel method for $\pi$ systems), <b>valence bond theory</b> (hybrid orbitals and spin functions), and the numbers that come out of them.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Solve $\begin{vmatrix}x &amp; 1\\ 1 &amp; x\end{vmatrix} = 0$. <br>
+      (2) Expand $\begin{vmatrix}x &amp; 1 &amp; 0\\ 1 &amp; x &amp; 1\\ 0 &amp; 1 &amp; x\end{vmatrix}$ and set it to zero. <br>
+      (3) Give $\cos\tfrac\pi4$ and $\cos\tfrac\pi3$. <br>
+      (4) Normalise the coefficient set $(1,\sqrt2,1)$. <br>
+      (5) How many valence electrons does O$_2$ have?
+      <div class="walk">
+        <div class="ln">(1) $x^2 - 1 = 0$, so $x = \pm1$.</div>
+        <div class="ln">(2) $x(x^2 - 1) - 1\cdot(x - 0) = x^3 - 2x = 0$, so $x = 0,\pm\sqrt2$.</div>
+        <div class="ln">(3) $\cos\tfrac\pi4 = \tfrac1{\sqrt2}$ and $\cos\tfrac\pi3 = \tfrac12$.</div>
+        <div class="ln">(4) The norm is $\sqrt{1 + 2 + 1} = 2$, so the coefficients are $\left(\tfrac12,\tfrac{1}{\sqrt2},\tfrac12\right)$.</div>
+        <div class="ln">(5) $6 + 6 = 12$.</div>
+      </div>
+    </div>
+    <div class="remember">A normalised coefficient set satisfies $\sum c_i^2 = 1$. For the allyl determinant, $x^3 - 2x = 0$ gives $x = 0,\pm\sqrt2$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="LCAO: the H₂⁺ ion">
+    <h2>Step 3 · LCAO for H$_2^+$: bonding and antibonding energies</h2>
+    <div class="idea">Take $\psi_\pm = N_\pm(\varphi_A\pm\varphi_B)$. With $\alpha = H_{AA}$ (Coulomb integral), $\beta = H_{AB}$ (resonance integral) and overlap $S = \langle\varphi_A|\varphi_B\rangle$, the energies are $E_\pm = \dfrac{\alpha\pm\beta}{1\pm S}$ and $N_\pm = \dfrac{1}{\sqrt{2(1\pm S)}}$. Both $\alpha$ and $\beta$ are negative.</div>
+    <div class="example"><span class="tagline">Worked example: for $\alpha = -10$ eV, $\beta = -3$ eV and $S = 0.2$, find $E_+$, $E_-$ and compare the stabilisation of the bonding orbital with the destabilisation of the antibonding orbital.</span>
+      <div class="walk">
+        <div class="ln">$E_+ = \dfrac{-10 - 3}{1 + 0.2} = \dfrac{-13}{1.2} = -10.83$ eV.</div>
+        <div class="ln">$E_- = \dfrac{-10 + 3}{1 - 0.2} = \dfrac{-7}{0.8} = -8.75$ eV.</div>
+        <div class="ln">Bonding lies $-10.83 - (-10) = 0.83$ eV below $\alpha$.</div>
+        <div class="ln">Antibonding lies $-8.75 - (-10) = 1.25$ eV above $\alpha$. The antibonding orbital is pushed up <b>more</b> than the bonding one is pushed down, because $S>0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the normalisation constant $N_+$ of the bonding orbital for $S = 0.25$, and the $(\varphi_A, \varphi_B)$ coefficients of $\psi_+$.
+      <div class="hint">Normalise: $N^2(1 + 1 + 2S) = 1$.</div>
+      <div class="walk">
+        <div class="ln">$N_+^2\left[\langle\varphi_A|\varphi_A\rangle + \langle\varphi_B|\varphi_B\rangle + 2S\right] = N_+^2(2 + 2S) = 1$.</div>
+        <div class="ln">$N_+ = \dfrac{1}{\sqrt{2(1.25)}} = \dfrac1{\sqrt{2.5}} = 0.632$.</div>
+        <div class="ln">So $\psi_+ = 0.632\,\varphi_A + 0.632\,\varphi_B$. The lowest-energy unnormalised function is simply $e^{-r_A/a_0} + e^{-r_B/a_0}$ (CSIR June 2019).</div>
+      </div>
+    </div>
+    <div class="remember">H$_2^+$: $\psi_\pm = \dfrac{\varphi_A\pm\varphi_B}{\sqrt{2(1\pm S)}}$, $E_\pm = \dfrac{\alpha\pm\beta}{1\pm S}$. The antibonding level is raised more than the bonding level is lowered.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="MO diagrams of diatomics">
+    <h2>Step 4 · Second-row diatomics: bond order and magnetism</h2>
+    <div class="idea">Fill the valence MOs in order, two electrons per orbital, using Hund's rule for degenerate pairs. For Li$_2$ to N$_2$: $\sigma_{2s}<\sigma^*_{2s}<\pi_{2p}<\sigma_{2p}<\pi^*_{2p}<\sigma^*_{2p}$. For O$_2$ and F$_2$, $\sigma_{2p}$ falls below $\pi_{2p}$. Bond order $= \tfrac12(n_b - n_a)$.</div>
+    <div class="example"><span class="tagline">Worked example: give the valence configuration, bond order and number of unpaired electrons of O$_2$, O$_2^+$ and O$_2^-$.</span>
+      <div class="walk">
+        <div class="ln">O$_2$ has $12$ valence electrons: $\sigma_{2s}^2\,\sigma_{2s}^{*2}\,\sigma_{2p}^2\,\pi_{2p}^4\,\pi_{2p}^{*2}$.</div>
+        <div class="ln">Bonding electrons $= 2 + 2 + 4 = 8$, antibonding $= 2 + 2 = 4$, so bond order $= \tfrac12(8 - 4) = 2$.</div>
+        <div class="ln">The two $\pi^*$ electrons sit in separate degenerate orbitals with parallel spins: $2$ unpaired electrons (paramagnetic).</div>
+        <div class="ln">O$_2^+$ ($11$ e$^-$) removes one $\pi^*$ electron: bond order $\tfrac12(8 - 3) = 2.5$, $1$ unpaired.</div>
+        <div class="ln">O$_2^-$ ($13$ e$^-$) adds one $\pi^*$ electron: bond order $\tfrac12(8 - 5) = 1.5$, $1$ unpaired.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Give the bond order and the number of unpaired electrons of B$_2$ and C$_2$. (Use the N$_2$ ordering.)
+      <div class="hint">B$_2$ has $6$ valence electrons and C$_2$ has $8$. The $\pi_{2p}$ pair lies below $\sigma_{2p}$.</div>
+      <div class="walk">
+        <div class="ln">B$_2$: $\sigma_{2s}^2\sigma_{2s}^{*2}\pi_{2p}^2$. The two $\pi$ electrons go into separate orbitals: bond order $\tfrac12(4 - 2) = 1$ and $2$ unpaired (paramagnetic).</div>
+        <div class="ln">C$_2$: $\sigma_{2s}^2\sigma_{2s}^{*2}\pi_{2p}^4$: bond order $\tfrac12(6 - 2) = 2$ and $0$ unpaired (diamagnetic), with two $\pi$ bonds and no $\sigma$ bond from $2p$.</div>
+      </div>
+    </div>
+    <div class="remember">Bond order $\tfrac12(n_b - n_a)$: B$_2$ = 1 (2 unpaired), C$_2$ = 2 (0), N$_2$ = 3 (0), O$_2$ = 2 (2), F$_2$ = 1 (0). Adding an electron to O$_2$ weakens the bond; removing one strengthens it.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Hybrid orbitals">
+    <h2>Step 5 · Hybrid orbitals: coefficients and bond angles</h2>
+    <div class="idea">A hybrid is a normalised linear combination of $s$ and $p$ orbitals. The sum of squares of its coefficients is $1$, and the squares of the $s$ and $p$ coefficients give the $s$-fraction $f$ and $p$-fraction $1-f$. Hybrids on the same atom are orthogonal. For two equivalent hybrids with $s$-fraction $f$ the angle between them satisfies $\cos\theta = -\dfrac{f}{1 - f}$.</div>
+    <div class="example"><span class="tagline">Worked example: write the $sp$ hybrids and the first $sp^2$ hybrid. Then find the angle for $f = \tfrac13$. (CSIR December 2015 and June 2018.)</span>
+      <div class="walk">
+        <div class="ln">$sp$: $f = \tfrac12$, so $\psi_\pm = \tfrac1{\sqrt2}(2s\pm2p_z)$. Check: $\tfrac12 + \tfrac12 = 1$. ✓</div>
+        <div class="ln">$sp^2$: $f = \tfrac13$, so the $p$ part is $\tfrac23$. The first hybrid is $\psi_1 = \tfrac1{\sqrt3}\,2s + \sqrt{\tfrac23}\,2p_x$. Check: $\tfrac13 + \tfrac23 = 1$. ✓</div>
+        <div class="ln">The other two are $\psi_{2,3} = \tfrac1{\sqrt3}2s - \tfrac1{\sqrt6}2p_x\pm\tfrac1{\sqrt2}2p_y$. Check: $\tfrac13 + \tfrac16 + \tfrac12 = 1$. ✓</div>
+        <div class="ln">Angle for $f = \tfrac13$: $\cos\theta = -\dfrac{1/3}{2/3} = -\dfrac12$, so $\theta = 120^\circ$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Is $\tfrac13\,2s + \tfrac13\,2p_x + \tfrac13\,2p_y$ a normalised hybrid? <br>
+      (b) Find the angle between two equivalent $sp^3$ hybrids ($f = \tfrac14$).
+      <div class="hint">(a) Sum the squares of the coefficients.</div>
+      <div class="walk">
+        <div class="ln">(a) $\left(\tfrac13\right)^2\times3 = \tfrac39 = \tfrac13\neq1$. It is not normalised.</div>
+        <div class="ln">(b) $\cos\theta = -\dfrac{1/4}{3/4} = -\dfrac13$, so $\theta = 109.47^\circ$.</div>
+      </div>
+    </div>
+    <div class="remember">Normalised hybrid: coefficients squared sum to $1$. $sp$: $(s\pm p)/\sqrt2$, $180^\circ$; $sp^2$: $s$-fraction $\tfrac13$, $120^\circ$; $sp^3$: $s$-fraction $\tfrac14$, $109.5^\circ$. Rule: $\cos\theta = -f/(1-f)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Valence bond and spin">
+    <h2>Step 6 · Valence bond theory and spin functions</h2>
+    <div class="idea">The total wavefunction of electrons must change sign when two electrons are exchanged. So a <b>symmetric</b> spatial part pairs with an <b>antisymmetric</b> spin part (the singlet), and an <b>antisymmetric</b> spatial part pairs with a <b>symmetric</b> spin part (the triplet).</div>
+    <div class="example"><span class="tagline">Worked example: write the Heitler–London ground state of H$_2$ and the three triplet spin functions.</span>
+      <div class="walk">
+        <div class="ln">Spatial part, symmetric: $\Psi_{\text{space}} = 1s_A(1)\,1s_B(2) + 1s_A(2)\,1s_B(1)$.</div>
+        <div class="ln">Spin part, antisymmetric: $\dfrac1{\sqrt2}[\alpha(1)\beta(2) - \beta(1)\alpha(2)]$. This is the singlet, $S = 0$.</div>
+        <div class="ln">Triplet spin functions, symmetric: $\alpha(1)\alpha(2)$ ($M_S = +1$), $\dfrac1{\sqrt2}[\alpha(1)\beta(2) + \beta(1)\alpha(2)]$ ($M_S = 0$), $\beta(1)\beta(2)$ ($M_S = -1$).</div>
+        <div class="ln">The triplet goes with an antisymmetric spatial part, e.g. $1s_A(1)1s_B(2) - 1s_A(2)1s_B(1)$, and is repulsive.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of these is a valid un-normalised wavefunction for the excited helium configuration $1s^12s^1$? (CSIR June 2018.) <br>
+      (a) $[1s(1)2s(2) - 2s(1)1s(2)]\,\beta(1)\beta(2)$ &nbsp; (b) $[1s(1)2s(2) + 2s(1)1s(2)]\,[\alpha(1)\beta(2) - \beta(1)\alpha(2)]$ &nbsp; (c) $[1s(1)2s(2) - 2s(1)1s(2)]\,[\alpha(1)\beta(2) + \beta(1)\alpha(2)]$ &nbsp; (d) $[1s(1)2s(2) + 2s(1)1s(2)]\,\alpha(1)\beta(2)$.
+      <div class="hint">For each, check: is the spatial part symmetric or antisymmetric? Is the spin part singlet or triplet? Do they pair correctly?</div>
+      <div class="walk">
+        <div class="ln">(a) antisymmetric space × $\beta\beta$ (triplet, symmetric): valid.</div>
+        <div class="ln">(b) symmetric space × singlet (antisymmetric): valid.</div>
+        <div class="ln">(c) antisymmetric space × triplet $M_S = 0$: valid.</div>
+        <div class="ln">(d) symmetric space × $\alpha(1)\beta(2)$. The spin function $\alpha(1)\beta(2)$ is neither symmetric nor antisymmetric, so the product has no definite exchange symmetry. It is <b>not</b> suitable: option (d).</div>
+      </div>
+    </div>
+    <div class="remember">Symmetric space ⇔ singlet; antisymmetric space ⇔ triplet. The $M_S = 0$ triplet is $\tfrac1{\sqrt2}(\alpha\beta + \beta\alpha)$, the singlet is $\tfrac1{\sqrt2}(\alpha\beta - \beta\alpha)$. The He ground state $1s^2$ is a singlet only.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Hückel: ethene and allyl">
+    <h2>Step 7 · Hückel theory: set-up, ethene and allyl</h2>
+    <div class="idea">Simple Hückel theory treats only the $\pi$ electrons. Assumptions: $H_{rr} = \alpha$ for every carbon, $H_{rs} = \beta$ for bonded neighbours and $0$ otherwise, and $S_{rs} = 0$ for $r\neq s$. With $x = \dfrac{\alpha - E}{\beta}$ the secular determinant has $x$ on the diagonal and $1$ for each bond. Then $E = \alpha - x\beta$.</div>
+    <div class="example"><span class="tagline">Worked example: find the Hückel energies of ethene and the allyl system. (CSIR June 2012.)</span>
+      <div class="walk">
+        <div class="ln">Ethene: $\begin{vmatrix}x &amp; 1\\ 1 &amp; x\end{vmatrix} = x^2 - 1 = 0$, so $x = \pm1$ and $E = \alpha\mp\beta$, i.e. $E = \alpha + \beta$ (bonding) and $\alpha - \beta$ (antibonding).</div>
+        <div class="ln">Allyl: $\begin{vmatrix}x &amp; 1 &amp; 0\\ 1 &amp; x &amp; 1\\ 0 &amp; 1 &amp; x\end{vmatrix} = x^3 - 2x = 0$, so $x = 0,\pm\sqrt2$.</div>
+        <div class="ln">The energies are $\alpha + \sqrt2\beta$, $\alpha$, and $\alpha - \sqrt2\beta$. Since $\beta<0$, $\alpha + \sqrt2\beta$ is the lowest.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The first $\pi\to\pi^*$ transition of the allyl radical, from $\psi_1$ to $\psi_2$, has energy $4.8$ eV. Use Hückel theory to find the energy of the transition $\psi_1\to\psi_3$. (CSIR December 2017.)
+      <div class="hint">Write both gaps in terms of $|\beta|$.</div>
+      <div class="walk">
+        <div class="ln">$E_1 = \alpha + \sqrt2\beta$, $E_2 = \alpha$, $E_3 = \alpha - \sqrt2\beta$.</div>
+        <div class="ln">$E_2 - E_1 = \sqrt2|\beta| = 4.8$ eV, and $E_3 - E_1 = 2\sqrt2|\beta|$.</div>
+        <div class="ln">So $E_3 - E_1 = 2\times4.8 = 9.6$ eV.</div>
+      </div>
+    </div>
+    <div class="remember">Ethene: $E = \alpha\pm\beta$. Allyl: $E = \alpha + \sqrt2\beta,\ \alpha,\ \alpha - \sqrt2\beta$. Simple Hückel depends only on connectivity, so it cannot tell cis- from trans-butadiene but does tell butadiene from cyclobutadiene.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Hückel: general chains and rings, DE">
+    <h2>Step 8 · Hückel energies for chains and rings, and delocalisation energy</h2>
+    <div class="idea">Linear chain of $N$ carbons: $E_k = \alpha + 2\beta\cos\dfrac{k\pi}{N+1}$, $k = 1,\dots,N$. Ring of $N$ carbons: $E_k = \alpha + 2\beta\cos\dfrac{2\pi k}{N}$, $k = 0,1,\dots,N-1$. The <b>delocalisation energy</b> is the total $\pi$ energy minus that of the same electrons in isolated double bonds ($2\beta$ per ethene unit).</div>
+    <div class="example"><span class="tagline">Worked example: find the Hückel levels of 1,3-butadiene and its delocalisation energy.</span>
+      <div class="walk">
+        <div class="ln">$N = 4$: $E_k = \alpha + 2\beta\cos\dfrac{k\pi}5$ for $k = 1,2,3,4$.</div>
+        <div class="ln">$2\cos36^\circ = 1.618$, $2\cos72^\circ = 0.618$, $2\cos108^\circ = -0.618$, $2\cos144^\circ = -1.618$.</div>
+        <div class="ln">Four $\pi$ electrons fill the lowest two levels: $E_\pi = 2(\alpha + 1.618\beta) + 2(\alpha + 0.618\beta) = 4\alpha + 4.472\beta$.</div>
+        <div class="ln">Two isolated ethenes give $4\alpha + 4\beta$. The difference is $0.472\beta$, so the delocalisation energy is $0.472|\beta|$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the Hückel levels of cyclobutadiene ($N = 4$ ring) and of benzene ($N = 6$ ring), and the delocalisation energy of each. (CSIR June 2011.)
+      <div class="hint">Use $x_k = 2\cos(2\pi k/N)$. Cyclobutadiene has $4$ electrons, benzene has $6$.</div>
+      <div class="walk">
+        <div class="ln">Cyclobutadiene: $2\cos0 = 2$, $2\cos\tfrac\pi2 = 0$, $2\cos\pi = -2$, $2\cos\tfrac{3\pi}2 = 0$. Levels $\alpha + 2\beta$, $\alpha$ (twice), $\alpha - 2\beta$.</div>
+        <div class="ln">Four electrons: $2(\alpha + 2\beta) + 2\alpha = 4\alpha + 4\beta$. Two ethenes: $4\alpha + 4\beta$. So the delocalisation energy is $0$.</div>
+        <div class="ln">Benzene: levels $\alpha + 2\beta$, $\alpha + \beta$ (twice), $\alpha - \beta$ (twice), $\alpha - 2\beta$. Six electrons: $2(2\beta) + 4(\beta) = 8\beta$, plus $6\alpha$.</div>
+        <div class="ln">Three ethenes: $6\alpha + 6\beta$. Delocalisation energy $= 8\beta - 6\beta = 2\beta$, so $2|\beta|$.</div>
+      </div>
+    </div>
+    <div class="remember">Butadiene: $\alpha\pm1.618\beta$, $\alpha\pm0.618\beta$, $DE = 0.472|\beta|$. Benzene: $\alpha + 2\beta,\ \alpha\pm\beta$ (twice), $\alpha - 2\beta$, $DE = 2|\beta|$. Cyclobutadiene: DE $= 0$ and two half-filled degenerate orbitals.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Charge, bond order, spin density">
+    <h2>Step 9 · Hückel coefficients: charge density, bond order and spin density</h2>
+    <div class="idea">If orbital $j$ holds $n_j$ electrons and has coefficients $c_{jr}$, then the $\pi$ charge on atom $r$ is $q_r = \sum_jn_jc_{jr}^2$, and the bond order between atoms $r$ and $s$ is $p_{rs} = \sum_jn_jc_{jr}c_{js}$. For a radical, the spin density on atom $r$ is $c_{r,\text{SOMO}}^2$. Allyl MOs: $\psi_1 = \left(\tfrac12,\tfrac1{\sqrt2},\tfrac12\right)$, $\psi_2 = \left(\tfrac1{\sqrt2},0,-\tfrac1{\sqrt2}\right)$, $\psi_3 = \left(\tfrac12,-\tfrac1{\sqrt2},\tfrac12\right)$.</div>
+    <div class="example"><span class="tagline">Worked example: find the $\pi$ charge on the central carbon of the allyl cation, and the spin densities in the allyl radical. (CSIR December 2014 and November 2020.)</span>
+      <div class="walk">
+        <div class="ln">Allyl cation has $2$ $\pi$ electrons, both in $\psi_1$.</div>
+        <div class="ln">$q_2 = 2\times\left(\tfrac1{\sqrt2}\right)^2 = 2\times\tfrac12 = 1$. (The terminal atoms each have $q = 2\times\tfrac14 = 0.5$, so they carry the positive charge.)</div>
+        <div class="ln">Allyl radical has $3$ electrons: $\psi_1^2\psi_2^1$. The unpaired electron is in $\psi_2$.</div>
+        <div class="ln">Spin densities: atoms $1$ and $3$: $\left(\tfrac1{\sqrt2}\right)^2 = \tfrac12$ each; atom $2$: $0^2 = 0$. The spin is on the terminal carbons.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In butadiene the occupied MOs are $\psi_1 = (0.372, 0.602, 0.602, 0.372)$ and $\psi_2 = (0.602, 0.372, -0.372, -0.602)$, each with two electrons. Find the bond orders $p_{12}$ and $p_{23}$. (A MO of this kind appears in CSIR December 2018: what is the energy of $\psi_2$?)
+      <div class="hint">$p_{rs} = 2(c_{1r}c_{1s} + c_{2r}c_{2s})$. $\psi_2$ has a node between atoms $2$ and $3$; its energy is $\alpha + 0.618\beta$.</div>
+      <div class="walk">
+        <div class="ln">$p_{12} = 2[(0.372)(0.602) + (0.602)(0.372)] = 2[0.2239 + 0.2239] = 0.896\approx0.89$ (the exact Hückel value is $0.894$).</div>
+        <div class="ln">$p_{23} = 2[(0.602)(0.602) + (0.372)(-0.372)] = 2[0.3624 - 0.1384] = 0.448\approx0.45$ (the exact value is $0.447$).</div>
+        <div class="ln">The central bond ($0.447$) is much weaker than the terminal bonds ($0.894$): that is why the central C–C bond of butadiene is longer than a double bond but shorter than a single bond.</div>
+        <div class="ln">The orbital $0.60\chi_1 + 0.37\chi_2 - 0.37\chi_3 - 0.60\chi_4$ is $\psi_2$ with energy $\alpha + 0.618\beta\approx\alpha + 0.62\beta$.</div>
+      </div>
+    </div>
+    <div class="remember">$q_r = \sum n_jc_{jr}^2$; $p_{rs} = \sum n_jc_{jr}c_{js}$; spin density $= c^2_{\text{SOMO}}$. Allyl cation: central $q = 1$. Allyl radical: spin on atoms $1$ and $3$ only. Butadiene: $p_{12} = 0.894$, $p_{23} = 0.447$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens: MO, VB and hybrids">
+    <h2>Step 10 · Exam lens I: hybrids, spin functions and LCAO</h2>
+    <div class="idea">Check normalisation first; then symmetry; then the energy formulas.</div>
+    <div class="try"><span class="tagline">✍️ December 2016 (4-mark), Q30</span>
+      One normalised $sp^2$ hybrid orbital is: <br>
+      (a) $\tfrac13\psi_{2s} + \tfrac13\psi_{2p_x} + \tfrac13\psi_{2p_y}$ &nbsp; (b) $\tfrac1{\sqrt3}\psi_{2s} + \tfrac2{\sqrt3}\psi_{2p_x} + \tfrac1{\sqrt6}\psi_{2p_y}$ &nbsp; (c) $\tfrac1{\sqrt3}\psi_{2s} + \tfrac1{\sqrt2}\psi_{2p_x} + \tfrac1{\sqrt6}\psi_{2p_y}$ &nbsp; (d) $\tfrac1{\sqrt3}\psi_{2s} + \tfrac1{2\sqrt3}\psi_{2p_x} + \tfrac1{\sqrt6}\psi_{2p_y}$
+      <div class="walk">
+        <div class="ln">Sum of squares: (a) $\tfrac13$; (b) $\tfrac13 + \tfrac43 + \tfrac16 = \tfrac{11}6$; (c) $\tfrac13 + \tfrac12 + \tfrac16 = 1$; (d) $\tfrac13 + \tfrac1{12} + \tfrac16 = \tfrac7{12}$.</div>
+        <div class="ln">Only (c) is normalised, and its $s$-fraction is $\tfrac13$ as required. The answer is <b>(c)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2012 (4-mark), Q4 and June 2019 (4-mark), Q49</span>
+      (i) For H$_2$ in the excited state $\sigma_g^1\sigma_u^1$ the spin part of the triplet state with $M_S = 0$ is proportional to: (a) $\alpha(1)\alpha(2)$ (b) $\alpha(1)\beta(2) - \beta(1)\alpha(2)$ (c) $\beta(1)\beta(2)$ (d) $\alpha(1)\beta(2) + \beta(1)\alpha(2)$. <br>
+      (ii) A satisfactory spin function for excited helium is: (a) $\tfrac1{\sqrt2}[\alpha(1)\beta(2) + \alpha(2)\beta(1)]$ (b) $\alpha(1)\beta(2)$ (c) $\tfrac1{\sqrt2}[\alpha(1)\alpha(2) + \beta(1)\beta(2)]$ (d) $\alpha(2)\beta(1)$.
+      <div class="walk">
+        <div class="ln">(i) The triplet $M_S = 0$ function is the symmetric combination $\alpha\beta + \beta\alpha$: option <b>(d)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) A good spin function must be symmetric or antisymmetric under exchange. Only (a) is: it is the triplet $M_S = 0$. Options (b) and (d) have no definite symmetry, and (c) is not an $S^2$ eigenfunction. The answer is <b>(a)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ June 2014 (4-mark), Q13</span>
+      If $\psi = 0.8\varphi_A + 0.4\varphi_B$ is a normalised molecular orbital built from normalised $\varphi_A$ and $\varphi_B$, the overlap between $\varphi_A$ and $\varphi_B$ is: (a) $0.11$ (b) $0.31$ (c) $0.51$ (d) $0.71$
+      <div class="walk">
+        <div class="ln">$0.64 + 0.16 + 2(0.32)S = 1$, so $0.64S = 0.2$ and $S = 0.3125$.</div>
+        <div class="ln">The answer is <b>(b)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">Check normalisation by summing squares (with the overlap cross-term $2c_Ac_BS$ if the functions overlap). The spin functions $\alpha\beta\pm\beta\alpha$ have definite exchange symmetry; $\alpha(1)\beta(2)$ alone does not.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens: Hückel">
+    <h2>Step 11 · Exam lens II: Hückel questions</h2>
+    <div class="idea">Write the determinant, solve for $x$, and use symmetry (node patterns) to match coefficients to levels.</div>
+    <div class="try"><span class="tagline">✍️ June 2019 (4-mark), Q50 and December 2019 (4-mark), Q53</span>
+      (i) The highest-energy $\pi$ MO of the allyl system is: (a) $\tfrac1{\sqrt2}\chi_1 + \tfrac12\chi_2 + \tfrac1{\sqrt2}\chi_3$ (b) $\tfrac1{\sqrt2}\chi_1 - \tfrac1{\sqrt2}\chi_3$ (c) $\tfrac12\chi_1 - \tfrac1{\sqrt2}\chi_2 + \tfrac12\chi_3$ (d) $\tfrac1{\sqrt2}\chi_1 - \tfrac12\chi_2 - \tfrac1{\sqrt2}\chi_3$. <br>
+      (ii) The benzene Hückel MO degenerate with $\tfrac12(\chi_2 + \chi_3 - \chi_5 - \chi_6)$ is: (a) $\tfrac1{\sqrt{12}}(2\chi_1 + \chi_2 - \chi_3 - 2\chi_4 - \chi_5 + \chi_6)$ (b) $\tfrac12(\chi_2 - \chi_3 + \chi_5 - \chi_6)$ (c) $\tfrac1{\sqrt{12}}(2\chi_1 - \chi_2 - \chi_3 + 2\chi_4 - \chi_5 - \chi_6)$ (d) $\tfrac1{\sqrt6}(\chi_1 - \chi_2 + \chi_3 - \chi_4 + \chi_5 - \chi_6)$.
+      <div class="walk">
+        <div class="ln">(i) The highest MO has the most nodes ($2$): signs $+,-,+$. Option (c) is $\left(\tfrac12,-\tfrac1{\sqrt2},\tfrac12\right)$ and is normalised ($\tfrac14 + \tfrac12 + \tfrac14 = 1$). The answer is <b>(c)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) Apply the ring adjacency rule to the given orbital $(0,1,1,0,-1,-1)$: atom $2$ receives $v_1 + v_3 = 1$, which is $1\times v_2$, so the eigenvalue is $x = +1$ and $E = \alpha + \beta$. The partner at the same energy is $\tfrac1{\sqrt{12}}(2,1,-1,-2,-1,1)$: atom $1$ receives $v_6 + v_2 = 2 = 1\times v_1$. That is option <b>(a)</b>, in agreement with the book. (Options (b) and (c) have $x = -1$, i.e. $\alpha - \beta$, and (d) alternates in sign, $\alpha - 2\beta$.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ December 2014 (4-mark), Q15 and June 2011 (2-mark), Q1</span>
+      (i) The $\pi$ electron charge on the central carbon of the allyl cation (CH$_2$CHCH$_2$)$^+$ is: (a) $\tfrac12$ (b) $\tfrac1{\sqrt2}$ (c) $1$ (d) $2$. <br>
+      (ii) The energy levels of cyclobutadiene are $\alpha + 2\beta$, $\alpha$, $\alpha$, $\alpha - 2\beta$. Its delocalisation energy is: (a) $0$ (b) $-4$ (c) $-8$ (d) $4\alpha$.
+      <div class="walk">
+        <div class="ln">(i) From step 9, $q_2 = 1$: option <b>(c)</b>, in agreement with the book.</div>
+        <div class="ln">(ii) From step 8, $4\alpha + 4\beta - (4\alpha + 4\beta) = 0$: option <b>(a)</b>, in agreement with the book.</div>
+      </div>
+    </div>
+    <div class="remember">Allyl highest MO: $\left(\tfrac12,-\tfrac1{\sqrt2},\tfrac12\right)$. Benzene $\alpha + \beta$ pair: $\tfrac1{\sqrt{12}}(2,1,-1,-2,-1,1)$ and $\tfrac12(0,1,1,0,-1,-1)$. The more nodes, the higher the energy.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Give the bond order of N$_2$. <br>
+      (2) State the Hückel energies of ethene. <br>
+      (3) How many nodes does the lowest $\pi$ MO of butadiene have between the atoms?
+      <div class="walk">
+        <div class="ln">(1) $3$.</div>
+        <div class="ln">(2) $\alpha + \beta$ and $\alpha - \beta$.</div>
+        <div class="ln">(3) $0$. The lowest MO has no node; $\psi_2$ has one, $\psi_3$ two, $\psi_4$ three.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Find the bond order and unpaired electrons of N$_2^+$ and of F$_2^-$. <br>
+      (5) Find the total $\pi$-energy of the allyl anion (4 electrons) in terms of $\alpha$ and $\beta$, and its delocalisation energy. <br>
+      (6) Find the angle between two equivalent hybrids with $s$-fraction $0.2$ ($sp^4$).
+      <div class="walk">
+        <div class="ln">(4) N$_2^+$ ($9$ e$^-$): $\sigma_{2s}^2\sigma_{2s}^{*2}\pi^4\sigma_{2p}^1$, so bond order $\tfrac12(7 - 2) = 2.5$ with $1$ unpaired. F$_2^-$ ($15$ e$^-$): bond order $\tfrac12(8 - 7) = 0.5$ with $1$ unpaired in $\sigma^*_{2p}$.</div>
+        <div class="ln">(5) $2(\alpha + \sqrt2\beta) + 2\alpha = 4\alpha + 2.828\beta$. Localised: ethene $2(\alpha + \beta)$ plus a lone pair at $2\alpha$: $4\alpha + 2\beta$. DE $= 0.828|\beta|$.</div>
+        <div class="ln">(6) $\cos\theta = -\dfrac{0.2}{0.8} = -0.25$, so $\theta = 104.5^\circ$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Derive $E_\pm = \dfrac{\alpha\pm\beta}{1\pm S}$ for H$_2^+$ from the secular determinant. <br>
+      (8) Prove that $\psi_1 = \tfrac12(\chi_1 + \sqrt2\chi_2 + \chi_3)$ and $\psi_3 = \tfrac12(\chi_1 - \sqrt2\chi_2 + \chi_3)$ are orthogonal.
+      <div class="hint">(7) Use $\begin{vmatrix}\alpha - E &amp; \beta - ES\\ \beta - ES &amp; \alpha - E\end{vmatrix} = 0$. (8) Take the dot product of the coefficient vectors.</div>
+      <div class="walk">
+        <div class="ln">(7) The determinant gives $(\alpha - E)^2 = (\beta - ES)^2$, so $\alpha - E = \pm(\beta - ES)$.</div>
+        <div class="ln">Upper sign: $\alpha - E = \beta - ES$, so $E(1 - S) = \alpha - \beta$ and $E = \dfrac{\alpha - \beta}{1 - S}$. Lower sign: $\alpha - E = -\beta + ES$, so $E(1 + S) = \alpha + \beta$ and $E = \dfrac{\alpha + \beta}{1 + S}$.</div>
+        <div class="ln">(8) $\tfrac14\left[1\cdot1 + \sqrt2\cdot(-\sqrt2) + 1\cdot1\right] = \tfrac14[1 - 2 + 1] = 0$. ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why is the antibonding orbital raised more than the bonding orbital is lowered?</li>
+      <li>Why is O$_2$ paramagnetic but N$_2$ is not?</li>
+      <li>Why does cyclobutadiene have no delocalisation energy, while benzene has $2|\beta|$?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. With overlap, $E_+ = \dfrac{\alpha + \beta}{1 + S}$ and $E_- = \dfrac{\alpha - \beta}{1 - S}$. The denominator $1 - S$ is smaller than $1 + S$, so the antibonding level moves up more.</div>
+        <div class="ln">2. The O$_2$ ground state has two electrons in the degenerate $\pi^*$ pair, one in each with parallel spins (Hund's rule), so it has two unpaired spins. N$_2$ has all electrons paired: bond order $3$, diamagnetic.</div>
+        <div class="ln">3. In cyclobutadiene the four electrons use $\alpha + 2\beta$ (two electrons) and the half-filled degenerate pair at $\alpha$, which has no bonding energy: the total equals that of two isolated double bonds. In benzene six electrons fill the three bonding levels, giving $8\beta$ against $6\beta$ for three isolated double bonds.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which offers bond order, Hückel energies and hybrid-angle problems.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.06 complete</h2>
+    <p>You can now write LCAO energies with overlap, fill a second-row MO diagram, check and construct hybrid orbitals, apply exchange symmetry to spin functions, and run a Hückel calculation to get energies, delocalisation energy, charge and bond order. To consolidate:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> redo the questions of steps 10 and 11 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['qchem-06'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

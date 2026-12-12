@@ -1,0 +1,46 @@
+// The lesson list. Sidebars, the home page and the Gym all read from here.
+// Aligned to Badgujar et al. (4th ed., 2024) topicwise CSIR-NET & GATE Chemical Sciences.
+window.LESSONS = [
+  { id: "math-01", module: 0, n: "01", title: "Matrices & eigenvalues", file: "math-methods/01-matrices-eigenvalues.html", ready: true },
+  { id: "math-02", module: 0, n: "02", title: "Special matrices & diagonalisation", file: "math-methods/02-special-matrices.html", ready: true },
+  { id: "math-03", module: 0, n: "03", title: "Vector calculus", file: "math-methods/03-vector-calculus.html", ready: true },
+  { id: "math-04", module: 0, n: "04", title: "Calculus refresh", file: "math-methods/04-calculus-refresh.html", ready: true },
+  { id: "math-05", module: 0, n: "05", title: "Ordinary differential equations", file: "math-methods/05-odes.html", ready: true },
+  { id: "math-06", module: 0, n: "06", title: "Special functions", file: "math-methods/06-special-functions.html", ready: true },
+  { id: "math-07", module: 0, n: "07", title: "Fourier & Laplace transforms", file: "math-methods/07-fourier-laplace.html", ready: true },
+  { id: "math-08", module: 0, n: "08", title: "Complex analysis", file: "math-methods/08-complex-analysis.html", ready: true },
+  { id: "math-09", module: 0, n: "09", title: "PDEs & Green's functions", file: "math-methods/09-pdes-greens.html", ready: true },
+  { id: "qchem-01", module: 1, n: "01", title: "Operators, observables & wavefunctions", file: "quantum-chemistry/01-operators-wavefunctions.html", ready: true },
+  { id: "qchem-02", module: 1, n: "02", title: "Particle in a 1D & 3D box", file: "quantum-chemistry/02-particle-in-box.html", ready: true },
+  { id: "qchem-03", module: 1, n: "03", title: "Harmonic oscillator & rigid rotor", file: "quantum-chemistry/03-harmonic-rigid-rotor.html", ready: true },
+  { id: "qchem-04", module: 1, n: "04", title: "Hydrogen atom & atomic orbitals", file: "quantum-chemistry/04-hydrogen-atom.html", ready: true },
+  { id: "qchem-05", module: 1, n: "05", title: "Approximation methods: variation & perturbation", file: "quantum-chemistry/05-approximation-methods.html" },
+  { id: "qchem-06", module: 1, n: "06", title: "Chemical bonding: MO, VB & Hückel theory", file: "quantum-chemistry/06-chemical-bonding.html" },
+  { id: "spec-01", module: 2, n: "01", title: "Symmetry, point groups & character tables", file: "spectroscopy/01-group-theory.html" },
+  { id: "spec-02", module: 2, n: "02", title: "Solid state & X-ray diffraction", file: "spectroscopy/02-solid-state.html" },
+  { id: "spec-03", module: 2, n: "03", title: "Rotational, vibrational & Raman spectroscopy", file: "spectroscopy/03-molecular-spectroscopy.html" },
+  { id: "inorg-01", module: 3, n: "01", title: "VSEPR, s- & p-block elements", file: "main-group/01-vsepr-main-group.html" },
+  { id: "inorg-02", module: 3, n: "02", title: "Boranes, Wade's rules, silicates & clusters", file: "main-group/02-boranes-clusters.html" },
+  { id: "coord-01", module: 4, n: "01", title: "CFT, LFT, term symbols & electronic spectra", file: "coordination/01-cft-term-symbols.html" },
+  { id: "coord-02", module: 4, n: "02", title: "Organometallic chemistry & catalysis", file: "coordination/02-organometallics.html" },
+  { id: "org-01", module: 5, n: "01", title: "Aromaticity & reactive intermediates", file: "organic/01-aromaticity-intermediates.html" },
+  { id: "org-02", module: 5, n: "02", title: "Stereochemistry & conformational analysis", file: "organic/02-stereochemistry.html" },
+  { id: "ospec-01", module: 6, n: "01", title: "Organic spectroscopy (NMR, IR, UV, MS)", file: "organic-spec/01-organic-spectroscopy.html" },
+  { id: "ospec-02", module: 6, n: "02", title: "Pericyclic reactions & photochemistry", file: "organic-spec/02-pericyclic-photochem.html" },
+  { id: "hsc-01", module: 7, n: "01", title: "Atoms, molecules & mole concept", file: "higher-secondary/01-atoms-mole-concept.html", ready: true },
+  { id: "hsc-02", module: 7, n: "02", title: "Chemical energetics & equilibrium", file: "higher-secondary/02-chemical-energetics-equilibrium.html", ready: true },
+  { id: "hsc-03", module: 7, n: "03", title: "Coordination compounds & metallurgy", file: "higher-secondary/03-coordination-metallurgy.html" },
+  { id: "hsc-04", module: 7, n: "04", title: "General organic chemistry & hydrocarbons", file: "higher-secondary/04-goc-hydrocarbons.html" },
+  { id: "hsc-05", module: 7, n: "05", title: "Biomolecules, polymers & chemistry in everyday life", file: "higher-secondary/05-biomolecules-everyday.html" },
+  { id: "hsc-jee", module: 7, n: "★", title: "JEE Chemistry problem suite (Main & Advanced)", file: "higher-secondary/jee-chemistry-suite.html", ready: true }
+];
+window.MODULES = [
+  "Mathematical Methods",
+  "Quantum Chemistry & Atomic Structure",
+  "Symmetry, Spectroscopy & Solid State",
+  "Chemical Bonding & Main Group",
+  "Coordination, Organometallics & Bioinorganic",
+  "Organic Mechanisms, Reagents & Stereochemistry",
+  "Organic Spec, Pericyclic, Photo & Heterocycles",
+  "Higher Secondary Foundations (JEE / NCERT)"
+];

@@ -536,6 +536,31 @@ function setupBadges() {
   }
 }
 
+// ---------- Fresh problems: the Gym's generators, inside the lesson's practice step ----------
+function setupFresh() {
+  const id = document.body.dataset.lesson;
+  const steps = [...document.querySelectorAll("section.step")];
+  if (!id || !steps.length) return;
+  const step = steps.find((s) => (s.dataset.title || "").startsWith("Practice")) || steps[steps.length - 2] || steps[0];
+  const script = document.createElement("script");
+  script.src = (document.body.dataset.root || "") + "assets/gym.js";
+  script.onload = () => {
+    const types = Object.entries(window.GYM_GEN || {}).filter(([, g]) => g.lesson === id);
+    if (!types.length) return;
+    const box = document.createElement("div");
+    box.className = "fresh";
+    box.innerHTML = `<span class="tagline">🔁 Fresh problems (different every time)</span>
+      <div class="walkctl"><select class="btn" aria-label="Type of problem">${types.map(([k, g]) => `<option value="${k}">${g.name}</option>`).join("")}</select>
+      <button class="btn primary">New problem ▸</button></div><div></div>`;
+    const sel = box.querySelector("select"), btn = box.querySelector("button"), area = box.lastElementChild;
+    const next = () => GYM_RENDER(area, sel.value, next);
+    btn.onclick = next;
+    sel.onchange = next;
+    step.insertBefore(box, step.querySelector(":scope > .deeper, :scope > .stepnav"));
+  };
+  document.body.appendChild(script);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupShell();
   HUB.math(document.body);
@@ -544,6 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".walk").forEach(setupWalk);
   document.querySelectorAll(".opts[data-answer]").forEach(setupMCQ);
   setupSteps();
+  setupFresh();
   if (window.LIBRARY) setupReader();
   setupLessonNav();
   setupBadges();

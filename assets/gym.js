@@ -2797,6 +2797,26 @@
   };
   window.GYM_PICK_MIXED = pickMixed;
 
+  // One problem in `area`, with line-by-line solution and self-rating. Used by the Gym page and by lessons.
+  const render = (area, k, rated) => {
+    const pr = GEN[k].make();
+    area.innerHTML = `<div class="try"><span class="tagline">✍️ ${GEN[k].name}: solve on paper first</span><div>${pr.prompt}</div>
+      <div class="walk">${pr.steps.map((s) => `<div class="ln">${s}</div>`).join("")}</div>
+      <div class="walkctl rategym" style="display:none"><span class="stepcount">How did you do?</span>
+        <button class="btn good" data-r="r">✓ Got it right</button><button class="btn bad" data-r="w">✗ Slipped somewhere</button></div></div>`;
+    HUB.math(area);
+    if (HUB.chem) HUB.chem(area);
+    const walk = area.querySelector(".walk");
+    setupWalk(walk);
+    const lines = walk.querySelectorAll(".ln");
+    const obs = new MutationObserver(() => { if (![...lines].some((l) => l.classList.contains("hid"))) area.querySelector(".rategym").style.display = "flex"; });
+    lines.forEach((l) => obs.observe(l, { attributes: true }));
+    area.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => {
+      const g = (HUB.S.gym = HUB.S.gym || {}); g[k] = g[k] || { r: 0, w: 0 }; g[k][b.dataset.r]++; HUB.markActive(); HUB.save(); rated();
+    }));
+  };
+  window.GYM_RENDER = render;
+
   if (typeof document === "undefined") return;
   document.addEventListener("DOMContentLoaded", () => {
     const sel = document.getElementById("type"), area = document.getElementById("problem"), statEl = document.getElementById("gymstats");
@@ -2808,7 +2828,6 @@
     const qpType = new URLSearchParams(location.search).get("type");
     if (qpType && GEN[qpType]) sel.value = qpType;
     const G = () => (HUB.S.gym = HUB.S.gym || {});
-    let cur;
     function showStats() {
       const g = G(); const rows = Object.entries(GEN).map(([k, x]) => { const s = g[k] || { r: 0, w: 0 }; return { k, name: x.name, ...s, n: s.r + s.w }; });
       const tot = rows.reduce((a, b) => a + b.n, 0), right = rows.reduce((a, b) => a + b.r, 0);
@@ -2822,20 +2841,7 @@
     function newProblem() {
       const k = sel.value === "mixed" ? pickMixed() : sel.value;
       const pr = GEN[k].make(); cur = k;
-      area.innerHTML = `<div class="try"><span class="tagline">✍️ ${GEN[k].name}: solve on paper first</span><div>${pr.prompt}</div>
-        <div class="walk">${pr.steps.map((s) => `<div class="ln">${s}</div>`).join("")}</div>
-        <div class="walkctl" id="rategym" style="display:none"><span class="stepcount">How did you do?</span>
-          <button class="btn good" data-r="r">✓ Got it right</button><button class="btn bad" data-r="w">✗ Slipped somewhere</button></div></div>`;
-      HUB.math(area);
-      if (HUB.chem) HUB.chem(area);
-      const walk = area.querySelector(".walk");
-      setupWalk(walk);
-      const lines = walk.querySelectorAll(".ln");
-      const obs = new MutationObserver(() => { if (![...lines].some((l) => l.classList.contains("hid"))) area.querySelector("#rategym").style.display = "flex"; });
-      lines.forEach((l) => obs.observe(l, { attributes: true }));
-      area.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => {
-        const g = G(); g[cur] = g[cur] || { r: 0, w: 0 }; g[cur][b.dataset.r]++; HUB.markActive(); HUB.save(); showStats(); newProblem();
-      }));
+      render(area, k, () => { showStats(); newProblem(); });
     }
     document.getElementById("newp").onclick = newProblem;
     sel.onchange = newProblem;

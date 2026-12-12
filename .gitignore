@@ -5,6 +5,7 @@
 *.zip
 library/pages/
 library/mock/
+library/pyq-official/
 
 # Personal progress and the private tutor brief
 progress-data.json

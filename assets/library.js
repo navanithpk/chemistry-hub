@@ -1,34 +1,34 @@
 // The Library: recommended books + free resources, and which pages go with which lesson step.
-// Books: put the PDF in chemistry-hub/library/ under the `file` name below, then set have: true.
-// offset = (PDF page number) - (printed page number). If a scan has repeated or missing pages, use
+// Books: put the PDF or DjVu file in chemistry-hub/library/ under the `file` name below, then set have: true.
+// offset = (file page number) - (printed page number). If a scan has repeated or missing pages, use
 // offsets: [[fromPrintedPage, offset], ...] instead; the last entry whose page is <= the page wins.
 // module = 1-based index into MODULES (lessons.js); 0 = general / exam practice.
 window.LIBRARY = {
   books: {
     // 0 · Exam practice
-    badgujar: { module: 0, title: "Chemical Sciences CSIR-NET & GATE: Topicwise Complete Solution", author: "Vivek C. Badgujar et al.", level: "start", why: "The topic-wise question bank used for every 'Exam lens' step. Use it for previous-year questions after each lesson.", file: "badgujar-2024.pdf", have: true, edition: "4th edition (2024)" },
+    badgujar: { module: 0, title: "Chemical Sciences CSIR-NET & GATE: Topicwise Complete Solution", author: "Vivek C. Badgujar et al.", level: "start", why: "The topic-wise question bank used for every 'Exam lens' step. Use it for previous-year questions after each lesson.", file: "badgujar-2024.pdf", have: true, offset: 9, edition: "4th edition (2024)" },
     // 2 · Quantum Chemistry & Atomic Structure
     mcquarrie: { module: 2, title: "Quantum Chemistry", author: "Donald A. McQuarrie", level: "start", why: "The clearest chemistry-first quantum course: box, oscillator, rotor, hydrogen, variation and perturbation theory, bonding and Hückel theory, all with worked examples.", file: "mcquarrie.pdf", have: true, offset: 14, edition: "2nd edition (University Science Books, 2008)" },
-    levine: { module: 2, title: "Quantum Chemistry", author: "Ira N. Levine", level: "alt", why: "A second voice with more rigour: operators, perturbation theory, symmetry and molecular orbitals. Use it when McQuarrie's argument does not click.", file: "levine.pdf", have: true, offset: 18, edition: "Allyn and Bacon (scan)" },
+    levine: { module: 2, title: "Quantum Chemistry", author: "Ira N. Levine", level: "alt", why: "A second voice with more rigour: operators, perturbation theory, symmetry and molecular orbitals. Use it when McQuarrie's argument does not click.", file: "levine.pdf", have: true, offset: 18, edition: "2nd edition, Allyn and Bacon (scan)" },
     atkins_qm: { module: 2, title: "Molecular Quantum Mechanics", author: "Atkins & Friedman", level: "ref", why: "Angular momentum, group theory in quantum mechanics, perturbation theory and the Rayleigh-Ritz method at MSc depth.", file: "atkins-qm.pdf", have: true, offset: 15, edition: "4th edition (Oxford)" },
     atkins_pc: { module: 2, title: "Atkins' Physical Chemistry", author: "Atkins, de Paula & Keeler", level: "alt", why: "The standard physical-chemistry text: atomic structure, molecular structure, Hückel theory and spectroscopy in one place.", file: "atkins-pc.pdf", have: true, offset: 32, edition: "8th edition" },
     // 3 · Symmetry, Spectroscopy & Solid State
-    banwell: { module: 3, title: "Fundamentals of Molecular Spectroscopy", author: "C. N. Banwell & E. M. McCash", level: "start", why: "Rotational, vibrational, Raman and electronic spectra, with symmetry arguments. A scan (no text layer).", file: "banwell.pdf", have: true, edition: "4th edition" },
-    cotton: { module: 3, title: "Chemical Applications of Group Theory: Solutions", author: "F. Albert Cotton", level: "ref", why: "Worked answers to the problems of Cotton's group-theory text. Use after the lesson for extra practice.", file: "cotton-solutions.pdf", have: true, edition: "3rd edition, solutions manual (scan)" },
+    banwell: { module: 3, title: "Fundamentals of Molecular Spectroscopy", author: "C. N. Banwell & E. M. McCash", level: "start", why: "Rotational, vibrational, Raman and electronic spectra, with symmetry arguments. A scan (no text layer).", file: "banwell.pdf", have: true, offsets: [[1, 10], [327, -72]], edition: "4th edition", note: "Chapters 1–6 (pp. 1–240) and Answers/Index (pp. 327–332) are in this scan; Chapters 7–8 (pp. 241–326) are omitted." },
+    cotton: { module: 3, title: "Chemical Applications of Group Theory: Solutions", author: "F. Albert Cotton", level: "ref", why: "Worked answers to the problems of Cotton's group-theory text. Use after the lesson for extra practice.", file: "cotton-solutions.pdf", have: true, offset: 0, edition: "3rd edition, solutions manual (scan)" },
     // 4 · Chemical Bonding & Main Group
-    miessler: { module: 4, title: "Inorganic Chemistry", author: "Miessler, Fischer & Tarr", level: "start", why: "Symmetry and point groups, molecular orbitals of diatomics and polyatomics, with many drawings. Your main inorganic book.", file: "miessler.pdf", have: true, offsets: [[1, 9], [52, 10], [120, 9]], edition: "5th edition", note: "The scan is missing a few printed pages (for example 119, 130 and 131); the readings avoid them." },
-    huheey: { module: 4, title: "Inorganic Chemistry: Principles of Structure and Reactivity", author: "Huheey, Keiter & Keiter", level: "ref", why: "The deeper reference for periodic trends, bonding and main-group chemistry.", file: "huheey.pdf", have: true, edition: "4th edition (converted from DjVu)" },
-    jd_lee: { module: 4, title: "Concise Inorganic Chemistry", author: "J. D. Lee", level: "alt", why: "Descriptive inorganic chemistry for quick revision before the exam.", file: "jd-lee.pdf", have: true, edition: "5th edition" },
+    miessler: { module: 4, title: "Inorganic Chemistry", author: "Miessler & Tarr", level: "start", why: "Symmetry and point groups, molecular orbitals, VSEPR, coordination bonding/spectra, organometallics and cluster compounds.", file: "miessler.pdf", have: true, offsets: [[1, 9], [52, 10], [120, 9], [132, 7], [166, 5], [208, 3], [241, 1], [300, -1], [340, -6], [380, -8], [414, -10], [455, -13], [464, -14], [521, -20], [524, -19], [557, -23], [595, -26]], edition: "3rd edition", note: "The scan omits several pages across chapters (for example 110–119, 130–131, 463); the readings avoid them and the offset table tracks every shift." },
+    huheey: { module: 4, title: "Inorganic Chemistry: Principles of Structure and Reactivity", author: "Huheey, Keiter & Keiter", level: "ref", why: "The deeper reference for periodic trends, Bent's rule, coordination spectra/mechanisms, organometallics and cage clusters.", file: "huheey.djvu", have: true, offsets: [[1, 17], [477, 13], [509, 11], [557, 3], [609, 1], [631, -1], [735, -5]], edition: "4th edition (DjVu)", note: "Some pages between Ch. 11 and Ch. 15 are omitted in the scan; the offset table tracks every jump." },
+    jd_lee: { module: 4, title: "Concise Inorganic Chemistry", author: "J. D. Lee (adapted by S. Guha)", level: "alt", why: "Descriptive main-group, silicate, borane, coordination and metallurgy reference.", file: "jd-lee.pdf", have: true, offset: 32, edition: "Adapted JEE Main & Advanced (2021)" },
     // 5 · Coordination, Organometallics & Bioinorganic
-    gupta_elias: { module: 5, title: "Basic Organometallic Chemistry", author: "B. D. Gupta & A. J. Elias", level: "start", why: "Organometallic reaction types, the 18-electron rule and catalytic cycles at the level CSIR asks.", file: "gupta-elias.pdf", have: true, edition: "2nd edition" },
+    gupta_elias: { module: 5, title: "Basic Organometallic Chemistry", author: "B. D. Gupta & A. J. Elias", level: "start", why: "Organometallic reaction types, the 18-electron rule, metal carbonyls, clusters and catalytic cycles at the level CSIR asks.", file: "gupta-elias.pdf", have: true, offset: 22, edition: "2nd edition" },
     // 6 · Organic Mechanisms, Reagents & Stereochemistry
-    clayden: { module: 6, title: "Organic Chemistry", author: "Clayden, Greeves & Warren", level: "start", why: "The best explanation of organic mechanisms for a chemist rebuilding from the ground up.", file: "clayden.pdf", have: false, edition: "1st edition", note: "⚠️ Only a .djvu file is present, which a browser cannot show. Convert it to clayden.pdf to switch the links on." },
-    sykes: { module: 6, title: "A Guidebook to Mechanism in Organic Chemistry", author: "Peter Sykes", level: "alt", why: "Short, direct mechanism chapters: substitution, elimination, addition and carbonyl chemistry.", file: "sykes.pdf", have: true, edition: "6th edition" },
-    carruthers: { module: 6, title: "Modern Methods of Organic Synthesis", author: "W. Carruthers & I. Coldham", level: "ref", why: "Reagents and synthetic methods at the level of the Part C reagent questions.", file: "carruthers.pdf", have: true, edition: "4th edition" },
+    clayden: { module: 6, title: "Organic Chemistry", author: "Clayden, Greeves & Warren", level: "start", why: "The best explanation of organic mechanisms for a chemist rebuilding from the ground up.", file: "clayden.djvu", have: true, edition: "1st edition (DjVu)", note: "The full book is a DjVu file: open it with a DjVu viewer. Page links appear in lessons once a reading has page numbers." },
+    sykes: { module: 6, title: "A Guidebook to Mechanism in Organic Chemistry", author: "Peter Sykes", level: "alt", why: "Short, direct mechanism chapters: carbocations, substitution/NGP, elimination, symmetry-controlled reactions and Hammett LFER.", file: "sykes.pdf", have: true, offset: 6, edition: "6th edition" },
+    carruthers: { module: 6, title: "Modern Methods of Organic Synthesis", author: "W. Carruthers & I. Coldham", level: "ref", why: "Reagents, stereoselective reactions, carbenes, pericyclic reactions and synthetic methods at Part C depth.", file: "carruthers.pdf", have: true, offset: 14, edition: "4th edition" },
     nasipuri: { module: 6, title: "Stereochemistry of Organic Compounds", author: "D. Nasipuri", level: "start", why: "The standard stereochemistry text for Indian MSc courses.", file: "nasipuri.pdf", have: false, edition: "2nd edition", note: "⚠️ The file nasipuri.pdf in the library folder is empty (0 bytes). Please copy the book in again." },
     // 7 · Organic Spectroscopy, Pericyclic, Photo & Heterocycles
-    silverstein: { module: 7, title: "Spectrometric Identification of Organic Compounds", author: "Silverstein, Webster & Kiemle", level: "start", why: "IR, NMR and mass-spectral interpretation with data tables and problems.", file: "silverstein.pdf", have: true, edition: "6th edition (converted from DjVu)" },
-    singh_pericyclic: { module: 7, title: "Photochemistry and Pericyclic Reactions", author: "J. Singh & J. Singh", level: "start", why: "Woodward-Hoffmann rules and photochemistry in the form CSIR tests them.", file: "singh-pericyclic.pdf", have: true, edition: "3rd edition" }
+    silverstein: { module: 7, title: "Spectrometric Identification of Organic Compounds", author: "Silverstein, Webster & Kiemle", level: "start", why: "IR and mass-spectral interpretation with data tables and problems.", file: "silverstein.djvu", have: true, offset: 11, edition: "6th edition (DjVu)", note: "⚠️ This scan contains Chapters 1–3 only (Mass Spectrometry and IR, pp. 1–119); use Atkins Physical Chemistry Ch. 15 for NMR." },
+    singh_pericyclic: { module: 7, title: "Photochemistry and Pericyclic Reactions", author: "J. Singh & J. Singh", level: "start", why: "Woodward-Hoffmann rules and photochemistry in the form CSIR tests them.", file: "singh-pericyclic.pdf", have: true, offset: 15, edition: "3rd edition" }
   },
 
   // Free and legal resources.
@@ -49,13 +49,18 @@ window.LIBRARY = {
       6:  [{ book: "mcquarrie", where: "§4.3 Observable quantities and eigenvalues", pages: [149, 153] },
            { book: "levine", where: "§3.2 Eigenfunctions and eigenvalues", pages: [29, 30] }],
       7:  [{ book: "mcquarrie", where: "§4.4 The commutator of two operators", pages: [153, 156] },
-           { book: "atkins_qm", where: "§4.1 Commutation relations of angular momentum, as worked examples of commutators", pages: [99, 100] }],
+           { book: "atkins_qm", where: "§4.1 Commutation relations of angular momentum", pages: [99, 100] }],
       9:  [{ book: "mcquarrie", where: "§3.7 Average values in quantum mechanics", pages: [110, 112] },
            { book: "levine", where: "§3.7 Average values", pages: [41, 44] }],
       10: [{ book: "mcquarrie", where: "§4.8 Probability of a measurement and Fourier coefficients", pages: [165, 170] },
            { book: "levine", where: "§7.6 Measurement and the superposition of states", pages: [141, 145] }],
       11: [{ book: "mcquarrie", where: "§4.7 Commuting operators; §3.8 Uncertainty principle", pages: [164, 165] },
-           { book: "levine", where: "§7.4 Eigenfunctions of commuting operators", pages: [134, 137] }]
+           { book: "levine", where: "§7.4 Eigenfunctions of commuting operators", pages: [134, 137] }],
+      12: [{ book: "atkins_qm", where: "§1.8 Hermitian operators", pages: [17, 19] },
+           { book: "badgujar", where: "Topic 1 PYQs: Hermitian operators & observables", pages: [18, 20] }],
+      13: [{ book: "atkins_qm", where: "§1.4 Commutation and non-commutation", pages: [13, 15] },
+           { book: "badgujar", where: "Topic 1 PYQs: commutators & operator algebra", pages: [23, 24] },
+           { book: "badgujar", where: "Topic 1 PYQs: commutator evaluation", pages: [29, 30] }]
     },
     "qchem-02": {
       3:  [{ book: "mcquarrie", where: "§3.5 Quantized energies and §3.6 Normalised wave functions of the box", pages: [105, 110] },
@@ -63,7 +68,10 @@ window.LIBRARY = {
       5:  [{ book: "mcquarrie", where: "§3.7 Average quantities (⟨x⟩, ⟨p⟩, ⟨p²⟩ in the box)", pages: [110, 112] }],
       8:  [{ book: "mcquarrie", where: "§3.9 Particle in a three-dimensional box (two-dimensional case first)", pages: [114, 118] },
            { book: "levine", where: "§3.5 Particle in a three-dimensional box", pages: [37, 40] }],
-      9:  [{ book: "levine", where: "§3.6 Degeneracy", pages: [40, 41] }]
+      9:  [{ book: "levine", where: "§3.6 Degeneracy", pages: [40, 41] }],
+      11: [{ book: "badgujar", where: "Topic 1 PYQs: 1D particle in a box & free-electron polyenes", pages: [2, 3] },
+           { book: "badgujar", where: "Topic 1 PYQs: 1D box probability & wavefunctions", pages: [11, 12] }],
+      12: [{ book: "badgujar", where: "Topic 1 PYQs: 3D cubic box ground state & degeneracy", pages: [21, 22] }]
     },
     "qchem-03": {
       3:  [{ book: "mcquarrie", where: "§5.1-5.4 Classical oscillator and the diatomic model", pages: [207, 218] }],
@@ -75,7 +83,10 @@ window.LIBRARY = {
            { book: "levine", where: "§6.3 The two-particle rigid rotor", pages: [95, 98] }],
       8:  [{ book: "mcquarrie", where: "§6.2 The rigid-rotator model of a diatomic molecule", pages: [272, 278] }],
       9:  [{ book: "mcquarrie", where: "§6.8 Angular momentum and measurements", pages: [290, 296] },
-           { book: "atkins_qm", where: "§4.8 Spin", pages: [110, 111] }]
+           { book: "atkins_qm", where: "§4.8 Spin", pages: [110, 111] }],
+      10: [{ book: "badgujar", where: "Topic 1 PYQs: harmonic oscillator levels & virial theorem", pages: [30, 31] }],
+      11: [{ book: "badgujar", where: "Topic 1 PYQs: spherical harmonics & angular momentum", pages: [13, 14] },
+           { book: "badgujar", where: "Topic 1 PYQs: orbital angular momentum observables", pages: [45, 46] }]
     },
     "qchem-04": {
       3:  [{ book: "mcquarrie", where: "§7.1 The Schrödinger equation for a hydrogen atom", pages: [321, 327] },
@@ -84,8 +95,10 @@ window.LIBRARY = {
       5:  [{ book: "mcquarrie", where: "§7.2-7.3 s and p orbitals", pages: [327, 339] },
            { book: "levine", where: "§6.5-6.6 Bound-state wave functions and hydrogenlike orbitals", pages: [106, 118] }],
       7:  [{ book: "atkins_qm", where: "§3.12 Probabilities and the radial distribution function", pages: [90, 91] }],
-      8:  [{ book: "miessler", where: "§2-2 Many-electron atoms: Slater's rules and effective nuclear charge", pages: [37, 39] },
-           { book: "atkins_pc", where: "Penetration and shielding (the idea behind Slater's rules)", pages: [339, 341] }]
+      8:  [{ book: "miessler", where: "§2-2-4 Shielding and Slater's rules", pages: [38, 42] },
+           { book: "atkins_pc", where: "Penetration and shielding (the idea behind Slater's rules)", pages: [339, 341] }],
+      9:  [{ book: "badgujar", where: "Topic 1 PYQs: hydrogenic energies & radial wavefunctions", pages: [5, 6] }],
+      10: [{ book: "badgujar", where: "Topic 1 PYQs: radial nodes & hydrogenic expectation values", pages: [48, 49] }]
     },
     "qchem-05": {
       3:  [{ book: "mcquarrie", where: "§8.1 The variational method", pages: [381, 387] },
@@ -100,7 +113,9 @@ window.LIBRARY = {
            { book: "atkins_qm", where: "§6.1-6.3 Perturbation of a two-level system; first-order energy", pages: [169, 174] }],
       8:  [{ book: "atkins_qm", where: "§6.5 The second-order correction to the energy", pages: [175, 176] }],
       9:  [{ book: "atkins_qm", where: "§6.8 Perturbation theory for degenerate states", pages: [181, 183] },
-           { book: "levine", where: "§9.5 Perturbation theory for a degenerate level", pages: [194, 200] }]
+           { book: "levine", where: "§9.5 Perturbation theory for a degenerate level", pages: [194, 200] }],
+      10: [{ book: "badgujar", where: "Topic 1 PYQs: linear variation & secular determinants", pages: [7, 9] }],
+      11: [{ book: "badgujar", where: "Topic 1 PYQs: first-order perturbation theory", pages: [35, 36] }]
     },
     "qchem-06": {
       3:  [{ book: "mcquarrie", where: "§10.2-10.4 The hydrogen molecular ion and LCAO molecular orbitals", pages: [501, 515] },
@@ -111,22 +126,131 @@ window.LIBRARY = {
       6:  [{ book: "levine", where: "§13.9 The valence-bond treatment of H₂", pages: [330, 333] }],
       7:  [{ book: "mcquarrie", where: "§11.6-11.7 The π-electron approximation and Hückel theory", pages: [581, 595] },
            { book: "atkins_pc", where: "Hückel theory of conjugated molecules", pages: [387, 392] }],
-      9:  [{ book: "mcquarrie", where: "§11.7 Bond orders (charge density, bond order)", pages: [588, 595] }]
+      9:  [{ book: "mcquarrie", where: "§11.7 Bond orders (charge density, bond order)", pages: [588, 595] }],
+      10: [{ book: "badgujar", where: "Topic 1 PYQs: hybridisation & MO/VB wavefunctions", pages: [3, 4] }],
+      11: [{ book: "badgujar", where: "Topic 1 PYQs: Hückel theory (cyclobutadiene & allyl/butadiene)", pages: [1, 2] },
+           { book: "badgujar", where: "Topic 1 PYQs: cyclopropenyl & delocalisation energy", pages: [26, 28] }]
     },
     "spec-01": {
       3:  [{ book: "miessler", where: "§4-1 Symmetry elements and operations", pages: [76, 82] },
            { book: "levine", where: "§12.1 Symmetry elements and operations", pages: [269, 275] }],
       4:  [{ book: "levine", where: "§12.2 Products of symmetry operations", pages: [275, 277] }],
       5:  [{ book: "miessler", where: "§4-2 Point groups, with the flow chart for assigning them", pages: [82, 92] },
-           { book: "levine", where: "§12.5 Symmetry point groups", pages: [279, 289] }],
+           { book: "levine", where: "§12.5 Symmetry point groups", pages: [279, 289] },
+           { book: "cotton", where: "Ch. 3 Point group assignment solutions", pages: [10, 12] }],
       6:  [{ book: "atkins_qm", where: "§5.8-5.10 Characters, classes and irreducible representations", pages: [138, 146] }],
       7:  [{ book: "miessler", where: "§4-3 Properties and representations of groups; character tables", pages: [92, 102] }],
       8:  [{ book: "atkins_qm", where: "§5.11 The reduction of representations", pages: [146, 147] },
-           { book: "miessler", where: "§4-4 Reducible representations in examples and applications", pages: [103, 109] }],
+           { book: "miessler", where: "§4-4 Reducible representations in examples and applications", pages: [103, 109] },
+           { book: "cotton", where: "Ch. 6 Reducible representation worked solutions", pages: [21, 25] }],
       9:  [{ book: "atkins_qm", where: "§5.14-5.16 Direct products and vanishing integrals", pages: [152, 158] }],
       10: [{ book: "miessler", where: "§4-4-2 Molecular vibrations: counting IR and Raman active modes", pages: [103, 109] }],
       12: [{ book: "levine", where: "§12.3-12.4 Symmetry, dipole moments and optical activity", pages: [277, 279] },
-           { book: "miessler", where: "§4-4-1 Chirality", pages: [102, 103] }]
+           { book: "miessler", where: "§4-4-1 Chirality", pages: [102, 103] }],
+      13: [{ book: "badgujar", where: "Topic 11 PYQs: point groups & symmetry elements", pages: [251, 255] }],
+      14: [{ book: "badgujar", where: "Topic 11 PYQs: character tables, IR & Raman activity", pages: [260, 264] }]
+    },
+    "spec-03": {
+      3:  [{ book: "banwell", where: "§1.3 & §1.7 Spectral regions, intensities & line broadening", pages: [6, 11] },
+           { book: "banwell", where: "§1.7 Linewidths (natural, Doppler, collision broadening)", pages: [22, 25] },
+           { book: "atkins_pc", where: "§13.2–13.3 Intensities & spectral linewidths", pages: [432, 439] }],
+      4:  [{ book: "banwell", where: "§2.2–2.3 Rotational spectra of rigid & non-rigid diatomics", pages: [42, 58] },
+           { book: "atkins_pc", where: "§13.4–13.6 Pure rotation spectra & selection rules", pages: [441, 448] },
+           { book: "badgujar", where: "Topic 13 PYQs: rotational spectroscopy", pages: [286, 290] }],
+      5:  [{ book: "banwell", where: "§3.1–3.2 Vibrating diatomic, anharmonicity & P/R branches", pages: [72, 85] },
+           { book: "atkins_pc", where: "§13.9–13.12 Molecular vibrations, Morse anharmonicity & P/R branches", pages: [452, 458] },
+           { book: "badgujar", where: "Topic 13 PYQs: vibrational & rovibrational spectroscopy", pages: [291, 296] }],
+      6:  [{ book: "banwell", where: "§4.1–4.3 Pure rotational & vibrational Raman spectra", pages: [124, 141] },
+           { book: "banwell", where: "§4.5 Structure determination & mutual exclusion rule", pages: [148, 151] },
+           { book: "atkins_pc", where: "§13.7 Rotational Raman & §13.16–13.17 mutual exclusion", pages: [449, 450] },
+           { book: "badgujar", where: "Topic 13 PYQs: Raman spectroscopy", pages: [297, 302] }]
+    },
+    "inorg-01": {
+      3:  [{ book: "miessler", where: "§3-2 VSEPR theory, lone pairs & electronegativity effects", pages: [57, 64] },
+           { book: "huheey", where: "Ch. 6 VSEPR, Berry pseudorotation & Bent's rule", pages: [203, 219] },
+           { book: "jd_lee", where: "§3.6 VSEPR theory & back bonding", pages: [69, 79] },
+           { book: "badgujar", where: "Topic 2 PYQs: VSEPR & Bent's rule", pages: [50, 55] }],
+      4:  [{ book: "miessler", where: "§8-5–8-6 Group 13–14 (boranes, silanes, inert pair)", pages: [256, 267] },
+           { book: "huheey", where: "Ch. 18 First/second-row anomalies, pπ–dπ & d-orbital use", pages: [857, 874] },
+           { book: "jd_lee", where: "§10.12–10.14 Boron hydrides & diborane", pages: [404, 408] },
+           { book: "badgujar", where: "Topic 4 PYQs: s- and p-block elements", pages: [71, 76] }]
+    },
+    "inorg-02": {
+      3:  [{ book: "miessler", where: "§15-4 Cluster compounds: boranes, carboranes & carbonyl clusters", pages: [572, 587] },
+           { book: "huheey", where: "Ch. 16 Boron cage compounds & metal clusters (Wade's rules)", pages: [789, 807] },
+           { book: "gupta_elias", where: "§10.3–10.4 Multinuclear clusters, Mingos rules & isolobal analogy", pages: [182, 196] },
+           { book: "badgujar", where: "Topic 9 PYQs: boranes, Wade's rules & metal clusters", pages: [221, 227] }],
+      4:  [{ book: "miessler", where: "§7-7 Silicates & aluminosilicates", pages: [232, 236] },
+           { book: "huheey", where: "Ch. 16 Silicates, chains & phosphazene rings", pages: [755, 770] },
+           { book: "jd_lee", where: "§10.26–10.27 Classification of silicates", pages: [428, 434] },
+           { book: "badgujar", where: "Topic 9 PYQs: silicates & isolobal fragments", pages: [228, 233] }]
+    },
+    "coord-01": {
+      3:  [{ book: "miessler", where: "§11-2–11-3 Term symbols, Orgel & Tanabe–Sugano diagrams", pages: [382, 398] },
+           { book: "huheey", where: "Ch. 11 Electronic spectra of complexes", pages: [433, 448] },
+           { book: "badgujar", where: "Topic 7 PYQs: term symbols & electronic spectroscopy", pages: [159, 165] }],
+      4:  [{ book: "miessler", where: "§10-3 & 10-5 LFT, CFSE & Jahn–Teller distortion", pages: [346, 352] },
+           { book: "miessler", where: "§10-5 Jahn–Teller effect", pages: [370, 373] },
+           { book: "miessler", where: "§12-7–12-8 trans-effect & inner/outer-sphere electron transfer", pages: [437, 445] },
+           { book: "huheey", where: "Ch. 11 CFSE & tetrahedral/octahedral splitting", pages: [394, 405] },
+           { book: "huheey", where: "Ch. 13 Mechanisms of redox reactions", pages: [557, 565] },
+           { book: "badgujar", where: "Topic 5 & Topic 10 PYQs: magnetism & inorganic mechanisms", pages: [99, 104] },
+           { book: "badgujar", where: "Topic 10 PYQs: substitution & redox mechanisms", pages: [238, 243] }]
+    },
+    "coord-02": {
+      3:  [{ book: "gupta_elias", where: "§2.2–2.3 The 18-electron rule & M–M bond counting", pages: [18, 26] },
+           { book: "gupta_elias", where: "§3.1 Metal carbonyls: π-backbonding & IR ν(CO)", pages: [32, 37] },
+           { book: "gupta_elias", where: "§8.1–8.3 Oxidative addition, reductive elimination & migratory insertion", pages: [127, 146] },
+           { book: "miessler", where: "§13-3–13-4 18-Electron rule & carbonyl ligands", pages: [464, 474] },
+           { book: "miessler", where: "§14-1–14-2 Organometallic reaction mechanisms", pages: [524, 534] },
+           { book: "huheey", where: "Ch. 15 Metal carbonyls & bonding", pages: [631, 642] },
+           { book: "badgujar", where: "Topic 8 PYQs: 18e rule & carbonyl IR", pages: [176, 182] }],
+      4:  [{ book: "gupta_elias", where: "§12.1.2 Wilkinson's hydrogenation catalyst", pages: [222, 227] },
+           { book: "gupta_elias", where: "§14.2–14.6 Monsanto, Cativa & Wacker catalytic cycles", pages: [258, 265] },
+           { book: "miessler", where: "§14-3 Organometallic catalysts", pages: [535, 545] },
+           { book: "badgujar", where: "Topic 8 PYQs: homogeneous catalysis cycles", pages: [187, 193] }]
+    },
+    "org-01": {
+      1:  [{ book: "badgujar", where: "Topic 14 PYQs: Hückel, Möbius & homoaromaticity", pages: [316, 321] }],
+      3:  [{ book: "sykes", where: "Ch. 5 Carbocations, non-classical ions & rearrangements", pages: [101, 114] },
+           { book: "sykes", where: "Ch. 13 Linear free energy relationships (Hammett ρσ)", pages: [358, 365] },
+           { book: "carruthers", where: "§4.2 Carbenes (singlet vs triplet reactivity)", pages: [299, 307] },
+           { book: "badgujar", where: "Topic 15 PYQs: reactive intermediates & carbenes", pages: [325, 330] },
+           { book: "badgujar", where: "Topic 15 PYQs: Hammett equation & NGP", pages: [525, 530] }]
+    },
+    "org-02": {
+      1:  [{ book: "nasipuri", where: "Ch. 1–4 Symmetry, topicity, axial & planar chirality" },
+           { book: "badgujar", where: "Topic 16 PYQs: stereochemistry, topicity & conformational analysis", pages: [586, 593] }],
+      3:  [{ book: "clayden", where: "Ch. 33 Diastereoselectivity: Felkin–Anh & Cram chelation" },
+           { book: "carruthers", where: "§1.1.3.1 Stereoselective carbonyl & aldol induction", pages: [31, 40] },
+           { book: "sykes", where: "§4.4.6 Stereochemistry of neighbouring group participation", pages: [93, 98] }]
+    },
+    "ospec-01": {
+      1:  [{ book: "silverstein", where: "§2.6 Index of hydrogen deficiency (DBE) & Ch. 3 IR carbonyl shifts", pages: [92, 100] }],
+      3:  [{ book: "silverstein", where: "§2.4–2.8 Mass spectrometry: isotope clusters & McLafferty rearrangement", pages: [7, 15] },
+           { book: "atkins_pc", where: "§15.2–15.6 NMR chemical shifts & spin–spin splitting", pages: [515, 531] },
+           { book: "badgujar", where: "Topic 17 PYQs: combined UV, IR, NMR & MS spectroscopy", pages: [630, 637] }]
+    },
+    "ospec-02": {
+      1:  [{ book: "singh_pericyclic", where: "§2.4–2.6 Electrocyclic FMO & Woodward–Hoffmann rules", pages: [46, 50] },
+           { book: "singh_pericyclic", where: "§3.2–3.4 Cycloadditions & Woodward–Hoffmann rules", pages: [80, 86] },
+           { book: "sykes", where: "Ch. 12 Symmetry-controlled reactions", pages: [340, 349] }],
+      3:  [{ book: "singh_pericyclic", where: "Ch. 4 Sigmatropic rearrangements (Cope, Claisen, [1,j]-shifts)", pages: [111, 118] },
+           { book: "singh_pericyclic", where: "§7.1 & §7.3 Norrish Type I & Type II cleavage", pages: [184, 190] },
+           { book: "singh_pericyclic", where: "§7.3 γ-Hydrogen abstraction (Norrish II)", pages: [207, 211] },
+           { book: "singh_pericyclic", where: "§8.6 Di-π-methane rearrangement", pages: [251, 257] },
+           { book: "carruthers", where: "§3.6 [3,3]-Sigmatropic Cope & Claisen rearrangements", pages: [238, 245] },
+           { book: "badgujar", where: "Topic 18 PYQs: pericyclic reactions", pages: [674, 679] },
+           { book: "badgujar", where: "Topic 19 PYQs: organic photochemistry", pages: [717, 722] }]
+    },
+    "hsc-02": {
+      1:  [{ book: "atkins_pc", where: "§2.7 Thermochemistry (ΔH and ΔU)", pages: [49, 55] }],
+      2:  [{ book: "atkins_pc", where: "§3.5–3.6 Gibbs energy & spontaneity", pages: [94, 100] }],
+      3:  [{ book: "atkins_pc", where: "§7.1–7.4 Chemical equilibrium & Le Chatelier", pages: [200, 208] }]
+    },
+    "hsc-jee": {
+      1:  [{ book: "jd_lee", where: "§5.9–5.14 Crystal field theory & magnetism", pages: [182, 195] }],
+      2:  [{ book: "jd_lee", where: "Ch. 6 Metallurgy & Ellingham diagrams", pages: [218, 226] }]
     }
   }
 };

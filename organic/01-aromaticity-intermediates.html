@@ -10,6 +10,7 @@
 <script defer src="../assets/cards.js"></script>
 <script defer src="../assets/library.js"></script>
 <script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/openchemlib.min.js"></script>
 <script defer src="../assets/app.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/hub.png">
@@ -37,6 +38,14 @@
     <h2>Aromaticity, carbenes, nitrenes &amp; rearrangements</h2>
     <p>CSIR-NET organic questions heavily test Hückel vs. Möbius aromaticity, homoaromaticity, and the generation/reactivity of reactive intermediates (carbocations, carbanions, radicals, carbenes, nitrenes, and benzynes).</p>
     <div class="idea"><b>Hückel's Rule:</b> Planar, cyclic, fully conjugated systems with $(4n + 2)\ \pi$ electrons are <b>aromatic</b>; $(4n)\ \pi$ systems are <b>antiaromatic</b> (if planar) or <b>non-aromatic</b> (if puckered, e.g., COT).</div>
+    <div class="chem-row">
+      <span data-smiles="[cH-]1cccc1" data-cap="C₅H₅⁻ (6π, aromatic)" data-w="160" data-h="110"></span>
+      <span data-smiles="[cH+]1cccccc1" data-cap="tropylium C₇H₇⁺ (6π, aromatic)" data-w="170" data-h="110"></span>
+      <span data-smiles="C1=CC=CC=CC=C1" data-cap="COT (8π tub, non-aromatic)" data-w="170" data-h="110"></span>
+      <span data-smiles="c1ccc2cccc2cc1" data-cap="azulene (10π, aromatic)" data-w="180" data-h="110"></span>
+      <span data-smiles="C1=CC=CC2=CC=CC=C1C2" data-cap="1,6-methano[10]annulene (10π)" data-w="185" data-h="115"></span>
+      <span data-smiles="C/1=C\C=C\C=C/C=C\C=C\C=C/C=C\C=C\C=C1" data-cap="[18]annulene (18π, aromatic)" data-w="185" data-h="125"></span>
+    </div>
   </section>
 
   <!-- STEP 2 -->
@@ -69,6 +78,15 @@
         <li><b>Benzyne:</b> Generated from aryl halides + $\text{NaNH}_2/\text{NH}_3$ (elimination–addition); undergoes nucleophilic addition and Diels–Alder reactions.</li>
         <li><b>Beckmann rearrangement:</b> Ketoxime $\to$ amide (group <b>anti</b> to $-\text{OH}$ migrates).</li>
       </ul>
+    </div>
+    <div class="rxn">
+      <span data-smiles="COc1ccc(/C(=N/O)c2ccccc2)cc1" data-cap="(E)-ketoxime" data-w="205" data-h="120"></span>
+      <span class="rxn-arrow"><span>H⁺, Δ (Beckmann)</span><span class="ar">→</span></span>
+      <span data-smiles="COc1ccc(NC(=O)c2ccccc2)cc1" data-cap="anti p-MeO-Ph migrates" data-w="205" data-h="120"></span>
+    </div>
+    <div class="chem-row">
+      <span data-smiles="Cc1ccc(S(=O)(=O)O[C@@H]2[C@H]3C=C[C@@H]2CC3)cc1" data-cap="anti-7-norbornenyl OTs (π-NGP, ~10¹¹×)" data-w="225" data-h="130"></span>
+      <span data-smiles="BrC12CCC(C1)CC2" data-cap="1-bromonorbornane (Bredt's rule)" data-w="185" data-h="120"></span>
     </div>
   </section>
 </main>

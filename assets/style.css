@@ -174,6 +174,13 @@ nav.side a.done::after { content: " ✓"; color: var(--good); }
 select.btn { appearance: auto; }
 .hint { background: var(--warm-soft); border-radius: 8px; padding: .5rem .8rem; margin: .6rem 0; }
 .hint::before { content: "💡 Hint: "; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--warm); }
+/* ---- 2D chemical structures (OpenChemLib SVG) ---- */
+.chem-row, .rxn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: .7rem 0; }
+.chem-box { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; color: #111; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; vertical-align: middle; max-width: 100%; }
+.chem-box svg { display: block; max-width: 100%; height: auto; }
+.chem-cap { font-family: var(--sans); font-size: 12.5px; color: #4a463f; margin-top: 3px; text-align: center; }
+.rxn-arrow { display: inline-flex; flex-direction: column; align-items: center; font-family: var(--sans); font-size: 13px; color: var(--muted); padding: 0 4px; line-height: 1.25; }
+.rxn-arrow .ar { font-size: 20px; color: var(--ink); line-height: 1; }
 .deeper { border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 0; padding: .8rem 1.1rem; margin: 1.4rem 0; background: var(--panel); font-size: 16px; }
 .deeper div { margin: .3rem 0; }
 /* ---- In-app book reader ---- */

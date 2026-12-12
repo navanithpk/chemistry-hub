@@ -16,7 +16,7 @@ window.LESSONS = [
   { id: "qchem-04", module: 1, n: "04", title: "Hydrogen atom & atomic orbitals", file: "quantum-chemistry/04-hydrogen-atom.html", ready: true },
   { id: "qchem-05", module: 1, n: "05", title: "Approximation methods: variation & perturbation", file: "quantum-chemistry/05-approximation-methods.html", ready: true },
   { id: "qchem-06", module: 1, n: "06", title: "Chemical bonding: MO, VB & Hückel theory", file: "quantum-chemistry/06-chemical-bonding.html", ready: true },
-  { id: "spec-01", module: 2, n: "01", title: "Symmetry, point groups & character tables", file: "spectroscopy/01-group-theory.html" },
+  { id: "spec-01", module: 2, n: "01", title: "Symmetry, point groups & character tables", file: "spectroscopy/01-group-theory.html", ready: true },
   { id: "spec-02", module: 2, n: "02", title: "Solid state & X-ray diffraction", file: "spectroscopy/02-solid-state.html" },
   { id: "spec-03", module: 2, n: "03", title: "Rotational, vibrational & Raman spectroscopy", file: "spectroscopy/03-molecular-spectroscopy.html", ready: true },
   { id: "inorg-01", module: 3, n: "01", title: "VSEPR, s- & p-block elements", file: "main-group/01-vsepr-main-group.html", ready: true },

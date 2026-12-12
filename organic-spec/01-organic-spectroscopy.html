@@ -10,6 +10,7 @@
 <script defer src="../assets/cards.js"></script>
 <script defer src="../assets/library.js"></script>
 <script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/openchemlib.min.js"></script>
 <script defer src="../assets/app.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/hub.png">
@@ -35,10 +36,15 @@
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
     <h2>Structure elucidation from combined spectra</h2>
-    <p>CSIR-NET Part C always features 4-mark structure-determination problems combining **DBE (Double Bond Equivalents)**, **IR**, **$^1$H / $^{13}$C NMR**, **UV-Vis (Woodward–Fieser)**, and **Mass Spectrometry (McLafferty, nitrogen rule)**.</p>
+    <p>CSIR-NET Part C always features 4-mark structure-determination problems combining <b>DBE (Double Bond Equivalents)</b>, <b>IR</b>, <b>$^1$H / $^{13}$C NMR</b>, <b>UV-Vis (Woodward–Fieser)</b>, and <b>Mass Spectrometry (McLafferty, nitrogen rule)</b>.</p>
     <div class="idea"><b>Double Bond Equivalent (DBE / IHD):</b>
       $$\text{DBE} = C - \frac{H + X}{2} + \frac{N}{2} + 1$$
       Each ring or $\pi$-bond contributes $1$ to DBE; a benzene ring contributes $4$.
+    </div>
+    <div class="chem-row">
+      <span data-smiles="CC1=C(C)C=CCC1" data-cap="homoannular diene (λ_max = 273 nm)" data-w="185" data-h="115"></span>
+      <span data-smiles="C1(=CCCCC1)C2=CCCCC2" data-cap="bicyclic diene (λ_max = 234 nm)" data-w="205" data-h="115"></span>
+      <span data-smiles="CC1=CC(=O)CCC1" data-cap="3-methylcyclohex-2-enone (227 nm)" data-w="185" data-h="115"></span>
     </div>
   </section>
 
@@ -71,6 +77,17 @@
         <li><b>$^{13}$C NMR:</b> $\text{C=O}$ (ketone/aldehyde $190\text{–}220$; ester/amide/acid $160\text{–}180$), Aromatic ($110\text{–}160$).</li>
         <li><b>McLafferty rearrangement (MS):</b> Requires a $\gamma$-hydrogen; cleaves the $\alpha\text{–}\beta$ bond to give an enol radical cation + neutral alkene.</li>
       </ul>
+    </div>
+    <div class="chem-row">
+      <span data-smiles="O=C1CCC1" data-cap="cyclobutanone (~1780 cm⁻¹)" data-w="145" data-h="105"></span>
+      <span data-smiles="O=C1CCCC1" data-cap="cyclopentanone (~1745 cm⁻¹)" data-w="145" data-h="105"></span>
+      <span data-smiles="O=C1CCCCC1" data-cap="cyclohexanone (~1715 cm⁻¹)" data-w="145" data-h="105"></span>
+      <span data-smiles="O=C1C=CCCC1" data-cap="cyclohex-2-enone (~1680 cm⁻¹)" data-w="155" data-h="105"></span>
+    </div>
+    <div class="rxn">
+      <span data-smiles="CCCC(C)=O" data-cap="2-pentanone (MW 86)" data-w="185" data-h="110"></span>
+      <span class="rxn-arrow"><span>EI McLafferty (−C₂H₄)</span><span class="ar">→</span></span>
+      <span data-smiles="C=C(O)C" data-cap="enol radical cation (m/z 58)" data-w="165" data-h="110"></span>
     </div>
   </section>
 </main>

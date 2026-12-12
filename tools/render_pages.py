@@ -9,10 +9,29 @@ Usage:  python chemistry-hub/tools/render_pages.py
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pypdfium2 as pdfium
-from PIL import ImageOps
+from PIL import Image, ImageOps
+
+# DjVu books are rendered with DjVuLibre's ddjvu (no conversion to PDF needed).
+DDJVU = Path(r"C:/Program Files (x86)/DjVuLibre/ddjvu.exe")
+DJVU_WIDTH = 1500  # pixels, about the same as a PDF page rendered at scale 2.2
+
+
+def open_book(path):
+    """Return a function: 0-based page index -> RGB image."""
+    if path.suffix.lower() in (".djvu", ".djv"):
+        def page(i):
+            with tempfile.TemporaryDirectory() as tmp:
+                ppm = Path(tmp) / "page.ppm"
+                subprocess.run([str(DDJVU), "-format=ppm", f"-page={i + 1}", f"-size={DJVU_WIDTH}x{DJVU_WIDTH * 2}", str(path), str(ppm)], check=True)
+                with Image.open(ppm) as im:
+                    return im.convert("RGB")
+        return page
+    pdf = pdfium.PdfDocument(str(path))
+    return lambda i: pdf[i].render(scale=2.2).to_pil().convert("RGB")
 
 ROOT = Path(__file__).resolve().parent.parent
 LIB_JS = ROOT / "assets" / "library.js"
@@ -34,7 +53,7 @@ for lesson in lib["readings"].values():
 
 for key, pages in wanted.items():
     b = lib["books"][key]
-    pdf = pdfium.PdfDocument(str(ROOT / "library" / b["file"]))
+    page_image = open_book(ROOT / "library" / b["file"])
     out = ROOT / "library" / "pages" / key
     out.mkdir(parents=True, exist_ok=True)
     made = 0
@@ -46,7 +65,7 @@ for key, pages in wanted.items():
         for start, o in b.get("offsets", []):
             if p >= start:
                 off = o
-        img = pdf[p + off - 1].render(scale=2.2).to_pil().convert("RGB")
+        img = page_image(p + off - 1)
         box = ImageOps.invert(img.convert("L")).point(lambda v: 255 if v > 40 else 0).getbbox()
         if box:  # trim the white margins, keep a little padding
             pad = 36

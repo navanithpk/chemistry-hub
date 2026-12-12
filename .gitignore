@@ -7,6 +7,7 @@ library/pages/
 
 # Personal progress and the private tutor brief
 progress-data.json
+chemistry-progress-data.json
 progress.md
 mistakes-log.md
 review-queue.md

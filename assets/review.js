@@ -42,6 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </span>
       </div>`;
     HUB.math(box);
+    if (HUB.chem) HUB.chem(box);
     document.getElementById("flip").onclick = () => {
       box.querySelector(".back").style.display = "block";
       document.getElementById("flip").style.display = "none";

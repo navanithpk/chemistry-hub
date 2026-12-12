@@ -1,13 +1,13 @@
-// Physics Study Hub: shared engine.
+// Chemistry Study Hub: shared engine.
 // - HUB: saved progress (localStorage), dates, streak, LaTeX rendering
-// - HUBFILE: mirrors the progress into a JSON file the user picks (progress-data.json)
+// - HUBFILE: mirrors the progress into a JSON file the user picks (chemistry-progress-data.json)
 // - Lesson steps: one idea per screen, with prev/next and resume
 // - Walks: reveal a worked solution one line at a time
 // - "Your turn" boxes: solve on paper first, then reveal
 // - MCQs with instant feedback
 
 window.HUB = (() => {
-  const KEY = "physics-hub-v1";
+  const KEY = "chemistry-hub-v1";
   let S;
   try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
   const save = () => {
@@ -33,6 +33,37 @@ window.HUB = (() => {
       ],
       throwOnError: false,
     });
+  };
+  const chem = (el) => {
+    if (!el || !window.OCL) return;
+    const nodes = el.matches && el.matches("[data-smiles]") ? [el] : [...el.querySelectorAll("[data-smiles]")];
+    for (const n of nodes) {
+      if (n.dataset.rendered === "1") continue;
+      const smi = n.dataset.smiles;
+      if (!smi) continue;
+      try {
+        const m = OCL.Molecule.fromSmiles(smi);
+        const showCip = n.dataset.cip === "1";
+        if (showCip) m.ensureHelperArrays(OCL.Molecule.cHelperCIP);
+        const w = +(n.dataset.w || 260), h = +(n.dataset.h || 165);
+        const svg = m.toSVG(w, h, null, {
+          autoCrop: true,
+          autoCropMargin: 12,
+          fontWeight: "600",
+          strokeWidth: 1.6,
+          factorTextSize: 1.08,
+          suppressChiralText: true,
+          suppressCIPParity: !showCip,
+          suppressESR: true,
+        });
+        const cap = n.dataset.cap ? `<span class="chem-cap">${n.dataset.cap}</span>` : "";
+        n.innerHTML = svg + cap;
+        n.classList.add("chem-box");
+        n.dataset.rendered = "1";
+      } catch (e) {
+        console.warn("Invalid SMILES:", smi, e);
+      }
+    }
   };
   // Spaced repetition (Leitner boxes). Box n → next review after INTERVALS[n] days.
   const INTERVALS = [0, 1, 3, 7, 14, 30];
@@ -60,7 +91,7 @@ window.HUB = (() => {
     S.cards[id] = { box, due: addDays(days) };
     markActive(); save();
   };
-  return { S, save, today, addDays, markActive, streak, math, dueCards, newCards, rate, cardState };
+  return { S, save, today, addDays, markActive, streak, math, chem, dueCards, newCards, rate, cardState };
 })();
 
 // ---------- Progress file (auto-saved JSON) ----------
@@ -68,11 +99,11 @@ window.HUB = (() => {
 // user picked once. The file handle is remembered in IndexedDB. If localStorage is ever
 // wiped, the file is newer, and the page reloads with the file's data.
 window.HUBFILE = (() => {
-  const KEY = "physics-hub-v1";
+  const KEY = "chemistry-hub-v1";
   const ok = !!window.showSaveFilePicker && !!window.indexedDB;
   let handle = null, state = ok ? "none" : "unsupported", lastWrite = null, writing = null, again = false;
   const db = () => new Promise((res, rej) => {
-    const r = indexedDB.open("physics-hub-file", 1);
+    const r = indexedDB.open("chemistry-hub-file", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("h");
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
@@ -94,7 +125,7 @@ window.HUBFILE = (() => {
       do {
         again = false;
         const w = await handle.createWritable();
-        await w.write(JSON.stringify({ app: "physics-study-hub", version: 1, savedAt: HUB.S.savedAt || Date.now(), progress: HUB.S }, null, 1));
+        await w.write(JSON.stringify({ app: "chemistry-study-hub", version: 1, savedAt: HUB.S.savedAt || Date.now(), progress: HUB.S }, null, 1));
         await w.close();
         lastWrite = new Date();
       } while (again);
@@ -134,7 +165,7 @@ Cancel = replace the file with the progress in this window.`);
   const choose = async () => {
     let h;
     try {
-      h = await showSaveFilePicker({ id: "hub-progress", suggestedName: "progress-data.json", startIn: "documents",
+      h = await showSaveFilePicker({ id: "chem-hub-progress", suggestedName: "chemistry-progress-data.json", startIn: "documents",
         types: [{ description: "Study Hub progress", accept: { "application/json": [".json"] } }] });
     } catch (e) { return; } // picker cancelled
     await remember(h);
@@ -143,8 +174,8 @@ Cancel = replace the file with the progress in this window.`);
   const push = () => { if (state === "on") write(); };
   const backup = () => {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "physics-study-hub", version: 1, savedAt: HUB.S.savedAt || Date.now(), progress: HUB.S }, null, 1)], { type: "application/json" }));
-    a.download = "progress-data.json"; a.click();
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "chemistry-study-hub", version: 1, savedAt: HUB.S.savedAt || Date.now(), progress: HUB.S }, null, 1)], { type: "application/json" }));
+    a.download = "chemistry-progress-data.json"; a.click();
   };
 
   // Sidebar status line
@@ -379,7 +410,7 @@ function setupShell() {
   const items = [["index.html", "Home"], ["review.html", `Review <span class="pill" id="due-badge"></span>`], ["gym.html", "Gym"], ["library.html", "Library"], ["formulas.html", "Formulas"]];
   const bar = document.createElement("header");
   bar.className = "topbar";
-  bar.innerHTML = `<a class="brand" href="${root}index.html">⚛ Physics Study Hub</a>
+  bar.innerHTML = `<a class="brand" href="${root}index.html">⚛ Chemistry Study Hub</a>
     <button class="lessonsbtn" id="lessonsbtn" title="All lessons (shortcut: /)">☰ Lessons</button>
     ${items.map(([f, t]) => `<a href="${root}${f}" class="${onHref.endsWith(f) ? "on" : ""}">${t}</a>`).join("")}
     <span class="spacer"></span>
@@ -508,6 +539,7 @@ function setupBadges() {
 document.addEventListener("DOMContentLoaded", () => {
   setupShell();
   HUB.math(document.body);
+  HUB.chem(document.body);
   document.querySelectorAll(".try").forEach(setupTry);
   document.querySelectorAll(".walk").forEach(setupWalk);
   document.querySelectorAll(".opts[data-answer]").forEach(setupMCQ);

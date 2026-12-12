@@ -49,13 +49,14 @@
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const MODS = ["General", "Mathematical Methods", "Classical Mechanics", "Electromagnetic Theory", "Quantum Mechanics", "Thermo & Stat Physics", "Electronics & Experimental", "Atomic & Molecular", "Condensed Matter", "Nuclear & Particle"];
+  const MODS = ["Exam Practice", ...(window.MODULES || [])];
   const LV = { start: ["Start here", "g"], alt: ["Alternative", "y"], ref: ["Reference", "r"] };
   const B = LIBRARY.books;
   let html = "";
-  for (let m = 1; m <= 9; m++) {
+  for (let m = 0; m < MODS.length; m++) {
     const list = Object.entries(B).filter(([, b]) => b.module === m);
-    html += `<h3>${m} · ${MODS[m]}</h3><div class="grid">` + list.map(([k, b]) => `
+    if (!list.length) continue;
+    html += `<h3>${m === 0 ? "Exam Practice" : `${m - 1} · ${MODS[m]}`}</h3><div class="grid">` + list.map(([k, b]) => `
       <div class="card"><span class="tier ${LV[b.level][1]}">${LV[b.level][0]}</span>
         <b>${b.title}</b><span style="color:var(--muted)">${b.author}</span>
         <p style="margin:.5rem 0">${b.why}</p>${b.note ? `<p style="margin:.3rem 0;color:var(${b.note.startsWith("⚠️") ? "--warm" : "--muted"})">${b.note}</p>` : ""}

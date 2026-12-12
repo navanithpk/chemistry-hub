@@ -38,6 +38,14 @@ DATE = re.compile(r"\[\s*((?:\d{1,2}\s+)?(?:june|dec|nov|sept?|feb|july)\.?\s*[-
 FIXES = {
     "t15B123": ("b", "The printed key says (c), but it puts benzoic acid first, and the book's own explanation "
                      "gives C > B > A, which is option (b)."),
+    "t04B048": ("d", "The printed key says (b). Xenon gives away an electron to PtF6 (a base) and XeF4 accepts "
+                     "a fluoride ion (an acid), so (d) is correct, as the book's own solution says."),
+    "t05B004": ("b", "The printed key says 5 isomers. [Ru(bpy)2Cl2] has three: trans, and the two enantiomers "
+                     "of cis."),
+    "t08B011": ("c", "The printed key says +1 because it treats tropylium as neutral. Tropylium is the cation "
+                     "C7H7+, so in a complex of total charge +1 the molybdenum is 0."),
+    "t13C002": ("b", "The printed key uses a shift of 4B. The first rotational Raman Stokes line (J = 0 to 2) is "
+                     "shifted by 6B = 12 cm-1, giving 20475 cm-1."),
 }
 
 

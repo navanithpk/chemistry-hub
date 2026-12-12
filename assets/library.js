@@ -21,6 +21,7 @@ window.LIBRARY = {
     miessler: { module: 4, title: "Inorganic Chemistry", author: "Miessler & Tarr", level: "start", why: "Symmetry and point groups, molecular orbitals, VSEPR, coordination bonding/spectra, organometallics and cluster compounds.", file: "miessler.pdf", have: true, offsets: [[1, 9], [52, 10], [120, 9], [132, 7], [166, 5], [208, 3], [241, 1], [300, -1], [340, -6], [380, -8], [414, -10], [455, -13], [464, -14], [521, -20], [524, -19], [557, -23], [595, -26]], edition: "3rd edition", note: "The scan omits several pages across chapters (for example 110–119, 130–131, 463); the readings avoid them and the offset table tracks every shift." },
     huheey: { module: 4, title: "Inorganic Chemistry: Principles of Structure and Reactivity", author: "Huheey, Keiter & Keiter", level: "ref", why: "The deeper reference for periodic trends, Bent's rule, coordination spectra/mechanisms, organometallics and cage clusters.", file: "huheey.djvu", have: true, offsets: [[1, 17], [477, 13], [509, 11], [557, 3], [609, 1], [631, -1], [735, -5]], edition: "4th edition (DjVu)", note: "Some pages between Ch. 11 and Ch. 15 are omitted in the scan; the offset table tracks every jump." },
     jd_lee: { module: 4, title: "Concise Inorganic Chemistry", author: "J. D. Lee (adapted by S. Guha)", level: "alt", why: "Descriptive main-group, silicate, borane, coordination and metallurgy reference.", file: "jd-lee.pdf", have: true, offset: 32, edition: "Adapted JEE Main & Advanced (2021)" },
+    skoog: { module: 10, title: "Fundamentals of Analytical Chemistry", author: "D. A. Skoog, D. M. West, F. J. Holler & S. R. Crouch", level: "start", why: "Errors and statistics, calibration, titrations, electrochemical and spectroscopic methods, and separations.", file: "skoog.pdf", have: true, offset: 42, edition: "9th edition (Cengage, 2014)" },
     arnikar: { module: 10, title: "Essentials of Nuclear Chemistry (publisher's sample)", author: "H. J. Arnikar", level: "alt", why: "The nucleus, nuclear stability, binding energy and the source of nuclear power.", file: "arnikar.pdf", have: true, offset: 17, edition: "4th revised edition (New Age, sample)", note: "⚠️ This is only a sample: front matter, contents and Chapter 1 (pages 1–18). Decay, reactions and activation analysis are not in it." },
     // 5 · Coordination, Organometallics & Bioinorganic
     gupta_elias: { module: 5, title: "Basic Organometallic Chemistry", author: "B. D. Gupta & A. J. Elias", level: "start", why: "Organometallic reaction types, the 18-electron rule, metal carbonyls, clusters and catalytic cycles at the level CSIR asks.", file: "gupta-elias.pdf", have: true, offset: 22, edition: "2nd edition" },
@@ -53,6 +54,33 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "anal-01": {
+      3: [{ book: "skoog", where: "§31C Separation by extraction", pages: [852, 857] }],
+      4: [{ book: "skoog", where: "§31E Chromatography: elution and retention", pages: [861, 868] }],
+      5: [{ book: "skoog", where: "§31E Band broadening, column efficiency and resolution", pages: [868, 880] }],
+      6: [{ book: "skoog", where: "§31D Separating ions by ion exchange", pages: [857, 860] },
+           { book: "skoog", where: "§33D–33E Ion and size-exclusion chromatography", pages: [925, 930] }]
+    },
+    "anal-02": {
+      3: [{ book: "skoog", where: "§23D–23E Polarography and cyclic voltammetry", pages: [633, 638] },
+           { book: "skoog", where: "§23H Stripping methods", pages: [643, 645] }],
+      4: [{ book: "skoog", where: "§22D Coulometric methods", pages: [594, 603] },
+           { book: "skoog", where: "§26A-4 Photometric titrations", pages: [739, 741] }],
+      6: [{ book: "skoog", where: "§24C Absorption of radiation", pages: [658, 665] },
+           { book: "skoog", where: "§28D Atomic absorption spectrometry", pages: [790, 798] }]
+    },
+    "phys-07": {
+      3: [{ book: "skoog", where: "§5B Systematic errors", pages: [87, 92] }],
+      4: [{ book: "skoog", where: "§6B Statistical treatment of random errors", pages: [98, 106] }],
+      5: [{ book: "skoog", where: "§6D Reporting computed data", pages: [115, 119] }],
+      6: [{ book: "skoog", where: "§6C Standard deviation of calculated results", pages: [110, 115] }],
+      7: [{ book: "skoog", where: "§7A Confidence intervals", pages: [124, 129] }],
+      8: [{ book: "skoog", where: "§7B Hypothesis testing", pages: [129, 138] },
+           { book: "skoog", where: "§7D Detection of gross errors", pages: [146, 149] }],
+      9: [{ book: "skoog", where: "§8D-2 External standard calibration and least squares", pages: [171, 180] }],
+      10: [{ book: "skoog", where: "§8D-1 Comparison with standards", pages: [167, 171] },
+           { book: "skoog", where: "§8E Figures of merit and detection limit", pages: [186, 188] }]
+    },
     "anal-05": {
       3: [{ book: "arnikar", where: "§1.4.2 The neutron to proton ratio and radioactivity", pages: [8, 9] }],
       4: [{ book: "arnikar", where: "§1.4.4 Binding energy", pages: [10, 12] }],

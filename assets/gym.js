@@ -529,7 +529,7 @@
         const ir = v1 + v3;
         return {
           q: `The molecule $${M.n}$ has $C_{3v}$ symmetry (${M.N} atoms; ${M.N === 4 ? "one atom lies on the $C_3$ axis besides the central atom" : "two atoms lie on the $C_3$ axis"}; ${M.u} atoms lie in each $\\sigma_v$ plane). Find $\\Gamma_{\\text{vib}}$ and the number of IR-active fundamental vibrations. Take $\\Gamma_{\\text{trans}} = A_1 + E$ and $\\Gamma_{\\text{rot}} = A_2 + E$; $A_1$ and $E$ modes are IR active.`,
-          a: `$\\Gamma_{\\text{vib}} = ${vib}$; ${ir}$ IR-active fundamentals`,
+          a: `$\\Gamma_{\\text{vib}} = ${vib}$; $${ir}$ IR-active fundamentals`,
           steps: [
             `Characters of $\\Gamma_{3N}$: (unshifted atoms) $\\times$ (contribution per atom: $E$: 3, $C_3$: 0, $\\sigma_v$: 1).`,
             `$\\chi(E) = ${M.N}\\times3 = ${c[0]}$, $\\chi(C_3) = ${M.N === 4 ? 1 : 2}\\times0 = 0$, $\\chi(\\sigma_v) = ${M.u}\\times1 = ${M.u}$.`,

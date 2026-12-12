@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Chemical kinetics · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="phys-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Chemical kinetics</h1>
+  <p class="meta">Module 8 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · How fast, and by what route?</h2>
+    <p>Hydrogen and oxygen can sit together in a balloon for years. One spark and they explode.</p>
+    <div class="idea">Kinetics measures how fast a reaction goes, and the rate law gives clues about its mechanism.</div>
+    <p>CSIR asks for order, half-life, Arrhenius, steady state, enzymes, salt effects and theories of rates.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) What are the units of a first-order rate constant? <br>
+      (2) How does the half-life of a first-order reaction depend on the initial concentration? <br>
+      (3) Write the Arrhenius equation. <br>
+      (4) What does a catalyst change, and what does it leave unchanged? <br>
+      (5) What is assumed in the steady-state approximation?
+      <div class="walk">
+        <div class="ln">(1) s⁻¹.</div>
+        <div class="ln">(2) It does not depend on it.</div>
+        <div class="ln">(3) $k = Ae^{-E_a/RT}$.</div>
+        <div class="ln">(4) It changes the path and the rate, not the equilibrium constant.</div>
+        <div class="ln">(5) A reactive intermediate is formed and used at equal rates.</div>
+      </div>
+    </div>
+    <div class="remember">A catalyst lowers the barrier for both directions equally, so $K$ does not change.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Rate laws">
+    <h2>Step 3 · Order and integrated forms</h2>
+    <p>A rate law is found by experiment. You cannot read it from the balanced equation.</p>
+    <div class="idea">Rate $= k[\mathrm A]^a[\mathrm B]^b$, with overall order $a + b$. The units of $k$ are (concentration)$^{1-n}$ s⁻¹.</div>
+    <table><tr><th>Order</th><th>Integrated law</th><th>Straight-line plot</th><th>Half-life</th></tr><tr><td>0</td><td>$[A] = [A]_0 - kt$</td><td>$[A]$ against $t$</td><td>$[A]_0/2k$</td></tr><tr><td>1</td><td>$\ln[A] = \ln[A]_0 - kt$</td><td>$\ln[A]$ against $t$</td><td>$\ln 2/k$</td></tr><tr><td>2</td><td>$1/[A] = 1/[A]_0 + kt$</td><td>$1/[A]$ against $t$</td><td>$1/k[A]_0$</td></tr></table>
+    <p>Here $k$ is defined by $-d[\mathrm A]/dt = k[\mathrm A]^n$.</p>
+    <div class="example"><span class="tagline">Worked example: a first-order reaction has a half-life of 30 s. What fraction of the reactant remains after 90 s?</span>
+      <div class="walk">
+        <div class="ln">$90/30 = 3$ half-lives.</div>
+        <div class="ln">Fraction $= (1/2)^3 = 1/8$.</div>
+        <div class="ln">$k = 0.693/30 = 0.0231$ s⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A second-order reaction $2\mathrm A \to$ products obeys $-d[\mathrm A]/dt = k[\mathrm A]^2$ with $k = 0.50$ L mol⁻¹ s⁻¹ and $[\mathrm A]_0 = 0.10$ mol L⁻¹. Find the time needed for 75 % of A to react.
+      <div class="hint">At that time $[\mathrm A] = 0.025$ mol L⁻¹.</div>
+      <div class="walk">
+        <div class="ln">$kt = 1/0.025 - 1/0.10 = 40 - 10 = 30$ L mol⁻¹.</div>
+        <div class="ln">$t = 30/0.50 = 60$ s.</div>
+      </div>
+    </div>
+    <div class="remember">Straight line: $[A]$ (zero), $\ln[A]$ (first), $1/[A]$ (second).</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Finding the order">
+    <h2>Step 4 · Half-lives tell the story</h2>
+    <p>Start twice as concentrated and time the half-life again.</p>
+    <div class="idea">$t_{1/2} \propto [\mathrm A]_0^{\,1-n}$.</div>
+    <p>For $n \ne 1$: $t_{1/2} = \dfrac{2^{n-1} - 1}{(n-1)\,k[\mathrm A]_0^{\,n-1}}$.</p>
+    <p>The initial-rate method does the same job: rate$_0 \propto [\mathrm A]_0^{\,n}$.</p>
+    <div class="example"><span class="tagline">Worked example: the half-life is 100 s at 0.10 mol L⁻¹ and 50 s at 0.20 mol L⁻¹. Find the order.</span>
+      <div class="walk">
+        <div class="ln">Doubling $[A]_0$ halves $t_{1/2}$: $2^{1-n} = 2^{-1}$.</div>
+        <div class="ln">$n = 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The half-life of a reaction is 40 s when the initial concentration is 0.20 mol L⁻¹ and 160 s when it is 0.10 mol L⁻¹. Determine the order of the reaction.
+      <div class="walk">
+        <div class="ln">$160/40 = 4 = (0.10/0.20)^{1-n} = 2^{n-1}$.</div>
+        <div class="ln">$n - 1 = 2$, so $n = 3$.</div>
+      </div>
+    </div>
+    <div class="remember">$t_{1/2} \propto [A]_0^{1-n}$. Third order: $t_{1/2} = 3/(2k[A]_0^2)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Temperature">
+    <h2>Step 5 · Arrhenius and the energy barrier</h2>
+    <p>Food keeps longer in a fridge.</p>
+    <div class="idea">$k = Ae^{-E_a/RT}$, and in general $E_a = RT^2\,\dfrac{d\ln k}{dT}$.</div>
+    <p>Between two temperatures: $\ln\dfrac{k_2}{k_1} = \dfrac{E_a}{R}\left(\dfrac1{T_1} - \dfrac1{T_2}\right)$.</p>
+    <p>A plot of $\ln k$ against $1/T$ has slope $-E_a/R$.</p>
+    <div class="example"><span class="tagline">Worked example: a rate constant doubles between 298 K and 308 K. Find $E_a$.</span>
+      <div class="walk">
+        <div class="ln">$1/298 - 1/308 = 1.090\times10^{-4}$ K⁻¹.</div>
+        <div class="ln">$E_a = R\ln 2/(1.090\times10^{-4}) = 52.9$ kJ mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The activation energy of a reaction is 100 kJ mol⁻¹. By what factor does its rate constant increase from 300 K to 310 K? ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$E_a/R = 12028$ K.</div>
+        <div class="ln">$1/300 - 1/310 = 1.075\times10^{-4}$ K⁻¹.</div>
+        <div class="ln">Factor $= e^{1.293} = 3.65$.</div>
+      </div>
+    </div>
+    <div class="remember">$E_a = RT^2\,d\ln k/dT$. For $k = AT^me^{-E_0/RT}$, $E_a = E_0 + mRT$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Mechanisms">
+    <h2>Step 6 · Steady state and pre-equilibrium</h2>
+    <p>Most reactions run through short-lived intermediates that you cannot bottle.</p>
+    <div class="idea">Steady state: set $d[\text{intermediate}]/dt = 0$. Pre-equilibrium: a fast reversible step stays at equilibrium before a slow step.</div>
+    <div class="example"><span class="tagline">Worked example: ozone decomposes by O₃ ⇌ O₂ + O ($k_1$, $k_{-1}$) and O₃ + O → 2 O₂ ($k_2$). Find the rate law.</span>
+      <div class="walk">
+        <div class="ln">$d[\mathrm O]/dt = k_1[\mathrm{O_3}] - k_{-1}[\mathrm{O_2}][\mathrm O] - k_2[\mathrm O][\mathrm{O_3}] = 0$.</div>
+        <div class="ln">$[\mathrm O] = k_1[\mathrm{O_3}]/(k_{-1}[\mathrm{O_2}] + k_2[\mathrm{O_3}])$.</div>
+        <div class="ln">$-d[\mathrm{O_3}]/dt = 2k_2[\mathrm O][\mathrm{O_3}] = \dfrac{2k_1k_2[\mathrm{O_3}]^2}{k_{-1}[\mathrm{O_2}] + k_2[\mathrm{O_3}]}$.</div>
+        <div class="ln">If $k_{-1}[\mathrm{O_2}] \gg k_2[\mathrm{O_3}]$: second order in O₃ and order −1 in O₂.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The reaction 2 NO + O₂ → 2 NO₂ proceeds through a rapid equilibrium 2 NO ⇌ N₂O₂ (equilibrium constant $K$) followed by the slow step N₂O₂ + O₂ → 2 NO₂ (rate constant $k_2$). Derive the rate law for the slow step.
+      <div class="walk">
+        <div class="ln">$[\mathrm{N_2O_2}] = K[\mathrm{NO}]^2$.</div>
+        <div class="ln">Rate $= k_2K[\mathrm{NO}]^2[\mathrm{O_2}]$.</div>
+      </div>
+    </div>
+    <div class="remember">Write $d[I]/dt = 0$, solve for $[I]$, and substitute into the product-forming step.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Lindemann and chains">
+    <h2>Step 7 · Collisions first, then reaction</h2>
+    <p>How can a single molecule react "by itself" if it needs energy from a collision?</p>
+    <div class="idea">Lindemann: $\mathrm{A + M \rightleftharpoons A^* + M}$, then $\mathrm{A^* \to P}$. So $k_{uni} = \dfrac{k_1k_2[\mathrm M]}{k_{-1}[\mathrm M] + k_2}$: first order at high pressure, second order at low pressure.</div>
+    <p>A chain reaction has initiation, propagation and termination steps.</p>
+    <p>For H₂ + Br₂ the rate law is $k[\mathrm{H_2}][\mathrm{Br_2}]^{1/2}/(1 + k'[\mathrm{HBr}]/[\mathrm{Br_2}])$: fractional orders are a sign of a chain.</p>
+    <div class="example"><span class="tagline">Worked example: derive the Lindemann expression.</span>
+      <div class="walk">
+        <div class="ln">$d[\mathrm A^*]/dt = k_1[\mathrm A][\mathrm M] - k_{-1}[\mathrm A^*][\mathrm M] - k_2[\mathrm A^*] = 0$.</div>
+        <div class="ln">$[\mathrm A^*] = k_1[\mathrm A][\mathrm M]/(k_{-1}[\mathrm M] + k_2)$.</div>
+        <div class="ln">Rate $= k_2[\mathrm A^*]$, so $k_{uni} = k_1k_2[\mathrm M]/(k_{-1}[\mathrm M] + k_2)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      From the Lindemann expression for $k_{uni}$, state which plot gives a straight line and what its slope and intercept are.
+      <div class="hint">Take the reciprocal.</div>
+      <div class="walk">
+        <div class="ln">$1/k_{uni} = k_{-1}/(k_1k_2) + 1/(k_1[\mathrm M])$.</div>
+        <div class="ln">Plot $1/k_{uni}$ against $1/[\mathrm M]$: slope $1/k_1$, intercept $k_{-1}/k_1k_2$.</div>
+      </div>
+    </div>
+    <div class="remember">Lindemann: high pressure gives first order, low pressure gives second order.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Enzymes">
+    <h2>Step 8 · Michaelis–Menten</h2>
+    <p>An enzyme has only so many active sites. Once they are full, adding substrate does nothing.</p>
+    <div class="idea">$v = \dfrac{V_{max}[\mathrm S]}{K_M + [\mathrm S]}$, with $V_{max} = k_2[\mathrm E]_0$ and $K_M = (k_{-1} + k_2)/k_1$.</div>
+    <p>$K_M$ is the substrate concentration at half of $V_{max}$.</p>
+    <p>Turnover number $k_{cat} = V_{max}/[\mathrm E]_0$.</p>
+    <p>Lineweaver–Burk: $\dfrac1v = \dfrac{K_M}{V_{max}}\dfrac1{[\mathrm S]} + \dfrac1{V_{max}}$.</p>
+    <div class="example"><span class="tagline">Worked example: $K_M = 2$ mM and $V_{max} = 10$ μM s⁻¹. Find the rate when $[\mathrm S] = 6$ mM.</span>
+      <div class="walk">
+        <div class="ln">$v = 10 \times 6/(2 + 6)$.</div>
+        <div class="ln">$v = 7.5$ μM s⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A Lineweaver–Burk plot has a slope of 40 s and an intercept of $5.0\times10^3$ L s mol⁻¹. Calculate $V_{max}$ and $K_M$.
+      <div class="walk">
+        <div class="ln">$V_{max} = 1/\text{intercept} = 2.0\times10^{-4}$ mol L⁻¹ s⁻¹.</div>
+        <div class="ln">$K_M = \text{slope}/\text{intercept} = 40/(5.0\times10^3) = 8.0\times10^{-3}$ mol L⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">Lineweaver–Burk: intercept $1/V_{max}$, slope $K_M/V_{max}$, so $K_M$ = slope/intercept.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Theories of rates">
+    <h2>Step 9 · Collisions and the transition state</h2>
+    <p>To react, molecules must meet, with enough energy and the right orientation.</p>
+    <div class="idea">Collision theory: $k = P\,N_A\sigma\sqrt{8k_BT/\pi\mu}\,e^{-E_a/RT}$. Transition state theory: $k = \dfrac{k_BT}{h}e^{\Delta^\ddagger S/R}e^{-\Delta^\ddagger H/RT}$.</div>
+    <p>So the pre-exponential factor scales as $d^2/\sqrt{\mu}$, with $d$ the mean of the two diameters.</p>
+    <p>In transition state theory one loose vibration of the complex has $q = k_BT/h\nu$, which produces the factor $k_BT/h$.</p>
+    <p>(This $k$ is for a first-order step; a second-order step needs a standard concentration.)</p>
+    <div class="example"><span class="tagline">Worked example: two reactions have the same collision diameter. Their reduced masses are 4 and 16. Compare the pre-exponential factors.</span>
+      <div class="walk">
+        <div class="ln">$A \propto 1/\sqrt\mu$.</div>
+        <div class="ln">$A_1/A_2 = \sqrt{16/4} = 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A unimolecular reaction has $\Delta^\ddagger G = 80$ kJ mol⁻¹ at 300 K. Estimate its rate constant from transition state theory. ($k_BT/h = 6.25\times10^{12}$ s⁻¹ at 300 K, $R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$\Delta^\ddagger G/RT = 80000/(8.314 \times 300) = 32.07$.</div>
+        <div class="ln">$k = 6.25\times10^{12} \times e^{-32.07} = 0.073$ s⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">Bimolecular association has negative $\Delta^\ddagger S$. Gas phase: $E_a = \Delta^\ddagger H + 2RT$ (bimolecular), $\Delta^\ddagger H + RT$ (unimolecular).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Salt effect">
+    <h2>Step 10 · Ions in a crowd</h2>
+    <p>Add an inert salt and some ionic reactions speed up while others slow down.</p>
+    <div class="idea">$\log\dfrac{k}{k_0} = 2A z_Az_B\sqrt I \approx 1.02\,z_Az_B\sqrt I$ for water at 298 K.</div>
+    <p>Like charges ($z_Az_B &gt; 0$): rate rises with ionic strength.</p>
+    <p>Unlike charges: rate falls. One neutral reactant: almost no effect.</p>
+    <div class="example"><span class="tagline">Worked example: for S₂O₈²⁻ + I⁻ at ionic strength 0.010 mol L⁻¹, find $k/k_0$.</span>
+      <div class="walk">
+        <div class="ln">$z_Az_B = (-2)(-1) = +2$.</div>
+        <div class="ln">$\log(k/k_0) = 1.02 \times 2 \times 0.10 = 0.204$.</div>
+        <div class="ln">$k/k_0 = 1.60$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For the reaction of [Co(NH₃)₅Br]²⁺ with OH⁻ in water at 298 K, calculate the ratio $k/k_0$ at an ionic strength of 0.040 mol L⁻¹.
+      <div class="walk">
+        <div class="ln">$z_Az_B = (+2)(-1) = -2$.</div>
+        <div class="ln">$\log(k/k_0) = 1.02 \times (-2) \times 0.20 = -0.408$.</div>
+        <div class="ln">$k/k_0 = 0.39$.</div>
+      </div>
+    </div>
+    <div class="remember">Slope of $\log k$ against $\sqrt I$ is about $1.02\,z_Az_B$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Surfaces">
+    <h2>Step 11 · Langmuir adsorption</h2>
+    <p>A surface is like a car park with a fixed number of spaces.</p>
+    <div class="idea">Langmuir: $\theta = \dfrac{Kp}{1 + Kp}$, with $K = k_a/k_d$. For dissociative adsorption $Kp$ is replaced by $\sqrt{Kp}$.</div>
+    <p>A surface reaction with rate $k\theta$ is first order at low pressure and zero order at high pressure.</p>
+    <div class="example"><span class="tagline">Worked example: at what pressure is half of the surface covered?</span>
+      <div class="walk">
+        <div class="ln">$0.5 = Kp/(1 + Kp)$.</div>
+        <div class="ln">$p = 1/K$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      CSIR-NET June 2017, Q101. At a pressure of 25 torr, 10 % of the sites of a charcoal surface are occupied by O₂. Assuming Langmuir adsorption, find the ratio of the adsorption to the desorption rate constant.
+      <div class="walk">
+        <div class="ln">$K = \theta/[(1-\theta)p]$.</div>
+        <div class="ln">$K = 0.1/(0.9 \times 25) = 4.4\times10^{-3}$ torr⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">Langmuir: $\theta = Kp/(1+Kp)$; a plot of $p/\theta$ against $p$ is a straight line.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2016, Part B, Q54</span>
+      A reaction has an activation energy of 49.8 kJ mol⁻¹. Find $k_{600}/k_{300}$. ($R = 8.3$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$E_a/R = 6000$ K.</div>
+        <div class="ln">$1/300 - 1/600 = 1/600$ K⁻¹.</div>
+        <div class="ln">$\ln(k_{600}/k_{300}) = 10$, so the ratio is $e^{10}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2016, Part C, Q137</span>
+      A + B ⇌ 2C is fast and A + C → D is slow. By what factor does the rate of formation of D rise when [A] is doubled?
+      <div class="hint">Find [C] from the fast equilibrium.</div>
+      <div class="walk">
+        <div class="ln">$[\mathrm C] = \sqrt{K[\mathrm A][\mathrm B]}$.</div>
+        <div class="ln">Rate $= k_2[\mathrm A][\mathrm C] \propto [\mathrm A]^{3/2}$.</div>
+        <div class="ln">Factor $= 2^{3/2} = 2\sqrt2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2016, Part C, Q136</span>
+      Find the half-life of a third-order reaction 3C → products with initial concentration $C_0$, taking $-dC/dt = kC^3$.
+      <div class="walk">
+        <div class="ln">$1/C^2 = 1/C_0^2 + 2kt$.</div>
+        <div class="ln">At $C = C_0/2$: $4/C_0^2 - 1/C_0^2 = 2kt$.</div>
+        <div class="ln">$t_{1/2} = 3/(2kC_0^2)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2017, Part C, Q119</span>
+      Half-lives are measured for A + B: with $[A]_0 = 500$ μM, $t_{1/2} = 60$ s for $[B]_0 = 10$ and 20 μM. With $[B]_0 = 500$ μM, $t_{1/2} = 60$ s for $[A]_0 = 10$ μM and 30 s for $[A]_0 = 20$ μM. Find the rate law.
+      <div class="walk">
+        <div class="ln">A in excess: $t_{1/2}$ of B does not change with $[B]_0$, so first order in B.</div>
+        <div class="ln">B in excess: $t_{1/2}$ of A halves when $[A]_0$ doubles, so second order in A.</div>
+        <div class="ln">Rate $= k[\mathrm A]^2[\mathrm B]$.</div>
+      </div>
+    </div>
+    <div class="remember">With one reactant in large excess, the half-life tells the order of the other one.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) CSIR-NET June 2019, Q58. The half-life of a reaction is inversely proportional to the square of the reactant concentration. What is the order?
+      <div class="walk">
+        <div class="ln">$1 - n = -2$, so $n = 3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) CSIR-NET June 2015, Q63. For $k = AT^2e^{-E_0/RT}$, what is the activation energy?
+      <div class="walk">
+        <div class="ln">$\ln k = \ln A + 2\ln T - E_0/RT$.</div>
+        <div class="ln">$E_a = RT^2\,d\ln k/dT = E_0 + 2RT$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) CSIR-NET December 2017, Q117. A plot of 1/rate against 1/[S] for an enzyme has slope 300 and intercept $2\times10^5$ (concentration in mol L⁻¹). Find $K_M$.
+      <div class="walk">
+        <div class="ln">$K_M$ = slope/intercept $= 300/(2\times10^5)$.</div>
+        <div class="ln">$K_M = 1.5\times10^{-3}$ mol L⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) CSIR-NET December 2018, Q120. Ozone decomposes by O₃ ⇌ O₂ + O followed by O₃ + O → 2 O₂. What is the order in ozone when $k_{-1}[\mathrm{O_2}] \ll k_2[\mathrm{O_3}]$?
+      <div class="walk">
+        <div class="ln">The expression of Step 6 becomes $2k_1[\mathrm{O_3}]$.</div>
+        <div class="ln">First order: the first step now controls the rate.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) For consecutive first-order reactions A → B → C with rate constants $k_1 \ne k_2$, find the time at which [B] is largest.
+      <div class="hint">$[B] = \dfrac{k_1[A]_0}{k_2 - k_1}(e^{-k_1t} - e^{-k_2t})$.</div>
+      <div class="walk">
+        <div class="ln">Set $d[\mathrm B]/dt = 0$: $-k_1e^{-k_1t} + k_2e^{-k_2t} = 0$.</div>
+        <div class="ln">$k_2/k_1 = e^{(k_2 - k_1)t}$.</div>
+        <div class="ln">$t_{max} = \dfrac{\ln(k_2/k_1)}{k_2 - k_1}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why can the order of a reaction differ from its stoichiometric coefficients? (2) Why does a gas-phase unimolecular reaction change order as the pressure falls?
+      <div class="walk">
+        <div class="ln">(1) The overall equation is a sum of steps; the rate depends on the slow step and what feeds it.</div>
+        <div class="ln">(2) At low pressure, activating collisions are too rare and become the slow step.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -32,7 +32,12 @@ window.LESSONS = [
   { id: "hsc-03", module: 7, n: "03", title: "Coordination compounds & metallurgy", file: "higher-secondary/03-coordination-metallurgy.html", ready: true },
   { id: "hsc-04", module: 7, n: "04", title: "General organic chemistry & hydrocarbons", file: "higher-secondary/04-goc-hydrocarbons.html", ready: true },
   { id: "hsc-05", module: 7, n: "05", title: "Biomolecules, polymers & chemistry in everyday life", file: "higher-secondary/05-biomolecules-everyday.html", ready: true },
-  { id: "hsc-jee", module: 7, n: "★", title: "JEE Chemistry problem suite (Main & Advanced)", file: "higher-secondary/jee-chemistry-suite.html", ready: true }
+  { id: "hsc-jee", module: 7, n: "★", title: "JEE Chemistry problem suite (Main & Advanced)", file: "higher-secondary/jee-chemistry-suite.html", ready: true },
+  { id: "phys-01", module: 8, n: "01", title: "Chemical thermodynamics", file: "physical/01-thermodynamics.html", ready: true },
+  { id: "phys-02", module: 8, n: "02", title: "Statistical mechanics", file: "physical/02-statistical-mechanics.html", ready: true },
+  { id: "phys-03", module: 8, n: "03", title: "Chemical kinetics", file: "physical/03-kinetics.html", ready: true },
+  { id: "phys-04", module: 8, n: "04", title: "Electrochemistry", file: "physical/04-electrochemistry.html", ready: true },
+  { id: "phys-05", module: 8, n: "05", title: "Polymer chemistry", file: "physical/05-polymers.html", ready: true }
 ];
 window.MODULES = [
   "Mathematical Methods",
@@ -42,5 +47,6 @@ window.MODULES = [
   "Coordination, Organometallics & Bioinorganic",
   "Organic Mechanisms, Reagents & Stereochemistry",
   "Organic Spec, Pericyclic, Photo & Heterocycles",
-  "Higher Secondary Foundations (JEE / NCERT)"
+  "Higher Secondary Foundations (JEE / NCERT)",
+  "Physical Chemistry"
 ];

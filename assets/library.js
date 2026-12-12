@@ -34,11 +34,11 @@ window.LIBRARY = {
     singh_pericyclic: { module: 7, title: "Photochemistry and Pericyclic Reactions", author: "J. Singh & J. Singh", level: "start", why: "Woodward-Hoffmann rules and photochemistry in the form CSIR tests them.", file: "singh-pericyclic.pdf", have: true, offset: 15, edition: "3rd edition" },
     joule_mills: { module: 7, title: "Heterocyclic Chemistry", author: "J. A. Joule & K. Mills", level: "start", why: "Why each heterocycle reacts where it does, and how it is made.", file: "joule-mills.pdf", have: true, offset: 20, edition: "4th edition" },
     finar_2: { module: 7, title: "Organic Chemistry, Volume 2: Stereochemistry and the Chemistry of Natural Products", author: "I. L. Finar", level: "ref", why: "Carbohydrates, amino acids, proteins, nucleic acids, terpenes, steroids and alkaloids.", file: "finar-vol2.pdf", have: true, offset: 16, edition: "4th edition (scan)" },
-    // Physical chemistry (module 9 = the extra heading in library.html; no lessons of its own yet)
+    // Physical chemistry (module 9 = Physical Chemistry)
     mcquarrie_simon: { module: 9, title: "Physical Chemistry: A Molecular Approach", author: "D. A. McQuarrie & J. D. Simon", level: "start", why: "Thermodynamics, group theory, spectroscopy and kinetics built up from quantum mechanics.", file: "mcquarrie-simon.pdf", have: true, offset: 24, edition: "1st edition (1997)" },
-    laidler: { module: 9, title: "Chemical Kinetics", author: "Keith J. Laidler", level: "start", why: "Rate laws, theories of rates, surface, chain, photochemical and enzyme reactions.", file: "laidler.pdf", have: true, offsets: [[1, 13], [54, 11], [244, 9]], edition: "Scan (no text layer)", note: "No kinetics lesson yet. Open the book from this page." },
-    glasstone: { module: 9, title: "An Introduction to Electrochemistry", author: "Samuel Glasstone", level: "start", why: "Conductance, transport numbers, activity, cells, electrode potentials, overvoltage.", file: "glasstone.pdf", have: true, offset: 14, edition: "1942 text (scan)", note: "No electrochemistry lesson yet. Open the book from this page." },
-    mcquarrie_statmech: { module: 9, title: "Statistical Mechanics", author: "Donald A. McQuarrie", level: "ref", why: "Ensembles, partition functions, quantum statistics, crystals and gases.", file: "mcquarrie-statmech.pdf", have: true, offsets: [[1, 17], [593, 16], [631, 15]], edition: "Harper & Row, 1976", note: "No statistical mechanics lesson yet. Open the book from this page." },
+    laidler: { module: 9, title: "Chemical Kinetics", author: "Keith J. Laidler", level: "start", why: "Rate laws, theories of rates, surface, chain, photochemical and enzyme reactions.", file: "laidler.pdf", have: true, offsets: [[1, 13], [54, 11], [244, 9]], edition: "Scan (no text layer)" },
+    glasstone: { module: 9, title: "An Introduction to Electrochemistry", author: "Samuel Glasstone", level: "start", why: "Conductance, transport numbers, activity, cells, electrode potentials, overvoltage.", file: "glasstone.pdf", have: true, offset: 14, edition: "1942 text (scan)" },
+    mcquarrie_statmech: { module: 9, title: "Statistical Mechanics", author: "Donald A. McQuarrie", level: "ref", why: "Ensembles, partition functions, quantum statistics, crystals and gases.", file: "mcquarrie-statmech.pdf", have: true, offsets: [[1, 17], [593, 16], [631, 15]], edition: "Harper & Row, 1976" },
     gowariker: { module: 9, title: "Polymer Science", author: "V. R. Gowariker, N. V. Viswanathan & J. Sreedhar", level: "start", why: "Polymerisation chemistry and kinetics, molecular weights, glass transition and solutions.", file: "gowariker.pdf", have: true, offsets: [[1, 8], [251, 4], [304, -33], [371, -34]], edition: "1986", note: "⚠️ This scan is a partial preview: a number of pages are missing, mostly in the later chapters." }
   },
 
@@ -52,6 +52,67 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "phys-01": {
+      3: [{ book: "mcquarrie_simon", where: "§19-1 to 19-3 Work, heat and the First Law", pages: [766, 774] }],
+      4: [{ book: "mcquarrie_simon", where: "§19-4 and 19-5 Adiabatic processes", pages: [774, 779] }],
+      5: [{ book: "mcquarrie_simon", where: "§20-3 and 20-4 Entropy as a state function and the Second Law", pages: [821, 829] }],
+      6: [{ book: "mcquarrie_simon", where: "§22-1 and 22-2 Helmholtz and Gibbs energies", pages: [881, 888] }],
+      7: [{ book: "mcquarrie_simon", where: "§22-3 Maxwell relations", pages: [888, 893] }],
+      8: [{ book: "mcquarrie_simon", where: "§23-3 and 23-4 Equal chemical potentials and Clausius–Clapeyron", pages: [935, 945] }],
+      9: [{ book: "mcquarrie_simon", where: "§22-8 Fugacity", pages: [905, 910] }],
+      10: [{ book: "mcquarrie_simon", where: "§24-1 to 24-3 Equilibrium constants and Gibbs energy", pages: [963, 971] },
+           { book: "mcquarrie_simon", where: "§24-7 The van 't Hoff equation", pages: [977, 981] }]
+    },
+    "phys-02": {
+      3: [{ book: "mcquarrie_simon", where: "§20-5 Entropy and microstates, S = k ln W", pages: [829, 833] }],
+      4: [{ book: "mcquarrie_statmech", where: "§4-1 and 4-2 Boltzmann, Fermi–Dirac and Bose–Einstein statistics", pages: [68, 80] }],
+      5: [{ book: "mcquarrie_statmech", where: "§2-1 to 2-3 The canonical ensemble and the most probable distribution", pages: [35, 44] }],
+      6: [{ book: "mcquarrie_statmech", where: "§2-4 Thermodynamic connection", pages: [44, 50] },
+           { book: "mcquarrie_simon", where: "§17-3 and 17-4 Average energy and heat capacity", pages: [698, 704] }],
+      7: [{ book: "mcquarrie_simon", where: "§18-1 The translational partition function", pages: [731, 733] },
+           { book: "mcquarrie_statmech", where: "§5-1 Translational partition function of a monatomic gas", pages: [81, 83] }],
+      8: [{ book: "mcquarrie_statmech", where: "§6-2 to 6-5 Vibrational and rotational partition functions", pages: [96, 108] },
+           { book: "mcquarrie_simon", where: "§18-5 and 18-6 Rotational states and the symmetry number", pages: [743, 749] }],
+      9: [{ book: "mcquarrie_statmech", where: "§7-3 Equipartition of energy", pages: [121, 124] }],
+      10: [{ book: "mcquarrie_simon", where: "§25-3 The Maxwell–Boltzmann distribution of speeds", pages: [1022, 1026] }]
+    },
+    "phys-03": {
+      3: [{ book: "laidler", where: "§2.2 Method of integration", pages: [21, 26] }],
+      4: [{ book: "laidler", where: "§2.3 and 2.4 Isolation method and half-life", pages: [26, 28] }],
+      5: [{ book: "laidler", where: "§2.9 Influence of temperature on reaction rates", pages: [39, 47] }],
+      6: [{ book: "laidler", where: "§8.1 and 8.2 Composite mechanisms and the steady state", pages: [278, 285] }],
+      7: [{ book: "laidler", where: "§5.3 Unimolecular reactions (Lindemann)", pages: [150, 155] },
+           { book: "laidler", where: "§8.3 Chain reactions", pages: [288, 291] }],
+      8: [{ book: "laidler", where: "§10.3 Catalysis by enzymes", pages: [399, 406] }],
+      9: [{ book: "laidler", where: "§4.1 Kinetic theory of collisions", pages: [81, 87] },
+           { book: "laidler", where: "§4.5 Conventional transition-state theory", pages: [89, 98] }],
+      10: [{ book: "laidler", where: "§6.3 Reactions between ions and the salt effect", pages: [191, 200] }],
+      11: [{ book: "laidler", where: "§7.1 and 7.2 Adsorption isotherms", pages: [230, 234] }]
+    },
+    "phys-04": {
+      3: [{ book: "glasstone", where: "Ch. II Specific and equivalent conductance", pages: [29, 33] }],
+      4: [{ book: "glasstone", where: "Ch. II Conductance at infinite dilution and independent migration", pages: [54, 58] }],
+      5: [{ book: "glasstone", where: "Ch. II Ionic velocities and mobilities", pages: [58, 65] },
+           { book: "glasstone", where: "Ch. IV Transference numbers and the Hittorf method", pages: [107, 113] }],
+      6: [{ book: "glasstone", where: "Ch. V The Debye–Hückel theory and limiting law", pages: [140, 146] }],
+      7: [{ book: "glasstone", where: "Ch. VI Free energy and heat changes in reversible cells", pages: [194, 199] }],
+      8: [{ book: "glasstone", where: "Ch. VII Electrode potentials, equilibrium constants and solubility product", pages: [251, 256] }],
+      9: [{ book: "glasstone", where: "Ch. XIII Overvoltage", pages: [442, 444] },
+           { book: "glasstone", where: "Ch. XIII Current density and theories of overvoltage", pages: [464, 473] }],
+      10: [{ book: "glasstone", where: "Ch. II Conductometric titrations", pages: [71, 78] },
+           { book: "glasstone", where: "Ch. XIII The dropping mercury cathode", pages: [452, 457] }]
+    },
+    "phys-05": {
+      3: [{ book: "gowariker", where: "§2.2 Chain polymerisation", pages: [21, 26] },
+           { book: "gowariker", where: "§2.3 Step polymerisation", pages: [52, 56] }],
+      4: [{ book: "gowariker", where: "§2.3 Polycondensation, functionality and gelation", pages: [52, 58] }],
+      5: [{ book: "gowariker", where: "§4.5 Kinetics of polycondensation", pages: [121, 127] }],
+      6: [{ book: "gowariker", where: "§4.2 Free-radical chain polymerisation kinetics", pages: [105, 112] }],
+      7: [{ book: "gowariker", where: "§3.1 and 3.2 Number-average and weight-average molecular weight", pages: [86, 91] }],
+      8: [{ book: "gowariker", where: "§3.3 to 3.5 Viscosity average and polydispersity", pages: [91, 96] }],
+      9: [{ book: "gowariker", where: "§3.7 Size of polymer molecules", pages: [98, 104] }],
+      10: [{ book: "gowariker", where: "§6.1 to 6.3 The glass transition", pages: [150, 159] }]
+    },
     "qchem-01": {
       3:  [{ book: "mcquarrie", where: "§4.2 Quantum-mechanical operators and classical variables", pages: [147, 149] },
            { book: "levine", where: "§3.1 Operators", pages: [26, 29] }],

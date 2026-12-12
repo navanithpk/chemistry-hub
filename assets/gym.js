@@ -2428,6 +2428,249 @@
     { q: "$\\mathrm{S_8}$ (crown conformation)", g: "D_{4d}", r: "An $S_8$ axis (which contains the $C_4$ axis), four perpendicular $C_2$ axes and four $\\sigma_d$ planes; no inversion centre and no $\\sigma_h$." }
   ];
 
+  // ---------- Module 8: Physical Chemistry ----------
+  const RG = 8.314; // J K^-1 mol^-1
+  const sci = (x, nd = 2) => { const e = Math.floor(Math.log10(Math.abs(x))); return `${(x / 10 ** e).toFixed(nd)}\\times10^{${e}}`; };
+  LIST.push(
+    {
+      id: "th-isothermal-work", label: "Work in isothermal expansion", lesson: "phys-01",
+      make() {
+        const n = R(1, 5), T = pick([250, 300, 350, 400]), V1 = R(2, 10), f = R(2, 5), V2 = V1 * f;
+        const w = -n * RG * T * Math.log(f);
+        return {
+          q: `An ideal gas sample of ${n} mol expands reversibly and isothermally at ${T} K from ${V1} L to ${V2} L. Calculate the work done on the gas in kJ. ($R = 8.314$ J K$^{-1}$ mol$^{-1}$.)`,
+          a: `$w = ${(w / 1000).toFixed(2)}$ kJ`,
+          steps: [
+            `For a reversible isothermal path $w = -nRT\\ln(V_2/V_1)$.`,
+            `$nRT = ${n}\\times 8.314\\times ${T} = ${(n * RG * T).toFixed(0)}$ J.`,
+            `$\\ln(${V2}/${V1}) = \\ln ${f} = ${Math.log(f).toFixed(4)}$.`,
+            `$w = -${(n * RG * T).toFixed(0)}\\times ${Math.log(f).toFixed(4)} = ${w.toFixed(0)}$ J.`
+          ]
+        };
+      }
+    },
+    {
+      id: "th-adiabatic", label: "Reversible adiabatic change", lesson: "phys-01",
+      make() {
+        const g = pick([
+          { name: "monatomic", cv: 1.5, cvt: "\\tfrac32", f: 8, ratio: 4, ex: "2/3" },
+          { name: "monatomic", cv: 1.5, cvt: "\\tfrac32", f: 27, ratio: 9, ex: "2/3" },
+          { name: "diatomic", cv: 2.5, cvt: "\\tfrac52", f: 32, ratio: 4, ex: "2/5" }
+        ]);
+        const expand = Math.random() < 0.5, T1 = expand ? g.ratio * pick([50, 75, 100]) : pick([100, 150, 200, 300]);
+        const T2 = expand ? T1 / g.ratio : T1 * g.ratio, n = R(1, 3), dU = n * g.cv * RG * (T2 - T1);
+        return {
+          q: `A sample of ${n} mol of a ${g.name} ideal gas at ${T1} K ${expand ? `expands reversibly and adiabatically to ${g.f} times` : `is compressed reversibly and adiabatically to $1/${g.f}$ of`} its initial volume. Find the final temperature and $\\Delta U$. ($C_{V,m} = ${g.cvt}R$, $R = 8.314$ J K$^{-1}$ mol$^{-1}$.)`,
+          a: `$T_2 = ${T2}$ K, $\\Delta U = ${(dU / 1000).toFixed(2)}$ kJ`,
+          steps: [
+            `$TV^{\\gamma-1}$ is constant, with $\\gamma - 1 = R/C_{V,m} = ${g.ex}$.`,
+            `$T_2 = ${T1}\\times (${expand ? `1/${g.f}` : g.f})^{${g.ex}} = ${T2}$ K.`,
+            `$\\Delta U = nC_{V,m}(T_2 - T_1) = ${n}\\times ${g.cv}\\times 8.314\\times (${T2 - T1})$.`,
+            `$\\Delta U = ${(dU / 1000).toFixed(2)}$ kJ.`
+          ]
+        };
+      }
+    },
+    {
+      id: "th-mixing", label: "Ideal mixing: ΔG and ΔS", lesson: "phys-01",
+      make() {
+        const a = R(1, 4), b = R(1, 4), T = pick([273, 298, 300, 350]), n = a + b, xa = a / n, xb = b / n;
+        const s = xa * Math.log(xa) + xb * Math.log(xb), dG = n * RG * T * s;
+        return {
+          q: `${a} mol of ideal gas A and ${b} mol of ideal gas B are mixed at ${T} K and constant total pressure. Calculate $\\Delta_{mix}G$ and $\\Delta_{mix}S$. ($R = 8.314$ J K$^{-1}$ mol$^{-1}$.)`,
+          a: `$\\Delta_{mix}G = ${dG.toFixed(0)}$ J, $\\Delta_{mix}S = ${(-dG / T).toFixed(2)}$ J K$^{-1}$`,
+          steps: [
+            `Mole fractions: $x_A = ${fr(a, n)}$ and $x_B = ${fr(b, n)}$.`,
+            `$\\sum x\\ln x = ${s.toFixed(4)}$.`,
+            `$\\Delta_{mix}G = nRT\\sum x\\ln x = ${n}\\times 8.314\\times ${T}\\times (${s.toFixed(4)}) = ${dG.toFixed(0)}$ J.`,
+            `$\\Delta_{mix}H = 0$, so $\\Delta_{mix}S = -\\Delta_{mix}G/T = ${(-dG / T).toFixed(2)}$ J K$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "sm-counting", label: "Counting microstates", lesson: "phys-02",
+      make() {
+        const g = R(3, 6), n = R(2, 3);
+        const C = (p, k) => { let c = 1; for (let i = 0; i < k; i++) c = (c * (p - i)) / (i + 1); return Math.round(c); };
+        const d = g ** n, bos = C(n + g - 1, n), fer = C(g, n);
+        return {
+          q: `${n} particles are distributed among ${g} single-particle states of equal energy. Find the number of microstates if the particles are (a) distinguishable, (b) identical bosons and (c) identical fermions.`,
+          a: `(a) ${d}, (b) ${bos}, (c) ${fer}`,
+          steps: [
+            `Distinguishable: each particle has ${g} choices, so $${g}^{${n}} = ${d}$.`,
+            `Bosons: $\\binom{n+g-1}{n} = \\binom{${n + g - 1}}{${n}} = ${bos}$.`,
+            `Fermions: at most one per state, $\\binom{g}{n} = \\binom{${g}}{${n}} = ${fer}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "sm-boltzmann", label: "Two-level populations", lesson: "phys-02",
+      make() {
+        const g = pick([1, 2, 3, 5]), x = pick([0.5, 1, 1.5, 2, 3]), r = g * Math.exp(-x), f = r / (1 + r);
+        return {
+          q: `A molecule has a non-degenerate ground level and an excited level of degeneracy ${g} lying $${x}\\,k_BT$ above it. Calculate the fraction of molecules in the excited level at temperature $T$.`,
+          a: `${f.toFixed(3)}`,
+          steps: [
+            `$n_1/n_0 = g_1 e^{-\\Delta\\varepsilon/k_BT} = ${g}\\,e^{-${x}}$.`,
+            `$n_1/n_0 = ${r.toFixed(4)}$.`,
+            `Fraction $= \\dfrac{n_1/n_0}{1 + n_1/n_0} = ${f.toFixed(3)}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "kin-order", label: "Order from half-lives", lesson: "phys-03",
+      make() {
+        const n = pick([0, 1, 2, 3]), c = pick([0.1, 0.2, 0.3]), t = pick([80, 120, 160, 240]), t2 = t * 2 ** (1 - n);
+        return {
+          q: `The half-life of a reaction is ${t} s when the initial reactant concentration is ${c.toFixed(2)} mol L$^{-1}$ and ${t2} s when it is ${(2 * c).toFixed(2)} mol L$^{-1}$. Determine the order of the reaction.`,
+          a: `order ${n}`,
+          steps: [
+            `$t_{1/2} \\propto [A]_0^{\\,1-n}$.`,
+            `$t_{1/2}(2c)/t_{1/2}(c) = ${t2}/${t} = 2^{${1 - n}}$.`,
+            `So $1 - n = ${1 - n}$, and $n = ${n}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "kin-arrhenius", label: "Activation energy from two temperatures", lesson: "phys-03",
+      make() {
+        const T1 = pick([290, 300, 310, 320]), T2 = T1 + pick([10, 20]), f = pick([2, 3, 4, 5]);
+        const d = 1 / T1 - 1 / T2, Ea = (RG * Math.log(f)) / d;
+        return {
+          q: `The rate constant of a reaction increases by a factor of ${f} when the temperature is raised from ${T1} K to ${T2} K. Calculate the activation energy. ($R = 8.314$ J K$^{-1}$ mol$^{-1}$.)`,
+          a: `$E_a = ${(Ea / 1000).toFixed(1)}$ kJ mol$^{-1}$`,
+          steps: [
+            `$\\ln(k_2/k_1) = (E_a/R)(1/T_1 - 1/T_2)$.`,
+            `$1/${T1} - 1/${T2} = ${sci(d, 4)}$ K$^{-1}$.`,
+            `$E_a = 8.314\\times \\ln ${f} / (${sci(d, 4)}) = ${(Ea / 1000).toFixed(1)}$ kJ mol$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "kin-salt", label: "Primary kinetic salt effect", lesson: "phys-03",
+      make() {
+        const [za, zb] = pick([[1, 1], [1, -1], [2, 1], [2, -1], [-2, -1], [3, -1]]), I = pick([0.0025, 0.01, 0.04]);
+        const lg = 1.02 * za * zb * Math.sqrt(I), r = 10 ** lg, ion = (z) => (z > 0 ? `+${z}` : `${z}`);
+        return {
+          q: `A reaction between ions of charges ${ion(za)} and ${ion(zb)} takes place in water at 298 K. Using the Debye–Hückel limiting law with $A = 0.51$, find $k/k_0$ at an ionic strength of ${I} mol L$^{-1}$.`,
+          a: `$k/k_0 = ${r.toFixed(2)}$`,
+          steps: [
+            `$\\log(k/k_0) = 1.02\\,z_Az_B\\sqrt I$.`,
+            `$z_Az_B = ${za * zb}$ and $\\sqrt I = ${Math.sqrt(I).toFixed(2)}$.`,
+            `$\\log(k/k_0) = ${lg.toFixed(3)}$.`,
+            `$k/k_0 = 10^{${lg.toFixed(3)}} = ${r.toFixed(2)}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "kin-michaelis", label: "Michaelis–Menten rate", lesson: "phys-03",
+      make() {
+        const Km = R(1, 5), m = pick([1, 3, 4, 9]), S = Km * m, V = (m + 1) * R(2, 8), v = (V * m) / (m + 1);
+        return {
+          q: `An enzyme obeys Michaelis–Menten kinetics with $K_M = ${Km}$ mmol L$^{-1}$ and $V_{max} = ${V}$ μmol L$^{-1}$ s$^{-1}$. Find the initial rate at a substrate concentration of ${S} mmol L$^{-1}$.`,
+          a: `$${v}$ μmol L$^{-1}$ s$^{-1}$`,
+          steps: [
+            `$v = V_{max}[S]/(K_M + [S])$.`,
+            `$v = ${V}\\times ${S}/(${Km} + ${S})$.`,
+            `$v = ${V}\\times ${fr(m, m + 1)} = ${v}$ μmol L$^{-1}$ s$^{-1}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "ec-ionic", label: "Ionic strength and activity coefficient", lesson: "phys-04",
+      make() {
+        const s = pick([
+          { f: "KCl", zc: 1, za: 1, nc: 1, na: 1 }, { f: "CaCl_2", zc: 2, za: 1, nc: 1, na: 2 },
+          { f: "K_2SO_4", zc: 1, za: 2, nc: 2, na: 1 }, { f: "MgSO_4", zc: 2, za: 2, nc: 1, na: 1 },
+          { f: "LaCl_3", zc: 3, za: 1, nc: 1, na: 3 }
+        ]);
+        const c = pick([0.001, 0.002, 0.005]), I = 0.5 * c * (s.nc * s.zc ** 2 + s.na * s.za ** 2);
+        const lg = -0.509 * s.zc * s.za * Math.sqrt(I), g = 10 ** lg;
+        return {
+          q: `Calculate the ionic strength and the mean ionic activity coefficient of a ${c} mol L$^{-1}$ aqueous solution of $\\mathrm{${s.f}}$ at 298 K, using the Debye–Hückel limiting law ($A = 0.509$).`,
+          a: `$I = ${+I.toFixed(4)}$ mol L$^{-1}$, $\\gamma_\\pm = ${g.toFixed(3)}$`,
+          steps: [
+            `Ion concentrations: cation $${+(s.nc * c).toFixed(4)}$ (charge $+${s.zc}$), anion $${+(s.na * c).toFixed(4)}$ (charge $-${s.za}$).`,
+            `$I = \\tfrac12\\sum c_iz_i^2 = ${+I.toFixed(4)}$ mol L$^{-1}$.`,
+            `$\\log\\gamma_\\pm = -0.509\\times ${s.zc * s.za}\\times\\sqrt{${+I.toFixed(4)}} = ${lg.toFixed(4)}$.`,
+            `$\\gamma_\\pm = ${g.toFixed(3)}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "ec-nernst", label: "Nernst equation", lesson: "phys-04",
+      make() {
+        const E0 = pick([0.46, 0.78, 1.10, 1.56]), n = pick([1, 2]), k = pick([-4, -3, -2, 2, 3, 4]);
+        const E = E0 - (0.0592 / n) * k;
+        return {
+          q: `A galvanic cell has $E^\\circ = ${E0.toFixed(2)}$ V and transfers ${n} electron${n > 1 ? "s" : ""} per reaction. Calculate its potential at 298 K when the reaction quotient is $Q = 10^{${k}}$.`,
+          a: `$E = ${E.toFixed(3)}$ V`,
+          steps: [
+            `$E = E^\\circ - (0.0592/n)\\log Q$ at 298 K.`,
+            `$\\log Q = ${k}$.`,
+            `$E = ${E0.toFixed(2)} - (0.0592/${n})\\times ${sg2(k)} = ${E.toFixed(3)}$ V.`
+          ]
+        };
+      }
+    },
+    {
+      id: "ec-weak-acid", label: "Weak acid from conductivity", lesson: "phys-04",
+      make() {
+        const L0 = pick([350, 390, 400]), al = pick([0.02, 0.04, 0.05, 0.10]), c = pick([0.01, 0.02, 0.05]);
+        const Lm = +(al * L0).toFixed(1), K = (c * al * al) / (1 - al);
+        return {
+          q: `A ${c.toFixed(3)} mol L$^{-1}$ solution of a weak monoprotic acid has a molar conductivity of ${Lm} S cm$^2$ mol$^{-1}$. Its limiting molar conductivity is ${L0} S cm$^2$ mol$^{-1}$. Calculate the acid dissociation constant.`,
+          a: `$K_a = ${sci(K)}$`,
+          steps: [
+            `$\\alpha = \\Lambda_m/\\Lambda_m^\\circ = ${Lm}/${L0} = ${al.toFixed(2)}$.`,
+            `$K_a = c\\alpha^2/(1-\\alpha)$.`,
+            `$K_a = ${c}\\times (${al.toFixed(2)})^2/(1 - ${al.toFixed(2)}) = ${sci(K)}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "pol-averages", label: "Molar mass averages", lesson: "phys-05",
+      make() {
+        const a = R(1, 4), b = R(1, 4), m1 = pick([10, 20]), m2 = m1 * pick([2, 3, 4]);
+        const s0 = a + b, s1 = a * m1 + b * m2, s2 = a * m1 * m1 + b * m2 * m2, Mn = s1 / s0, Mw = s2 / s1;
+        return {
+          q: `A polymer sample contains ${a * 10} molecules of molar mass ${m1} kg mol$^{-1}$ and ${b * 10} molecules of molar mass ${m2} kg mol$^{-1}$. Calculate $\\bar M_n$, $\\bar M_w$ and the dispersity.`,
+          a: `$\\bar M_n = ${Mn.toFixed(2)}$, $\\bar M_w = ${Mw.toFixed(2)}$ kg mol$^{-1}$, dispersity ${(Mw / Mn).toFixed(3)}`,
+          steps: [
+            `The numbers are in the ratio $${a}:${b}$.`,
+            `$\\bar M_n = (${a}\\times ${m1} + ${b}\\times ${m2})/${s0} = ${Mn.toFixed(2)}$ kg mol$^{-1}$.`,
+            `$\\bar M_w = (${a}\\times ${m1}^2 + ${b}\\times ${m2}^2)/${s1} = ${Mw.toFixed(2)}$ kg mol$^{-1}$.`,
+            `Dispersity $= \\bar M_w/\\bar M_n = ${(Mw / Mn).toFixed(3)}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "pol-carothers", label: "Carothers equation", lesson: "phys-05",
+      make() {
+        const p = pick([0.90, 0.95, 0.98, 0.99, 0.995]), M0 = pick([100, 113, 192]), X = 1 / (1 - p);
+        return {
+          q: `A step-growth polymerisation of exactly equivalent monomers reaches an extent of reaction $p = ${p}$. The mean repeat-unit molar mass is ${M0} g mol$^{-1}$. Find the number-average degree of polymerisation and molar mass, neglecting end groups.`,
+          a: `$\\bar X_n = ${+X.toFixed(1)}$, $\\bar M_n = ${Math.round(X * M0)}$ g mol$^{-1}$`,
+          steps: [
+            `$\\bar X_n = 1/(1-p)$.`,
+            `$\\bar X_n = 1/(1 - ${p}) = ${+X.toFixed(1)}$.`,
+            `$\\bar M_n = \\bar X_n M_0 = ${+X.toFixed(1)}\\times ${M0} = ${Math.round(X * M0)}$ g mol$^{-1}$.`
+          ]
+        };
+      }
+    }
+  );
+
   // ---------- Engine ----------
   const GEN = {};
   // A few texts mark emphasis as **word** or *cis*; turn those into HTML (math such as \pi^* is left alone).

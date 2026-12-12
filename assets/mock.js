@@ -19,9 +19,9 @@
   const TOPIC = { 1: [1, "qchem-01"], 2: [3, "inorg-01"], 3: [1, "qchem-06"], 4: [3, "inorg-01"], 5: [4, "coord-01"],
     6: [4, ""], 7: [4, "coord-01"], 8: [4, "coord-02"], 9: [3, "inorg-02"], 10: [4, ""], 11: [2, "spec-01"],
     12: [2, "spec-02"], 13: [2, "spec-03"], 14: [5, "org-01"], 15: [5, ""], 16: [5, "org-02"], 17: [6, "ospec-01"],
-    18: [6, "ospec-02"], 19: [6, "ospec-02"], 20: [6, ""], 21: [1, ""] };
+    18: [6, "ospec-02"], 19: [6, "ospec-02"], 20: [6, ""], 21: [8, ""] };
   const ATTEMPT = { A: 15, B: 35, C: 25 };
-  const UNITS = [1, 2, 3, 4, 5, 6];
+  const UNITS = [1, 2, 3, 4, 5, 6, 8];
 
   const R = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = R(0, i); [b[i], b[j]] = [b[j], b[i]]; } return b; };

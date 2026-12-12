@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Polymer chemistry · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="phys-05" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Polymer chemistry</h1>
+  <p class="meta">Module 8 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Very long molecules</h2>
+    <p>Rubber stretches, nylon makes rope, and a contact lens holds water. All are long chains.</p>
+    <div class="idea">A polymer sample is a mixture of chain lengths, so its size is described by averages.</div>
+    <p>CSIR asks for molar mass averages, degree of polymerisation, polymerisation kinetics and chain size.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) What is a monomer? <br>
+      (2) Name one addition polymer and one condensation polymer. <br>
+      (3) Which is larger for a mixture, the number-average or the weight-average molar mass? <br>
+      (4) What is the glass transition temperature? <br>
+      (5) Name the three stages of a free-radical polymerisation.
+      <div class="walk">
+        <div class="ln">(1) The small molecule from which the chain is built.</div>
+        <div class="ln">(2) Polystyrene; nylon-6,6.</div>
+        <div class="ln">(3) The weight average.</div>
+        <div class="ln">(4) The temperature where a glassy polymer becomes rubbery.</div>
+        <div class="ln">(5) Initiation, propagation and termination.</div>
+      </div>
+    </div>
+    <div class="remember">A real polymer has a distribution of chain lengths, not one molar mass.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Two ways to grow">
+    <h2>Step 3 · Chain growth and step growth</h2>
+    <p>One way: a queue where newcomers join at one active end.</p>
+    <p>The other: a party where any two small groups can link.</p>
+    <div class="idea">Chain growth adds monomer to a few active ends, so long chains appear at once. Step growth joins any two functional groups, so long chains appear only near the end.</div>
+    <table><tr><th></th><th>Chain</th><th>Step</th></tr><tr><td>Active species</td><td>radical, cation, anion or metal centre</td><td>ordinary functional groups</td></tr><tr><td>Monomer</td><td>remains until late</td><td>disappears early</td></tr><tr><td>Example</td><td>polystyrene, PVC, polyisobutylene (BF₃, cationic)</td><td>nylon-6,6, polyesters</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: classify the polymerisation of a diacid with a diol.</span>
+      <div class="walk">
+        <div class="ln">Both ends of each molecule can react.</div>
+        <div class="ln">Any two fragments can join, losing water.</div>
+        <div class="ln">Step growth (polycondensation).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which mechanism would you expect for the polymerisation of styrene started by butyllithium, and what is special about its chain ends?
+      <div class="walk">
+        <div class="ln">Anionic chain growth.</div>
+        <div class="ln">With no terminating agent the ends stay active ("living"), giving a narrow distribution.</div>
+      </div>
+    </div>
+    <div class="remember">Chain growth: high molar mass early. Step growth: high molar mass only at very high conversion.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Carothers">
+    <h2>Step 4 · Conversion and chain length</h2>
+    <p>To build long chains by steps, almost every group must react.</p>
+    <div class="idea">With extent of reaction $p$ and exactly equivalent groups: $\bar X_n = \dfrac{1}{1-p}$.</div>
+    <p>Derivation: start with $N_0$ molecules. Each reaction removes one molecule.</p>
+    <p>At conversion $p$, $N = N_0(1-p)$ molecules remain, so $\bar X_n = N_0/N$.</p>
+    <p>With imbalance $r = N_A/N_B \le 1$: $\bar X_n = \dfrac{1+r}{1+r-2rp}$.</p>
+    <p>Monomers with average functionality $f &gt; 2$ can gel, when $p_c = 2/f$ (Carothers).</p>
+    <div class="example"><span class="tagline">Worked example: find $\bar X_n$ at 99 % conversion with equivalent groups.</span>
+      <div class="walk">
+        <div class="ln">$\bar X_n = 1/(1 - 0.99)$.</div>
+        <div class="ln">$\bar X_n = 100$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a polycondensation the stoichiometric ratio of the two monomers is $r = 0.99$. Calculate the number-average degree of polymerisation when the minor functional group has reacted completely.
+      <div class="walk">
+        <div class="ln">$p = 1$: $\bar X_n = (1+r)/(1-r)$.</div>
+        <div class="ln">$\bar X_n = 1.99/0.01 = 199$.</div>
+      </div>
+    </div>
+    <div class="remember">$\bar X_n = 1/(1-p)$; with imbalance at $p = 1$, $(1+r)/(1-r)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Step kinetics">
+    <h2>Step 5 · How chain length grows with time</h2>
+    <p>An esterification can be helped by added acid, or by its own carboxylic acid.</p>
+    <div class="idea">External catalyst: $\bar X_n = 1 + [\mathrm M]_0kt$. Self-catalysed: $\bar X_n^2 = 1 + 2[\mathrm M]_0^2kt$.</div>
+    <p>Catalysed: $-dc/dt = kc^2$, so $1/c = 1/c_0 + kt$.</p>
+    <p>Self-catalysed: $-dc/dt = kc^3$, so $1/c^2 = 1/c_0^2 + 2kt$.</p>
+    <p>In both, $\bar X_n = c_0/c$.</p>
+    <div class="example"><span class="tagline">Worked example: an acid-catalysed polyesterification has $[\mathrm M]_0 = 3.0$ mol L⁻¹ and $k = 0.010$ L mol⁻¹ s⁻¹. Find $\bar X_n$ after 1000 s.</span>
+      <div class="walk">
+        <div class="ln">$\bar X_n = 1 + 3.0 \times 0.010 \times 1000$.</div>
+        <div class="ln">$\bar X_n = 31$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A self-catalysed polyesterification has $[\mathrm M]_0 = 2.0$ mol L⁻¹ and $k = 1.0\times10^{-3}$ L² mol⁻² s⁻¹. Calculate the number-average degree of polymerisation after 3000 s.
+      <div class="walk">
+        <div class="ln">$\bar X_n^2 = 1 + 2 \times 4 \times 10^{-3} \times 3000 = 25$.</div>
+        <div class="ln">$\bar X_n = 5$.</div>
+      </div>
+    </div>
+    <div class="remember">Catalysed: $\bar X_n$ grows as $t$. Self-catalysed: as $\sqrt t$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Radical kinetics">
+    <h2>Step 6 · Rate and kinetic chain length</h2>
+    <p>Radicals are born slowly, grow fast and die in pairs.</p>
+    <div class="idea">$R_p = k_p[\mathrm M]\left(\dfrac{fk_d[\mathrm I]}{k_t}\right)^{1/2}$: first order in monomer, half order in initiator.</div>
+    <p>Initiation: $R_i = 2fk_d[\mathrm I]$, with $f$ the initiator efficiency.</p>
+    <p>Termination: $R_t = 2k_t[\mathrm{M\cdot}]^2$.</p>
+    <p>Steady state $R_i = R_t$ gives $[\mathrm{M\cdot}] = (fk_d[\mathrm I]/k_t)^{1/2}$.</p>
+    <p>Kinetic chain length $\nu = R_p/R_i = \dfrac{k_p[\mathrm M]}{2(fk_dk_t[\mathrm I])^{1/2}}$.</p>
+    <p>$\bar X_n = 2\nu$ (combination) or $\nu$ (disproportionation), without chain transfer.</p>
+    <div class="example"><span class="tagline">Worked example: $k_p = 100$ L mol⁻¹ s⁻¹, $[\mathrm M] = 5.0$ M, $f = 0.5$, $k_d = 1.0\times10^{-5}$ s⁻¹, $k_t = 5.0\times10^7$ L mol⁻¹ s⁻¹, $[\mathrm I] = 0.010$ M. Find $\nu$.</span>
+      <div class="walk">
+        <div class="ln">$fk_dk_t[\mathrm I] = 0.5 \times 10^{-5} \times 5\times10^7 \times 0.010 = 2.5$.</div>
+        <div class="ln">$\nu = 100 \times 5.0/(2\sqrt{2.5})$.</div>
+        <div class="ln">$\nu = 158$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a free-radical polymerisation at constant monomer concentration, the initiator concentration is increased fourfold. State the effect on the rate of polymerisation and on the kinetic chain length.
+      <div class="walk">
+        <div class="ln">$R_p \propto [\mathrm I]^{1/2}$: it doubles.</div>
+        <div class="ln">$\nu \propto [\mathrm I]^{-1/2}$: it halves.</div>
+      </div>
+    </div>
+    <div class="remember">$R_p \propto [M][I]^{1/2}$ and $\nu \propto [M][I]^{-1/2}$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Molar mass averages">
+    <h2>Step 7 · Which average?</h2>
+    <p>Count chains, or weigh them? You get different answers.</p>
+    <div class="idea">$\bar M_n = \dfrac{\sum N_iM_i}{\sum N_i}$, $\bar M_w = \dfrac{\sum N_iM_i^2}{\sum N_iM_i}$, and the dispersity is $\bar M_w/\bar M_n \ge 1$.</div>
+    <p>Also $\bar M_z = \sum N_iM_i^3/\sum N_iM_i^2$.</p>
+    <p>Order: $\bar M_n &lt; \bar M_v &lt; \bar M_w &lt; \bar M_z$, all equal for a uniform sample.</p>
+    <p>For step growth at high conversion, $\bar M_w/\bar M_n = 1 + p \to 2$.</p>
+    <div class="example"><span class="tagline">Worked example: a sample has 100 chains of 10 000 g mol⁻¹ and 100 chains of 30 000 g mol⁻¹. Find $\bar M_n$, $\bar M_w$ and the dispersity.</span>
+      <div class="walk">
+        <div class="ln">$\bar M_n = (10000 + 30000)/2 = 20000$.</div>
+        <div class="ln">$\bar M_w = (10000^2 + 30000^2)/(40000) = 25000$.</div>
+        <div class="ln">Dispersity $= 1.25$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Equal masses of two uniform polymers of molar mass 10 000 and 40 000 g mol⁻¹ are mixed. Calculate the number-average and weight-average molar masses.
+      <div class="hint">Equal masses mean four short chains for every long one.</div>
+      <div class="walk">
+        <div class="ln">$\bar M_n = (4 \times 10000 + 40000)/5 = 16000$.</div>
+        <div class="ln">$\bar M_w = 0.5 \times 10000 + 0.5 \times 40000 = 25000$.</div>
+      </div>
+    </div>
+    <div class="remember">Number average weighs by count; weight average by mass. $M_n \le M_v \le M_w \le M_z$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Viscosity">
+    <h2>Step 8 · A thick solution means long chains</h2>
+    <p>A little polymer makes a solvent noticeably thicker.</p>
+    <div class="idea">Intrinsic viscosity $[\eta] = \lim_{c\to0}\eta_{sp}/c$, and Mark–Houwink: $[\eta] = KM^a$.</div>
+    <p>$\eta_{rel} = t/t_0$ (flow times), and $\eta_{sp} = \eta_{rel} - 1$.</p>
+    <p>$K$ and $a$ depend on the polymer, the solvent and the temperature.</p>
+    <p>$a = 0.5$ in a theta solvent, about 0.8 in a good solvent. The result is the viscosity-average molar mass.</p>
+    <div class="example"><span class="tagline">Worked example: $K = 1.0\times10^{-2}$ mL g⁻¹, $a = 0.75$ and $[\eta] = 100$ mL g⁻¹. Find $\bar M_v$.</span>
+      <div class="walk">
+        <div class="ln">$M^{0.75} = 100/0.010 = 10^4$.</div>
+        <div class="ln">$M = 10^{4 \times 4/3} = 2.15\times10^5$ g mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a theta solvent a polymer has $[\eta] = 10$ mL g⁻¹. Given $K = 2.0\times10^{-2}$ mL g⁻¹ and $a = 0.50$, calculate the viscosity-average molar mass.
+      <div class="walk">
+        <div class="ln">$\sqrt M = 10/0.020 = 500$.</div>
+        <div class="ln">$M = 2.5\times10^5$ g mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">$[\eta] = KM^a$; $a$ and $K$ belong to the polymer–solvent pair.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Osmotic pressure and size">
+    <h2>Step 9 · Counting chains, measuring coils</h2>
+    <p>Osmotic pressure counts particles, so it gives a number average.</p>
+    <div class="idea">$\Pi/c = RT(1/\bar M_n + Bc)$. A random coil of $N$ segments of length $l$ has $\langle r^2\rangle = Nl^2$.</div>
+    <p>Radius of gyration: $R_g^2 = \langle r^2\rangle/6$.</p>
+    <p>$B$ is zero in a theta solvent. Flory–Huggins: $\Delta G_{mix} = k_BT(n_1\ln\phi_1 + n_2\ln\phi_2 + \chi n_1\phi_2)$.</p>
+    <div class="example"><span class="tagline">Worked example: find the osmotic pressure of a 2.0 g L⁻¹ solution of a polymer of molar mass 50 000 g mol⁻¹ at 300 K, taking it as ideal.</span>
+      <div class="walk">
+        <div class="ln">$c = 2.0/50000 = 4.0\times10^{-5}$ mol L⁻¹ $= 0.040$ mol m⁻³.</div>
+        <div class="ln">$\Pi = 0.040 \times 8.314 \times 300 = 99.8$ Pa.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A freely jointed chain has 400 segments, each 0.50 nm long. Calculate its root mean square end-to-end distance and its radius of gyration.
+      <div class="walk">
+        <div class="ln">$r_{rms} = \sqrt{400} \times 0.50 = 10$ nm.</div>
+        <div class="ln">$R_g = 10/\sqrt6 = 4.1$ nm.</div>
+        <div class="ln">The stretched length would be 200 nm: the coil is very compact.</div>
+      </div>
+    </div>
+    <div class="remember">Random coil: size $\propto \sqrt N$; $R_g = \sqrt{Nl^2/6}$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Glass transition">
+    <h2>Step 10 · Hard or soft?</h2>
+    <p>A rubber ball cooled in liquid nitrogen shatters.</p>
+    <div class="idea">Below $T_g$ chain segments are frozen (glassy); above it they move (rubbery). Only amorphous regions show $T_g$; crystals show a melting point $T_m$.</div>
+    <p>Stiff chains, bulky side groups and hydrogen bonds raise $T_g$. Plasticisers lower it.</p>
+    <p>Flory–Fox: $T_g = T_g^\infty - K/\bar M_n$.</p>
+    <p>Fox equation for a random copolymer: $1/T_g = w_1/T_{g1} + w_2/T_{g2}$.</p>
+    <div class="example"><span class="tagline">Worked example: estimate $T_g$ of a 50:50 (by mass) copolymer of monomers whose homopolymers have $T_g$ of 373 K and 223 K.</span>
+      <div class="walk">
+        <div class="ln">$1/T_g = 0.5/373 + 0.5/223 = 3.583\times10^{-3}$ K⁻¹.</div>
+        <div class="ln">$T_g = 279$ K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For a polymer $T_g^\infty = 373$ K and $K = 1.0\times10^5$ K g mol⁻¹. Calculate $T_g$ of a sample with $\bar M_n = 10\,000$ g mol⁻¹.
+      <div class="walk">
+        <div class="ln">$T_g = 373 - 10^5/10^4$.</div>
+        <div class="ln">$T_g = 363$ K.</div>
+      </div>
+    </div>
+    <div class="remember">Fox: add $w/T_g$ in kelvin. Flory–Fox: more chain ends (small $M_n$) lower $T_g$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2017, Part C, Q111</span>
+      A sample has 10 molecules of molar mass 20 000 g mol⁻¹ and 15 molecules of 10 000 g mol⁻¹. Find $\bar M_n$.
+      <div class="walk">
+        <div class="ln">$\sum N M = 200000 + 150000 = 350000$.</div>
+        <div class="ln">$\bar M_n = 350000/25 = 14000$ g mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2018, Part B, Q56</span>
+      A 5 g L⁻¹ solution of a polymer of molar mass 25 kg mol⁻¹ is at 25 °C. Find its osmotic pressure in atm. ($RT \approx 2500$ J mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$c = 5/25000 = 2\times10^{-4}$ mol L⁻¹ $= 0.2$ mol m⁻³.</div>
+        <div class="ln">$\Pi = 0.2 \times 2500 = 500$ Pa $\approx 0.005$ atm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2015, Part C, Q140</span>
+      Find the average end-to-end distance, in segment lengths, of a random coil of $10^6$ segments.
+      <div class="walk">
+        <div class="ln">$\sqrt N = 10^3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2019, Part C, Q116</span>
+      A self-catalysed polyesterification obeys $-d[\mathrm{COOH}]/dt = k[\mathrm{COOH}]^2[\mathrm{OH}]$ with initial concentration $[M]_0$ of each group. Express the degree of polymerisation $N$ in terms of time.
+      <div class="walk">
+        <div class="ln">With $c = [\mathrm{COOH}] = [\mathrm{OH}]$: $-dc/dt = kc^3$.</div>
+        <div class="ln">$1/c^2 = 1/[M]_0^2 + 2kt$.</div>
+        <div class="ln">$N = [M]_0/c$, so $N^2 = 2[M]_0^2kt + 1$.</div>
+      </div>
+    </div>
+    <div class="remember">Watch units in osmotic pressure: mol L⁻¹ × 1000 = mol m⁻³ gives Pa.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) CSIR-NET June 2017, Q59. How are $\bar M_n$ and $\bar M_w$ related for a monodisperse polymer?
+      <div class="walk">
+        <div class="ln">They are equal.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) CSIR-NET December 2016, Q68. Which molar mass average is obtained from the Mark–Houwink equation?
+      <div class="walk">
+        <div class="ln">The viscosity average.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) CSIR-NET December 2016, Q144. On a weight-fraction distribution curve, three markers A, B and C lie in order of increasing molar mass, A at the peak. Which of $\bar M_n$, $\bar M_v$, $\bar M_w$ does each represent?
+      <div class="walk">
+        <div class="ln">$\bar M_n &lt; \bar M_v &lt; \bar M_w$.</div>
+        <div class="ln">A $= \bar M_n$, B $= \bar M_v$, C $= \bar M_w$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) CSIR-NET June 2019, Q59. Relate the degree of polymerisation to the fraction $p$ of functional groups consumed.
+      <div class="walk">
+        <div class="ln">$\bar X_n = 1/(1-p)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Show that for the most probable distribution, where the number fraction of $x$-mers is $(1-p)p^{x-1}$, the number-average degree of polymerisation is $1/(1-p)$.
+      <div class="hint">Use $\sum_{x\ge1} xp^{x-1} = 1/(1-p)^2$.</div>
+      <div class="walk">
+        <div class="ln">$\bar X_n = \sum x(1-p)p^{x-1}$.</div>
+        <div class="ln">$= (1-p)\sum xp^{x-1}$.</div>
+        <div class="ln">$= (1-p)/(1-p)^2 = 1/(1-p)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why does a polyester need very high conversion to be useful? (2) Why is $\bar M_w$ always at least as large as $\bar M_n$?
+      <div class="walk">
+        <div class="ln">(1) $\bar X_n = 1/(1-p)$: even 95 % conversion gives only 20 units.</div>
+        <div class="ln">(2) Weighting by mass counts the heavy chains more strongly.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

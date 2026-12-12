@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Chemical thermodynamics · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="phys-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Chemical thermodynamics</h1>
+  <p class="meta">Module 8 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Which way will it go?</h2>
+    <p>Diamond is less stable than graphite at room conditions.</p>
+    <p>Yet a diamond ring does not turn into pencil lead.</p>
+    <div class="idea">Thermodynamics tells you <b>which way</b> a change can go and how far. It says nothing about how fast.</div>
+    <p>CSIR asks for work and heat in gas processes, entropy changes, $\Delta G$, phase boundaries and equilibrium constants.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) State the first law of thermodynamics in the form of an equation. <br>
+      (2) What is the value of $\Delta U$ for the isothermal expansion of an ideal gas? <br>
+      (3) How is the entropy change of a system defined in terms of heat? <br>
+      (4) Which function must decrease for a spontaneous change at constant temperature and pressure? <br>
+      (5) How is the standard Gibbs energy change related to the equilibrium constant?
+      <div class="walk">
+        <div class="ln">(1) $\Delta U = q + w$, with $w$ the work done <b>on</b> the system.</div>
+        <div class="ln">(2) $\Delta U = 0$.</div>
+        <div class="ln">(3) $dS = \delta q_{rev}/T$.</div>
+        <div class="ln">(4) The Gibbs energy $G$.</div>
+        <div class="ln">(5) $\Delta_rG^\circ = -RT\ln K$.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta U = q + w$, where $q$ is heat given to the system and $w$ is work done on it.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Work and heat">
+    <h2>Step 3 · First law: work, heat and state functions</h2>
+    <p>Picture a gas pushing a piston.</p>
+    <p>Energy leaves the gas as work. Heat can flow in to replace it.</p>
+    <div class="idea">$w = -\int p_{ext}\,dV$. $U$ and $H = U + pV$ depend only on the state; $q$ and $w$ depend on the path.</div>
+    <p>For an ideal gas, $U$ and $H$ depend only on $T$: $\Delta U = nC_{V,m}\Delta T$ and $\Delta H = nC_{p,m}\Delta T$, with $C_{p,m} - C_{V,m} = R$.</p>
+    <p>For a reversible path the outside pressure equals the gas pressure, so $w = -\int \dfrac{nRT}{V}dV$.</p>
+    <p>At constant $T$ this gives $w = -nRT\ln\dfrac{V_2}{V_1}$.</p>
+    <div class="example"><span class="tagline">Worked example: two moles of an ideal gas expand reversibly and isothermally at 300 K from 10 L to 30 L. Find $w$ and $q$. ($R = 8.314$ J K⁻¹ mol⁻¹.)</span>
+      <div class="walk">
+        <div class="ln">$nRT = 2 \times 8.314 \times 300 = 4988$ J.</div>
+        <div class="ln">$\ln(30/10) = \ln 3 = 1.099$.</div>
+        <div class="ln">$w = -4988 \times 1.099 = -5480$ J.</div>
+        <div class="ln">$\Delta U = 0$, so $q = -w = +5480$ J.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An ideal gas expands at constant temperature against a constant external pressure of 1.00 bar from a volume of 10.0 L to a volume of 20.0 L. Calculate the work done on the gas. (1 bar = $10^5$ Pa.)
+      <div class="hint">The external pressure is constant, so it comes outside the integral.</div>
+      <div class="walk">
+        <div class="ln">$\Delta V = 10.0$ L $= 0.0100$ m³.</div>
+        <div class="ln">$w = -p_{ext}\Delta V = -10^5 \times 0.0100 = -1000$ J.</div>
+      </div>
+    </div>
+    <div class="remember">Reversible isothermal ideal gas: $w = -nRT\ln(V_2/V_1)$. Constant external pressure: $w = -p_{ext}\Delta V$. Free expansion: $w = 0$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Adiabatic processes">
+    <h2>Step 4 · No heat in or out</h2>
+    <p>Pump a bicycle tyre quickly and the pump gets warm.</p>
+    <p>No heat had time to enter. The work you did stayed inside as internal energy.</p>
+    <div class="idea">Adiabatic means $q = 0$, so $\Delta U = w$. Expansion cools the gas and compression heats it.</div>
+    <p>Derivation for a reversible path: $dU = -p\,dV$.</p>
+    <p>For an ideal gas, $nC_{V,m}\,dT = -\dfrac{nRT}{V}dV$.</p>
+    <p>Separate: $\dfrac{dT}{T} = -\dfrac{R}{C_{V,m}}\dfrac{dV}{V}$.</p>
+    <p>Integrate: $TV^{\gamma-1} = $ constant, where $\gamma = C_{p,m}/C_{V,m}$ and $R/C_{V,m} = \gamma - 1$. With $T = pV/nR$ this is $pV^\gamma = $ constant.</p>
+    <div class="example"><span class="tagline">Worked example: one mole of a monatomic ideal gas at 300 K expands reversibly and adiabatically to 8 times its volume. Find $T_2$ and $\Delta U$.</span>
+      <div class="walk">
+        <div class="ln">Monatomic: $\gamma - 1 = 2/3$.</div>
+        <div class="ln">$T_2 = 300 \times (1/8)^{2/3} = 300 \times 1/4 = 75$ K.</div>
+        <div class="ln">$\Delta U = 1 \times \tfrac32 \times 8.314 \times (75 - 300) = -2806$ J.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One mole of a diatomic ideal gas ($C_{V,m} = \tfrac52 R$) at 400 K is compressed reversibly and adiabatically to 1/32 of its initial volume. Find the final temperature and the change in internal energy. ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="hint">For a diatomic gas, $\gamma - 1 = 2/5$, and $32 = 2^5$.</div>
+      <div class="walk">
+        <div class="ln">$T_2 = 400 \times 32^{2/5} = 400 \times 4 = 1600$ K.</div>
+        <div class="ln">$\Delta U = \tfrac52 \times 8.314 \times (1600 - 400) = 24942$ J.</div>
+      </div>
+    </div>
+    <div class="remember">Reversible adiabatic ideal gas: $TV^{\gamma-1}$ and $pV^\gamma$ are constant, and $\Delta U = w = nC_{V,m}\Delta T$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Entropy">
+    <h2>Step 5 · Counting the direction of change</h2>
+    <p>Heat flows from a hot cup to a cold room, never the other way.</p>
+    <p>Entropy is the bookkeeping that records this one-way traffic.</p>
+    <div class="idea">$dS = \delta q_{rev}/T$. For any real change, $\Delta S_{system} + \Delta S_{surroundings} \ge 0$.</div>
+    <p>Combine $dU = T\,dS - p\,dV$ with the ideal gas: $dS = nC_{V,m}\dfrac{dT}{T} + nR\dfrac{dV}{V}$.</p>
+    <p>So $\Delta S = nC_{V,m}\ln\dfrac{T_2}{T_1} + nR\ln\dfrac{V_2}{V_1}$.</p>
+    <p>In terms of pressure: $\Delta S = nC_{p,m}\ln\dfrac{T_2}{T_1} - nR\ln\dfrac{p_2}{p_1}$.</p>
+    <p>$S$ is a state function. Use these even when the real path is irreversible.</p>
+    <div class="example"><span class="tagline">Worked example: two moles of an ideal gas double their volume at constant temperature by free expansion. Find $\Delta S$ of the gas and of the surroundings.</span>
+      <div class="walk">
+        <div class="ln">Choose a reversible isothermal path between the same states.</div>
+        <div class="ln">$\Delta S_{gas} = 2 \times 8.314 \times \ln 2 = 11.53$ J K⁻¹.</div>
+        <div class="ln">Free expansion takes no heat from outside: $\Delta S_{surr} = 0$.</div>
+        <div class="ln">Total $&gt; 0$: the change is irreversible.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One mole of a diatomic ideal gas ($C_{p,m} = \tfrac72 R$) is heated from 300 K to 600 K at constant pressure. Calculate the entropy change of the gas. ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$\Delta S = C_{p,m}\ln(600/300) = 3.5 \times 8.314 \times 0.693$.</div>
+        <div class="ln">$\Delta S = 20.17$ J K⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">Ideal gas: $\Delta S = nC_{V,m}\ln(T_2/T_1) + nR\ln(V_2/V_1) = nC_{p,m}\ln(T_2/T_1) - nR\ln(p_2/p_1)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Gibbs and Helmholtz">
+    <h2>Step 6 · One function that looks after the surroundings</h2>
+    <p>Watching the surroundings every time is tedious.</p>
+    <p>Two new functions do it for us.</p>
+    <div class="idea">$A = U - TS$ must fall at constant $T, V$. $G = H - TS$ must fall at constant $T, p$. At equilibrium the change is zero.</div>
+    <p>At constant temperature, $\Delta G = \Delta H - T\Delta S$.</p>
+    <p>For an ideal gas at constant $T$: $\Delta H = 0$ and $\Delta S = nR\ln(V_2/V_1)$.</p>
+    <p>So $\Delta G = nRT\ln\dfrac{p_2}{p_1} = nRT\ln\dfrac{V_1}{V_2}$.</p>
+    <div class="example"><span class="tagline">Worked example: for the decomposition of calcium carbonate, $\Delta H = +178$ kJ mol⁻¹ and $\Delta S = +161$ J K⁻¹ mol⁻¹. Above what temperature is $\Delta G$ negative?</span>
+      <div class="walk">
+        <div class="ln">$\Delta G = 0$ at $T = \Delta H/\Delta S$.</div>
+        <div class="ln">$T = 178000/161 = 1106$ K.</div>
+        <div class="ln">Above 1106 K the entropy term wins.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One mole of an ideal gas is compressed isothermally at 300 K from 1.00 bar to 10.0 bar. Calculate $\Delta G$ for the gas. ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$\Delta G = RT\ln(10) = 8.314 \times 300 \times 2.303$.</div>
+        <div class="ln">$\Delta G = +5743$ J.</div>
+      </div>
+    </div>
+    <div class="remember">Constant $T, p$: spontaneous if $\Delta G &lt; 0$. Isothermal ideal gas: $\Delta G = nRT\ln(p_2/p_1)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Maxwell relations">
+    <h2>Step 7 · Trading one derivative for another</h2>
+    <p>Entropy cannot be read from a meter. Pressure and temperature can.</p>
+    <div class="idea">The four fundamental equations give four Maxwell relations, because the order of mixed second derivatives does not matter.</div>
+    <table><tr><th>Equation</th><th>Maxwell relation</th></tr><tr><td>$dU = T\,dS - p\,dV$</td><td>$(\partial T/\partial V)_S = -(\partial p/\partial S)_V$</td></tr><tr><td>$dH = T\,dS + V\,dp$</td><td>$(\partial T/\partial p)_S = (\partial V/\partial S)_p$</td></tr><tr><td>$dA = -S\,dT - p\,dV$</td><td>$(\partial S/\partial V)_T = (\partial p/\partial T)_V$</td></tr><tr><td>$dG = -S\,dT + V\,dp$</td><td>$(\partial S/\partial p)_T = -(\partial V/\partial T)_p$</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: find the internal pressure $(\partial U/\partial V)_T$ of a gas.</span>
+      <div class="walk">
+        <div class="ln">From $dU = T\,dS - p\,dV$: $(\partial U/\partial V)_T = T(\partial S/\partial V)_T - p$.</div>
+        <div class="ln">Maxwell: $(\partial S/\partial V)_T = (\partial p/\partial T)_V$.</div>
+        <div class="ln">So $(\partial U/\partial V)_T = T(\partial p/\partial T)_V - p$.</div>
+        <div class="ln">Ideal gas: $T \cdot nR/V - p = 0$.</div>
+        <div class="ln">Van der Waals gas: $an^2/V^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Starting from $dH = T\,dS + V\,dp$, derive an expression for $(\partial H/\partial p)_T$ in terms of $V$, $T$ and $(\partial V/\partial T)_p$, and evaluate it for an ideal gas.
+      <div class="hint">Divide $dH$ by $dp$ at constant $T$, then use the last Maxwell relation.</div>
+      <div class="walk">
+        <div class="ln">$(\partial H/\partial p)_T = T(\partial S/\partial p)_T + V$.</div>
+        <div class="ln">$(\partial S/\partial p)_T = -(\partial V/\partial T)_p$.</div>
+        <div class="ln">$(\partial H/\partial p)_T = V - T(\partial V/\partial T)_p$.</div>
+        <div class="ln">Ideal gas: $V - T\cdot nR/p = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">"Good Physicists Have Studied Under Very Fine Teachers": the square G, P, H, S, U, V, F, T. Or simply differentiate $dA$ and $dG$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Phase equilibria">
+    <h2>Step 8 · Where two phases live together</h2>
+    <p>Food cooks faster in a pressure cooker because water boils above 100 °C there.</p>
+    <div class="idea">Along a phase boundary both phases have equal $\mu$, and this gives $\dfrac{dp}{dT} = \dfrac{\Delta S}{\Delta V} = \dfrac{\Delta H}{T\Delta V}$ (Clapeyron).</div>
+    <p>For vaporisation, neglect the liquid volume and take the vapour as ideal: $\Delta V \approx RT/p$.</p>
+    <p>Then $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta H_{vap}}{R}\left(\dfrac1{T_2} - \dfrac1{T_1}\right)$ (Clausius–Clapeyron).</p>
+    <p>The phase rule is $F = C - P + 2$. At a triple point of one component, $F = 0$.</p>
+    <div class="example"><span class="tagline">Worked example: water boils at 373 K at 1 atm and $\Delta H_{vap} = 40.7$ kJ mol⁻¹. At what temperature does it boil at 0.5 atm?</span>
+      <div class="walk">
+        <div class="ln">$1/T_2 = 1/373 - R\ln(0.5)/\Delta H_{vap}$.</div>
+        <div class="ln">$R\ln 2/\Delta H_{vap} = 5.763/40700 = 1.416\times10^{-4}$ K⁻¹.</div>
+        <div class="ln">$1/T_2 = 2.681\times10^{-3} + 0.142\times10^{-3} = 2.823\times10^{-3}$ K⁻¹.</div>
+        <div class="ln">$T_2 = 354$ K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The vapour pressure of a liquid doubles when its temperature is raised from 300 K to 310 K. Estimate its enthalpy of vaporisation. ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$1/300 - 1/310 = 1.075\times10^{-4}$ K⁻¹.</div>
+        <div class="ln">$\Delta H = R\ln 2/(1.075\times10^{-4}) = 53.6$ kJ mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">$dp/dT = \Delta H/(T\Delta V)$. A vertical line on a $p$–$T$ diagram means $\Delta V = 0$; a horizontal line means $\Delta S = 0$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Chemical potential">
+    <h2>Step 9 · Mixing and fugacity</h2>
+    <p>Open a bottle of perfume and the smell spreads by itself.</p>
+    <p>Matter moves from high chemical potential to low.</p>
+    <div class="idea">$\mu_i = (\partial G/\partial n_i)_{T,p,n_j}$. For an ideal gas $\mu = \mu^\circ + RT\ln(p/p^\circ)$; a real gas uses the fugacity $f$ in place of $p$.</div>
+    <p>Ideal mixing: $\Delta_{mix}G = nRT\sum x_i\ln x_i$, $\Delta_{mix}S = -nR\sum x_i\ln x_i$, $\Delta_{mix}H = 0$.</p>
+    <p>A real solution adds an excess part: $\Delta_{mix}G = \Delta_{mix}G^{ideal} + G^E$.</p>
+    <p>If attractions dominate (low $p$, $T$ below the Boyle temperature), $Z &lt; 1$ and $f &lt; p$.</p>
+    <div class="example"><span class="tagline">Worked example: one mole of ideal gas A and one mole of ideal gas B mix at 300 K at constant pressure. Find $\Delta_{mix}G$ and $\Delta_{mix}S$.</span>
+      <div class="walk">
+        <div class="ln">$x_A = x_B = 0.5$.</div>
+        <div class="ln">$\Delta_{mix}G = 2 \times 8.314 \times 300 \times \ln 0.5 = -3458$ J.</div>
+        <div class="ln">$\Delta_{mix}S = -\Delta_{mix}G/T = +11.53$ J K⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Three moles of nitrogen and one mole of oxygen, both treated as ideal gases, are mixed at 298 K and constant total pressure. Calculate the Gibbs energy of mixing. ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$x = 0.75$ and $0.25$.</div>
+        <div class="ln">$\sum x\ln x = 0.75(-0.2877) + 0.25(-1.386) = -0.5623$.</div>
+        <div class="ln">$\Delta_{mix}G = 4 \times 8.314 \times 298 \times (-0.5623) = -5573$ J.</div>
+      </div>
+    </div>
+    <div class="remember">Ideal mixing: $\Delta G = nRT\sum x\ln x$ (always negative), $\Delta H = 0$, $\Delta V = 0$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Chemical equilibrium">
+    <h2>Step 10 · How far does a reaction go?</h2>
+    <p>A reaction stops changing when $G$ of the mixture is at its lowest.</p>
+    <div class="idea">$\Delta_rG = \Delta_rG^\circ + RT\ln Q$. At equilibrium $\Delta_rG = 0$, so $\Delta_rG^\circ = -RT\ln K$.</div>
+    <p>Temperature changes $K$ through van 't Hoff: $\dfrac{d\ln K}{dT} = \dfrac{\Delta_rH^\circ}{RT^2}$.</p>
+    <p>For $A_2 \rightleftharpoons 2A$ with degree of dissociation $\alpha$: $K_p = \dfrac{4\alpha^2}{1-\alpha^2}\dfrac{p}{p^\circ}$.</p>
+    <div class="example"><span class="tagline">Worked example: N₂O₄ is 20 % dissociated into NO₂ at a total pressure of 1.00 bar. Find $K_p$.</span>
+      <div class="walk">
+        <div class="ln">Start with 1 mol N₂O₄. At equilibrium: N₂O₄ $= 1-\alpha$, NO₂ $= 2\alpha$, total $= 1+\alpha$.</div>
+        <div class="ln">$K_p = \dfrac{[2\alpha/(1+\alpha)]^2}{(1-\alpha)/(1+\alpha)}\times p = \dfrac{4\alpha^2}{1-\alpha^2}p$.</div>
+        <div class="ln">$K_p = 4(0.04)/0.96 = 0.167$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The equilibrium constant of a reaction doubles when the temperature is raised from 298 K to 308 K. Calculate the standard reaction enthalpy, assuming it is constant over this range. ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$\ln 2 = (\Delta H/R)(1/298 - 1/308)$.</div>
+        <div class="ln">$1/298 - 1/308 = 1.090\times10^{-4}$ K⁻¹.</div>
+        <div class="ln">$\Delta H = 5.763/1.090\times10^{-4} = +52.9$ kJ mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta_rG^\circ = -RT\ln K$ and $\ln(K_2/K_1) = -(\Delta_rH^\circ/R)(1/T_2 - 1/T_1)$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2015, Part C, Q141</span>
+      One mole of an ideal gas expands reversibly and isothermally at 300 K from 1.0 L to 4.0 L. What is $\Delta G$ for this process, in terms of $R$?
+      <div class="walk">
+        <div class="ln">$\Delta G = nRT\ln(V_1/V_2) = 300R\ln(1/4)$.</div>
+        <div class="ln">$\ln(1/4) = -2\ln 2$, so $\Delta G = -600R\ln 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2019, Part B, Q53</span>
+      One mole of a monatomic ideal gas is taken from 300 K and 2 atm to 600 K and 4 atm. What is the entropy change?
+      <div class="hint">Use the form with $C_{p,m}$ and pressures.</div>
+      <div class="walk">
+        <div class="ln">$\Delta S = \tfrac52R\ln 2 - R\ln 2$.</div>
+        <div class="ln">$\Delta S = \tfrac32 R\ln 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2019, Part C, Q115</span>
+      2.0 mol of O₂ (ideal, $C_{V,m} = \tfrac52R$) at 500 K expands reversibly and adiabatically from 5 L to 50 L. Find $\Delta U$ in kJ. ($R = 8.3$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$T_2 = 500 \times (5/50)^{2/5} = 500 \times 10^{-0.4} = 199$ K.</div>
+        <div class="ln">$\Delta U = 2 \times 2.5 \times 8.3 \times (199 - 500)$ J.</div>
+        <div class="ln">$\Delta U \approx -12.5$ kJ.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2017, Part C, Q108</span>
+      For $\mathrm{H_2O(g)} \rightleftharpoons \mathrm{H_2(g)} + \tfrac12\mathrm{O_2(g)}$ with degree of dissociation $\alpha \ll 1$, how does $K_p$ depend on $\alpha$ and the total pressure $P$?
+      <div class="walk">
+        <div class="ln">Total moles $\approx 1$: $x_{H_2} = \alpha$, $x_{O_2} = \alpha/2$, $x_{H_2O} \approx 1$.</div>
+        <div class="ln">$\Delta n = 1 + \tfrac12 - 1 = \tfrac12$.</div>
+        <div class="ln">$K_p \propto \alpha \cdot \alpha^{1/2} \cdot P^{1/2} = \alpha^{3/2}P^{1/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">Exam shortcut: pick the formula in the variables the question gives. $T$ and $p$ given: use $C_p$ and pressures.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) An ideal gas expands into a vacuum in an insulated container. State the values of $q$, $w$ and $\Delta U$.
+      <div class="walk">
+        <div class="ln">$q = 0$, $w = 0$, so $\Delta U = 0$ and $T$ is unchanged.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) The boundary between two phases on a $p$–$T$ diagram is vertical. What can you say about the volume change of the transition? (CSIR-NET December 2016, Q133, reversed.)
+      <div class="walk">
+        <div class="ln">$dp/dT = \Delta S/\Delta V$ is infinite, so $\Delta V = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) CSIR-NET June 2019, Q114. Two moles of liquid A are mixed with two moles of liquid B at 300 K. The excess molar Gibbs energy of the solution is −1.5 kJ mol⁻¹. Find the Gibbs energy of mixing in kJ. ($R = 8.3$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">Ideal part: $4 \times 8.3 \times 300 \times \ln 0.5 = -6.9$ kJ.</div>
+        <div class="ln">Excess part: $4 \times (-1.5) = -6.0$ kJ.</div>
+        <div class="ln">Total: $-12.9$ kJ.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) CSIR-NET June 2017, Q107. Under what conditions of pressure and temperature is the fugacity of a real gas less than its pressure? Answer in terms of the Boyle temperature $T_b$.
+      <div class="walk">
+        <div class="ln">$f &lt; p$ needs $Z &lt; 1$, so attractions must dominate.</div>
+        <div class="ln">Low $p$ and $T &lt; T_b$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Derive $C_p - C_V = TV\alpha^2/\kappa_T$, where $\alpha$ is the expansion coefficient and $\kappa_T$ the isothermal compressibility.
+      <div class="hint">Start from $C_p - C_V = [p + (\partial U/\partial V)_T](\partial V/\partial T)_p$.</div>
+      <div class="walk">
+        <div class="ln">$H = U + pV$, so $C_p = (\partial U/\partial T)_p + p(\partial V/\partial T)_p$.</div>
+        <div class="ln">$(\partial U/\partial T)_p = C_V + (\partial U/\partial V)_T(\partial V/\partial T)_p$.</div>
+        <div class="ln">So $C_p - C_V = [p + (\partial U/\partial V)_T](\partial V/\partial T)_p$.</div>
+        <div class="ln">From Step 7 the bracket is $T(\partial p/\partial T)_V$.</div>
+        <div class="ln">Cyclic rule: $(\partial p/\partial T)_V = \alpha/\kappa_T$, and $(\partial V/\partial T)_p = V\alpha$.</div>
+        <div class="ln">$C_p - C_V = TV\alpha^2/\kappa_T$. For an ideal gas this gives $nR$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why can the entropy of a system decrease in a spontaneous process? (2) Why is $\Delta G$, not $\Delta H$, the test of spontaneity at constant temperature and pressure?
+      <div class="walk">
+        <div class="ln">(1) Only the total entropy must rise. The surroundings can gain more than the system loses.</div>
+        <div class="ln">(2) $\Delta G = -T\Delta S_{total}$ at constant $T, p$, so it counts both system and surroundings.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

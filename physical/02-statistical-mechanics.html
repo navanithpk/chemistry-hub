@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Statistical mechanics · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="phys-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Statistical mechanics</h1>
+  <p class="meta">Module 8 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · From one molecule to a mole</h2>
+    <p>Quantum chemistry gives the energy levels of one molecule.</p>
+    <p>A flask holds about $10^{23}$ molecules. No one can follow each.</p>
+    <div class="idea">Statistical mechanics counts how molecules share energy among levels, and that count gives every thermodynamic quantity.</div>
+    <p>CSIR asks for microstates, partition functions, average energies and the difference between bosons and fermions.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five questions, without notes</span>
+      (1) Write Boltzmann's formula for entropy. <br>
+      (2) Write the molecular partition function as a sum over levels. <br>
+      (3) How many particles may occupy one quantum state if they are fermions? <br>
+      (4) What is the average translational energy of a molecule at temperature $T$? <br>
+      (5) Which molecule has the larger root mean square speed at 300 K, H₂ or O₂?
+      <div class="walk">
+        <div class="ln">(1) $S = k_B\ln W$.</div>
+        <div class="ln">(2) $q = \sum_i g_ie^{-\varepsilon_i/k_BT}$.</div>
+        <div class="ln">(3) At most one.</div>
+        <div class="ln">(4) $\tfrac32 k_BT$.</div>
+        <div class="ln">(5) H₂, because it is lighter.</div>
+      </div>
+    </div>
+    <div class="remember">$S = k_B\ln W$, where $W$ is the number of microstates.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Microstates and entropy">
+    <h2>Step 3 · Counting the arrangements</h2>
+    <p>Toss four coins. "Two heads" can happen in six ways, "four heads" in only one.</p>
+    <p>The state with more ways is the one you expect to see.</p>
+    <div class="idea">A microstate is one detailed arrangement. $S = k_B\ln W$ turns the number of arrangements into entropy.</div>
+    <p>A perfect crystal at 0 K has $W = 1$, so $S = 0$.</p>
+    <p>If each molecule can sit in $g$ equivalent ways, $W = g^N$ and the residual molar entropy is $R\ln g$.</p>
+    <div class="example"><span class="tagline">Worked example: each CO molecule in a crystal can point either way at 0 K. Find the residual molar entropy.</span>
+      <div class="walk">
+        <div class="ln">$W = 2^{N_A}$.</div>
+        <div class="ln">$S = k_B\ln 2^{N_A} = R\ln 2$.</div>
+        <div class="ln">$S = 8.314 \times 0.693 = 5.76$ J K⁻¹ mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In crystalline CH₃D at 0 K each molecule can take any of four equivalent orientations. Calculate the residual molar entropy. ($R = 8.314$ J K⁻¹ mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$S = R\ln 4 = 8.314 \times 1.386$.</div>
+        <div class="ln">$S = 11.5$ J K⁻¹ mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">Residual entropy: $S_m = R\ln g$, with $g$ the number of equivalent orientations or the ground-state degeneracy.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Three kinds of particles">
+    <h2>Step 4 · Distinguishable, bosons and fermions</h2>
+    <p>Put two balls into three boxes. The answer depends on whether you can tell the balls apart, and whether two may share a box.</p>
+    <div class="idea">For $n$ particles in $g$ states: distinguishable $g^n$; bosons $\dbinom{n+g-1}{n}$; fermions $\dbinom{g}{n}$.</div>
+    <p>Bosons have integer spin and like to share. Fermions have half-integer spin and obey the Pauli principle.</p>
+    <p>When there are far more states than particles, all three give Boltzmann statistics.</p>
+    <div class="example"><span class="tagline">Worked example: count the arrangements of 2 particles in 3 states.</span>
+      <div class="walk">
+        <div class="ln">Distinguishable: $3^2 = 9$.</div>
+        <div class="ln">Bosons: $\binom{4}{2} = 6$.</div>
+        <div class="ln">Fermions: $\binom{3}{2} = 3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Three particles are to be placed in four single-particle states of equal energy. Find the number of microstates if the particles are (a) distinguishable, (b) bosons and (c) fermions.
+      <div class="walk">
+        <div class="ln">(a) $4^3 = 64$.</div>
+        <div class="ln">(b) $\binom{6}{3} = 20$.</div>
+        <div class="ln">(c) $\binom{4}{3} = 4$.</div>
+      </div>
+    </div>
+    <div class="remember">$g^n$, $\binom{n+g-1}{n}$, $\binom{g}{n}$: distinguishable, bosons, fermions.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Boltzmann distribution">
+    <h2>Step 5 · The most probable sharing of energy</h2>
+    <p>Air gets thinner as you climb. Molecules at higher energy are rarer.</p>
+    <div class="idea">$\dfrac{n_i}{N} = \dfrac{g_ie^{-\varepsilon_i/k_BT}}{q}$. Only energy differences compared with $k_BT$ matter.</div>
+    <p>Derivation: maximise $\ln W = N\ln N - \sum n_i\ln n_i$ (Stirling).</p>
+    <p>So $d\ln W = -\sum \ln n_i\,dn_i$, because $\sum dn_i = 0$.</p>
+    <p>Add the two fixed totals with multipliers: $\sum(-\ln n_i - \alpha - \beta\varepsilon_i)\,dn_i = 0$.</p>
+    <p>Each bracket is zero, so $n_i = e^{-\alpha}e^{-\beta\varepsilon_i}$, with $\beta = 1/k_BT$.</p>
+    <p>At 298 K, $k_BT/hc \approx 207$ cm⁻¹.</p>
+    <div class="example"><span class="tagline">Worked example: two non-degenerate levels are separated by $\Delta\varepsilon = k_BT$. What fraction of molecules is in the upper level?</span>
+      <div class="walk">
+        <div class="ln">$n_1/n_0 = e^{-1} = 0.368$.</div>
+        <div class="ln">Fraction $= 0.368/(1 + 0.368) = 0.269$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A molecule has a non-degenerate ground level and a triply degenerate level at an energy $2.0\,k_BT$ above it. Calculate the fraction of molecules in the upper level.
+      <div class="hint">Multiply the Boltzmann factor by the degeneracy.</div>
+      <div class="walk">
+        <div class="ln">$n_1/n_0 = 3e^{-2} = 0.406$.</div>
+        <div class="ln">Fraction $= 0.406/1.406 = 0.289$.</div>
+      </div>
+    </div>
+    <div class="remember">$n_i/n_j = (g_i/g_j)\,e^{-(\varepsilon_i - \varepsilon_j)/k_BT}$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Partition function">
+    <h2>Step 6 · The one sum that gives everything</h2>
+    <p>$q$ answers a simple question: how many states are open to a molecule at this temperature?</p>
+    <div class="idea">$q = \sum g_ie^{-\varepsilon_i/k_BT}$. The system function is $Q = q^N$ (distinguishable) or $q^N/N!$ (ideal gas).</div>
+    <table><tr><th>Quantity</th><th>From $Q$</th></tr><tr><td>$U - U_0$</td><td>$k_BT^2(\partial\ln Q/\partial T)_V$</td></tr><tr><td>$A - A_0$</td><td>$-k_BT\ln Q$</td></tr><tr><td>$S$</td><td>$(U-U_0)/T + k_B\ln Q$</td></tr><tr><td>$p$</td><td>$k_BT(\partial\ln Q/\partial V)_T$</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: find the average energy of a two-level molecule with energies 0 and $\varepsilon$.</span>
+      <div class="walk">
+        <div class="ln">Let $x = \varepsilon/k_BT$. Then $q = 1 + e^{-x}$.</div>
+        <div class="ln">$\langle E\rangle = (0\cdot 1 + \varepsilon e^{-x})/q$.</div>
+        <div class="ln">$\langle E\rangle = \varepsilon/(e^x + 1)$.</div>
+        <div class="ln">Low $T$: $\langle E\rangle \to 0$. High $T$: $\langle E\rangle \to \varepsilon/2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A harmonic oscillator has levels $E_n = n\varepsilon$ with $n = 0, 1, 2, \ldots$ Find its partition function, and evaluate it when $k_BT = \varepsilon$.
+      <div class="hint">The sum is a geometric series.</div>
+      <div class="walk">
+        <div class="ln">$q = 1 + e^{-x} + e^{-2x} + \ldots = 1/(1 - e^{-x})$.</div>
+        <div class="ln">At $x = 1$: $q = 1/(1 - 0.368) = 1.58$.</div>
+      </div>
+    </div>
+    <div class="remember">$U - U_0 = Nk_BT^2\,(\partial\ln q/\partial T)_V$. Two levels: $\varepsilon/(e^x+1)$. Oscillator: $\varepsilon/(e^x-1)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Translation">
+    <h2>Step 7 · A gas in a box</h2>
+    <p>Box levels are so closely spaced that an enormous number is open at room temperature.</p>
+    <div class="idea">$q_T = V/\Lambda^3$, where $\Lambda = h/\sqrt{2\pi mk_BT}$ is the thermal de Broglie wavelength.</div>
+    <p>So $q_T \propto V\,m^{3/2}\,T^{3/2}$.</p>
+    <p>It leads to the Sackur–Tetrode entropy: $S_m = R\left[\ln\dfrac{V_m}{N_A\Lambda^3} + \dfrac52\right]$.</p>
+    <div class="example"><span class="tagline">Worked example: two monatomic gases have molar masses in the ratio 4:1. Compare their molar entropies at the same $T$ and $p$.</span>
+      <div class="walk">
+        <div class="ln">$\Lambda^{-3} \propto M^{3/2}$, so $S_m$ contains $\tfrac32R\ln M$.</div>
+        <div class="ln">$\Delta S = \tfrac32R\ln 4 = 3R\ln 2$.</div>
+        <div class="ln">$\Delta S = 17.3$ J K⁻¹ mol⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The absolute temperature of an ideal monatomic gas is doubled at constant volume. By what factor does its translational partition function change?
+      <div class="walk">
+        <div class="ln">$q_T \propto T^{3/2}$.</div>
+        <div class="ln">Factor $= 2^{3/2} = 2.83$.</div>
+      </div>
+    </div>
+    <div class="remember">$q_T = V/\Lambda^3 \propto V(mT)^{3/2}$, and $\Lambda \propto (mT)^{-1/2}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Rotation and vibration">
+    <h2>Step 8 · Inside the molecule</h2>
+    <p>Rotational gaps are small compared with $k_BT$. Vibrational gaps are usually large.</p>
+    <div class="idea">Linear molecule: $q_R = T/(\sigma\theta_R)$ with $\theta_R = hcB/k_B$. Each vibration: $q_V = 1/(1 - e^{-\theta_V/T})$ with $\theta_V = hc\tilde\nu/k_B$.</div>
+    <p>$hc/k_B = 1.4388$ cm K.</p>
+    <p>The symmetry number $\sigma$ counts indistinguishable orientations: HCl 1, N₂ 2, CO₂ 2, H₂O 2, NH₃ 3, CH₄ 12, benzene 12.</p>
+    <div class="example"><span class="tagline">Worked example: find $q_R$ for N₂ at 298 K, given $B = 2.0$ cm⁻¹.</span>
+      <div class="walk">
+        <div class="ln">$\theta_R = 1.4388 \times 2.0 = 2.88$ K.</div>
+        <div class="ln">$\sigma = 2$.</div>
+        <div class="ln">$q_R = 298/(2 \times 2.88) = 51.8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The vibrational wavenumber of I₂ is 214 cm⁻¹. Calculate its vibrational partition function at 298 K, taking the ground vibrational level as the zero of energy.
+      <div class="walk">
+        <div class="ln">$\theta_V = 1.4388 \times 214 = 308$ K.</div>
+        <div class="ln">$\theta_V/T = 1.033$.</div>
+        <div class="ln">$q_V = 1/(1 - e^{-1.033}) = 1.55$.</div>
+      </div>
+    </div>
+    <div class="remember">$q_R = T/(\sigma\theta_R)$: large $B$ means small $q_R$. $q_V \approx 1$ when $\theta_V \gg T$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Equipartition">
+    <h2>Step 9 · Half kT for every square term</h2>
+    <p>At high temperature the quantum steps are too small to notice.</p>
+    <div class="idea">Each quadratic term in the energy carries $\tfrac12 k_BT$ on average, when $k_BT$ is much larger than the level spacing.</div>
+    <p>Translation: $\tfrac32R$. Rotation: $R$ (linear) or $\tfrac32R$ (non-linear). Each vibrational mode: $R$, from kinetic and potential terms.</p>
+    <p>Modes: $3N-5$ (linear), $3N-6$ (non-linear).</p>
+    <div class="example"><span class="tagline">Worked example: find the high-temperature limit of $C_{V,m}$ for CO₂.</span>
+      <div class="walk">
+        <div class="ln">Linear, $N = 3$: $3(3) - 5 = 4$ vibrations.</div>
+        <div class="ln">$C_{V,m} = \tfrac32R + R + 4R = 6.5R$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the high-temperature limiting value of $C_{V,m}$ of gaseous water from the equipartition principle.
+      <div class="walk">
+        <div class="ln">Non-linear: $3(3) - 6 = 3$ vibrations.</div>
+        <div class="ln">$C_{V,m} = \tfrac32R + \tfrac32R + 3R = 6R$.</div>
+      </div>
+    </div>
+    <div class="remember">Linear: $C_V = \tfrac52R + (3N-5)R$. Non-linear: $3R + (3N-6)R$, at high $T$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Molecular speeds">
+    <h2>Step 10 · The Maxwell distribution</h2>
+    <p>In one gas at one temperature, some molecules crawl and a few race.</p>
+    <div class="idea">$f(c) = 4\pi\left(\dfrac{m}{2\pi k_BT}\right)^{3/2}c^2e^{-mc^2/2k_BT}$. The $c^2$ counts directions; the exponential is Boltzmann.</div>
+    <table><tr><th>Speed</th><th>Formula</th><th>Ratio</th></tr><tr><td>most probable</td><td>$\sqrt{2RT/M}$</td><td>1</td></tr><tr><td>mean</td><td>$\sqrt{8RT/\pi M}$</td><td>1.128</td></tr><tr><td>root mean square</td><td>$\sqrt{3RT/M}$</td><td>1.225</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: find the root mean square speed of N₂ at 300 K.</span>
+      <div class="walk">
+        <div class="ln">$M = 0.028$ kg mol⁻¹.</div>
+        <div class="ln">$3RT/M = 3 \times 8.314 \times 300/0.028 = 267{,}000$ m² s⁻².</div>
+        <div class="ln">$c_{rms} = 517$ m s⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Calculate the most probable speed of O₂ molecules at 400 K. ($R = 8.314$ J K⁻¹ mol⁻¹, $M = 32$ g mol⁻¹.)
+      <div class="walk">
+        <div class="ln">$c_{mp} = \sqrt{2 \times 8.314 \times 400/0.032}$.</div>
+        <div class="ln">$c_{mp} = 456$ m s⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">$c_{mp} : \bar c : c_{rms} = \sqrt2 : \sqrt{8/\pi} : \sqrt3$, and all scale as $\sqrt{T/M}$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · Past questions</h2>
+    <p>Cover the solution. Write your answer first.</p>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2015, Part C, Q138</span>
+      The single-particle partition function of a system is $f = AVe^{BT}$, where $A$ and $B$ are constants. What is the average energy per particle?
+      <div class="walk">
+        <div class="ln">$\ln f = \ln A + \ln V + BT$.</div>
+        <div class="ln">$\langle E\rangle = k_BT^2(\partial\ln f/\partial T)_V = Bk_BT^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2016, Part C, Q136</span>
+      A one-dimensional oscillator has equally spaced levels with spacing $k_BT$ and zero ground-state energy. What is its partition function?
+      <div class="walk">
+        <div class="ln">$q = 1/(1 - e^{-1})$.</div>
+        <div class="ln">$q = e/(e - 1)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET December 2017, Part C, Q111</span>
+      Four distinguishable molecules are distributed between levels $E_1$ and $E_2$ of degeneracy 2 and 3. How many microstates have three molecules in $E_1$ and one in $E_2$?
+      <div class="hint">Choose the molecules, then choose a state for each.</div>
+      <div class="walk">
+        <div class="ln">Choose which three go to $E_1$: $\binom43 = 4$.</div>
+        <div class="ln">States: $2^3 \times 3^1 = 24$.</div>
+        <div class="ln">$W = 4 \times 24 = 96$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-NET June 2017, Part C, Q112</span>
+      Three particles occupy levels of energy 0, $\varepsilon$ and $2\varepsilon$ with total energy $4\varepsilon$. Order the entropies of spin-½ fermions (A), spin-0 bosons (B) and distinguishable particles (C).
+      <div class="walk">
+        <div class="ln">Occupations giving $4\varepsilon$: $\{2,2,0\}$ and $\{2,1,1\}$.</div>
+        <div class="ln">Distinguishable: $3 + 3 = 6$ arrangements.</div>
+        <div class="ln">Spin-0 bosons: $1 + 1 = 2$.</div>
+        <div class="ln">Spin-½ fermions, two states per level: $\{2,2,0\}$ gives $1\times2 = 2$; $\{2,1,1\}$ gives $2\times1 = 2$; total 4.</div>
+        <div class="ln">$S_C &gt; S_A &gt; S_B$.</div>
+      </div>
+    </div>
+    <div class="remember">For a small system, list the allowed occupations first, then count states inside each.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) CSIR-NET June 2016, Q121. The translational partition function of an ideal gas in a fixed volume varies with the thermal wavelength as $\Lambda^n$. What is $n$?
+      <div class="walk">
+        <div class="ln">$q = V/\Lambda^3$, so $n = -3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) CSIR-NET June 2019, Q57. Among H₂, Li₂, N₂ and F₂, which has the smallest rotational partition function at a given temperature?
+      <div class="walk">
+        <div class="ln">All have $\sigma = 2$, so compare $\theta_R \propto 1/I$.</div>
+        <div class="ln">H₂ has the smallest $I$, hence the smallest $q_R$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) CSIR-NET December 2017, Q109. A metal ion has the ground term $^3P_2$. Find the residual entropy per ion of a crystal of its salt at 0 K.
+      <div class="walk">
+        <div class="ln">$J = 2$ gives degeneracy $2J + 1 = 5$.</div>
+        <div class="ln">$S = k_B\ln 5$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) CSIR-NET June 2019, Q109. The molar mass of monatomic gas A is twice that of gas B. Find $S^\circ_{m,A} - S^\circ_{m,B}$ at the same temperature.
+      <div class="walk">
+        <div class="ln">$\tfrac32R\ln(M_A/M_B) = \tfrac32 R\ln 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Derive the molar heat capacity of a two-level system with energies 0 and $\varepsilon$, and describe its limits.
+      <div class="hint">Differentiate $N_A\varepsilon/(e^x + 1)$ with respect to $T$.</div>
+      <div class="walk">
+        <div class="ln">$x = \varepsilon/k_BT$, so $dx/dT = -x/T$.</div>
+        <div class="ln">$C = -\dfrac{N_A\varepsilon e^x}{(e^x+1)^2}\dfrac{dx}{dT}$.</div>
+        <div class="ln">$C = R\,\dfrac{x^2e^x}{(e^x+1)^2}$.</div>
+        <div class="ln">It is zero at both low and high $T$, with a peak between (the Schottky anomaly).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) What does it mean to say that a partition function equals 50? (2) Why does the vibration of N₂ contribute almost nothing to $C_V$ at room temperature?
+      <div class="walk">
+        <div class="ln">(1) About 50 states are effectively accessible to a molecule at that temperature.</div>
+        <div class="ln">(2) The gap is far larger than $k_BT$, so nearly every molecule stays in $v = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

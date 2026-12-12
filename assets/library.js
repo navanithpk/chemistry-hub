@@ -21,6 +21,7 @@ window.LIBRARY = {
     miessler: { module: 4, title: "Inorganic Chemistry", author: "Miessler & Tarr", level: "start", why: "Symmetry and point groups, molecular orbitals, VSEPR, coordination bonding/spectra, organometallics and cluster compounds.", file: "miessler.pdf", have: true, offsets: [[1, 9], [52, 10], [120, 9], [132, 7], [166, 5], [208, 3], [241, 1], [300, -1], [340, -6], [380, -8], [414, -10], [455, -13], [464, -14], [521, -20], [524, -19], [557, -23], [595, -26]], edition: "3rd edition", note: "The scan omits several pages across chapters (for example 110–119, 130–131, 463); the readings avoid them and the offset table tracks every shift." },
     huheey: { module: 4, title: "Inorganic Chemistry: Principles of Structure and Reactivity", author: "Huheey, Keiter & Keiter", level: "ref", why: "The deeper reference for periodic trends, Bent's rule, coordination spectra/mechanisms, organometallics and cage clusters.", file: "huheey.djvu", have: true, offsets: [[1, 17], [477, 13], [509, 11], [557, 3], [609, 1], [631, -1], [735, -5]], edition: "4th edition (DjVu)", note: "Some pages between Ch. 11 and Ch. 15 are omitted in the scan; the offset table tracks every jump." },
     jd_lee: { module: 4, title: "Concise Inorganic Chemistry", author: "J. D. Lee (adapted by S. Guha)", level: "alt", why: "Descriptive main-group, silicate, borane, coordination and metallurgy reference.", file: "jd-lee.pdf", have: true, offset: 32, edition: "Adapted JEE Main & Advanced (2021)" },
+    arnikar: { module: 10, title: "Essentials of Nuclear Chemistry (publisher's sample)", author: "H. J. Arnikar", level: "alt", why: "The nucleus, nuclear stability, binding energy and the source of nuclear power.", file: "arnikar.pdf", have: true, offset: 17, edition: "4th revised edition (New Age, sample)", note: "⚠️ This is only a sample: front matter, contents and Chapter 1 (pages 1–18). Decay, reactions and activation analysis are not in it." },
     // 5 · Coordination, Organometallics & Bioinorganic
     gupta_elias: { module: 5, title: "Basic Organometallic Chemistry", author: "B. D. Gupta & A. J. Elias", level: "start", why: "Organometallic reaction types, the 18-electron rule, metal carbonyls, clusters and catalytic cycles at the level CSIR asks.", file: "gupta-elias.pdf", have: true, offset: 22, edition: "2nd edition" },
     // 6 · Organic Mechanisms, Reagents & Stereochemistry
@@ -52,6 +53,12 @@ window.LIBRARY = {
 
   // What to read for each lesson step. `pages` = printed page numbers of the book.
   readings: {
+    "anal-05": {
+      3: [{ book: "arnikar", where: "§1.4.2 The neutron to proton ratio and radioactivity", pages: [8, 9] }],
+      4: [{ book: "arnikar", where: "§1.4.4 Binding energy", pages: [10, 12] }],
+      5: [{ book: "arnikar", where: "§1.4.4 The binding energy curve", pages: [12, 13] },
+           { book: "arnikar", where: "§1.5 Atomic energy: fusion and fission", pages: [16, 17] }]
+    },
     "inorg-03": {
       3: [{ book: "jd_lee", where: "§2.3 Periodic trends in properties", pages: [35, 42] }],
       4: [{ book: "huheey", where: "Ch. 18 The inert pair effect", pages: [878, 879] }],

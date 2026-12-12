@@ -243,6 +243,25 @@ window.LIBRARY = {
            { book: "singh_pericyclic", where: "§8.6 Di-π-methane rearrangement", pages: [251, 257] },
            { book: "badgujar", where: "Topic 19 PYQs: organic photochemistry", pages: [717, 722] }]
     },
+    "spec-02": {
+      3: [{ book: "atkins_pc", where: "§20.1 Lattices and unit cells", pages: [697, 699] }],
+      6: [{ book: "atkins_pc", where: "§20.2 The identification of lattice planes (Miller indices)", pages: [700, 701] }],
+      8: [{ book: "atkins_pc", where: "§20.3 The investigation of structure: Bragg's law", pages: [702, 707] }],
+      10: [{ book: "atkins_pc", where: "§20.5 Metallic solids: close packing", pages: [715, 716] }],
+      11: [{ book: "atkins_pc", where: "§20.6 Ionic solids", pages: [717, 719] }],
+      12: [{ book: "badgujar", where: "Topic 12 PYQs: solid state", pages: [270, 273] }]
+    },
+    "hsc-03": {
+      3: [{ book: "jd_lee", where: "§5.1–5.2 Double salts, coordination compounds and Werner's work", pages: [171, 173] }],
+      5: [{ book: "jd_lee", where: "Nomenclature of coordination compounds", pages: [196, 198] }],
+      6: [{ book: "jd_lee", where: "§5.17 Isomerism", pages: [199, 206] }],
+      8: [{ book: "jd_lee", where: "Chapter 6: concentration and reduction of ores", pages: [220, 225] }],
+      9: [{ book: "jd_lee", where: "§6.7 Thermodynamics of reduction and the Ellingham diagram", pages: [229, 231] }]
+    },
+    "hsc-04": {
+      4: [{ book: "sykes", where: "§1.5 Inductive, mesomeric and hyperconjugation effects", pages: [20, 26] }],
+      7: [{ book: "sykes", where: "§7.3–7.4 Orientation of addition to C=C", pages: [184, 188] }]
+    },
     "hsc-02": {
       1:  [{ book: "atkins_pc", where: "§2.7 Thermochemistry (ΔH and ΔU)", pages: [49, 55] }],
       2:  [{ book: "atkins_pc", where: "§3.5–3.6 Gibbs energy & spontaneity", pages: [94, 100] }],

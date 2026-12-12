@@ -2215,6 +2215,158 @@
           ]
         };
       }
+    },
+
+    // ---------- solid state ----------
+    {
+      id: "sp-bragg",
+      label: "Cubic crystals: d spacing and Bragg angle",
+      lesson: "spec-02",
+      make() {
+        const planes = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 0, 0], [2, 1, 0], [2, 1, 1], [2, 2, 0]];
+        const hkl = planes[Math.floor(Math.random() * planes.length)];
+        const N = hkl[0] * hkl[0] + hkl[1] * hkl[1] + hkl[2] * hkl[2];
+        const theta = [15, 20, 25, 30, 35, 40, 45][Math.floor(Math.random() * 7)];
+        const lam = [154, 71, 179, 229][Math.floor(Math.random() * 4)];
+        const d = lam / (2 * Math.sin(theta * Math.PI / 180));
+        const a = d * Math.sqrt(N);
+        const idx = hkl.join("");
+        return {
+          q: `X-rays of wavelength $${lam}\\text{ pm}$ give a first-order reflection from the $(${idx})$ planes of a cubic crystal at a Bragg angle of $${theta}^\\circ$. Calculate the spacing $d_{${idx}}$ and the edge length $a$ of the unit cell, in pm to one decimal place.`,
+          a: `$d = ${d.toFixed(1)}\\text{ pm}$, $a = ${a.toFixed(1)}\\text{ pm}$`,
+          steps: [
+            `Bragg's law: $\\lambda = 2d\\sin\\theta$.`,
+            `$d = \\dfrac{${lam}}{2\\sin ${theta}^\\circ} = ${d.toFixed(1)}\\text{ pm}$.`,
+            `For a cubic crystal $a = d\\sqrt{h^2+k^2+l^2} = d\\sqrt{${N}}$.`,
+            `$a = ${a.toFixed(1)}\\text{ pm}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "sp-density",
+      label: "Density of a cubic crystal",
+      lesson: "spec-02",
+      make() {
+        const cell = [["simple cubic", 1], ["body centred cubic", 2], ["face centred cubic", 4]][Math.floor(Math.random() * 3)];
+        const Z = cell[1];
+        const M = 20 + Math.floor(Math.random() * 181);
+        const a = 250 + 10 * Math.floor(Math.random() * 31);
+        const vol = Math.pow(a * 1e-10, 3);
+        const rho = Z * M / (6.022e23 * vol);
+        const e = Math.floor(Math.log10(vol));
+        const v = `${(vol / Math.pow(10, e)).toFixed(3)}\\times10^{${e}}`;
+        return {
+          q: `A metal of molar mass $${M}\\text{ g mol}^{-1}$ crystallises in a ${cell[0]} lattice with a unit cell edge of $${a}\\text{ pm}$. Calculate its density in $\\text{g cm}^{-3}$ to two decimal places. (Take $N_A = 6.022\\times10^{23}\\text{ mol}^{-1}$.)`,
+          a: `$${rho.toFixed(2)}\\text{ g cm}^{-3}$`,
+          steps: [
+            `A ${cell[0]} cell contains $Z = ${Z}$ atom${Z === 1 ? "" : "s"}.`,
+            `$a^3 = (${a}\\times10^{-10}\\text{ cm})^3 = ${v}\\text{ cm}^3$.`,
+            `$\\rho = \\dfrac{ZM}{N_A a^3} = \\dfrac{${Z}\\times${M}}{6.022\\times10^{23}\\times ${v}}$.`,
+            `$\\rho = ${rho.toFixed(2)}\\text{ g cm}^{-3}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "sp-absences",
+      label: "Cubic lattice type from a powder pattern",
+      lesson: "spec-02",
+      make() {
+        const sets = [
+          ["primitive cubic", [1, 2, 3, 4, 5, 6, 8]],
+          ["body centred cubic", [2, 4, 6, 8, 10, 12, 14]],
+          ["face centred cubic", [3, 4, 8, 11, 12, 16, 19]]
+        ];
+        const set = sets[Math.floor(Math.random() * 3)];
+        const x = (2 + Math.floor(Math.random() * 5)) / 100;
+        const vals = set[1].map((n) => (n * x).toFixed(2));
+        return {
+          q: `The first seven lines of the X-ray powder pattern of a cubic solid have $\\sin^2\\theta$ equal to $${vals.join(",\\ ")}$. Identify the lattice type.`,
+          a: `${set[0]}`,
+          steps: [
+            `$\\sin^2\\theta$ is proportional to $N = h^2+k^2+l^2$.`,
+            `Dividing by the common factor $${x.toFixed(2)}$ gives $N = ${set[1].join(", ")}$.`,
+            `Primitive: $1,2,3,4,5,6,8$ (7 is not a sum of three squares). Body centred: $2,4,6,8,10,12,14$. Face centred: $3,4,8,11,12,16,19$.`
+          ]
+        };
+      }
+    },
+
+    // ---------- higher secondary ----------
+    {
+      id: "hsc-ean",
+      label: "Oxidation state and EAN of a complex",
+      lesson: "hsc-03",
+      make() {
+        const list = [
+          ["Fe", 26, 2, "CN", -1, 6], ["Fe", 26, 3, "CN", -1, 6], ["Co", 27, 3, "NH_3", 0, 6], ["Cr", 24, 3, "NH_3", 0, 6],
+          ["Ni", 28, 2, "CN", -1, 4], ["Ni", 28, 2, "NH_3", 0, 6], ["Cu", 29, 2, "NH_3", 0, 4], ["Pt", 78, 4, "Cl", -1, 6],
+          ["Pt", 78, 2, "NH_3", 0, 4], ["Fe", 26, 3, "F", -1, 6], ["Co", 27, 2, "Cl", -1, 4], ["Zn", 30, 2, "NH_3", 0, 4]
+        ];
+        const [m, Z, ox, lig, ql, n] = list[Math.floor(Math.random() * list.length)];
+        const q = ox + ql * n;
+        const charge = q === 0 ? "" : `^{${Math.abs(q) === 1 ? "" : Math.abs(q)}${q > 0 ? "+" : "-"}}`;
+        const formula = `[\\mathrm{${m}(${lig})_{${n}}}]${charge}`;
+        const ean = Z - ox + 2 * n;
+        return {
+          q: `For the complex $${formula}$, find the oxidation state of the metal and its effective atomic number. (The atomic number of ${m} is ${Z}.)`,
+          a: `oxidation state $+${ox}$, EAN $${ean}$`,
+          steps: [
+            `The charge on the complex is $${q}$. The ${n} ligands contribute $${ql * n}$ in total.`,
+            `Oxidation state $= ${q} - (${ql * n}) = +${ox}$.`,
+            `All these ligands are monodentate, so the coordination number is $${n}$.`,
+            `EAN $= ${Z} - ${ox} + 2\\times${n} = ${ean}$.`
+          ]
+        };
+      }
+    },
+    {
+      id: "hsc-bonds",
+      label: "Sigma and pi bonds in a hydrocarbon",
+      lesson: "hsc-04",
+      make() {
+        const n = 3 + Math.floor(Math.random() * 6);
+        const kind = Math.floor(Math.random() * 3);
+        const name = [["alkane", 2 * n + 2, 0], ["open-chain alkene with one double bond", 2 * n, 1], ["open-chain alkyne with one triple bond", 2 * n - 2, 2]][kind];
+        const H = name[1];
+        const pi = name[2];
+        const sigma = H + (n - 1);
+        return {
+          q: `An ${name[0]} has the molecular formula $\\mathrm{C_{${n}}H_{${H}}}$. Find the number of $\\sigma$ bonds and of $\\pi$ bonds in one molecule.`,
+          a: `$${sigma}$ sigma and $${pi}$ pi`,
+          steps: [
+            `Every H makes one $\\sigma$ bond: $${H}$ C–H bonds.`,
+            `An open chain of $${n}$ carbons has $${n - 1}$ C–C $\\sigma$ bonds.`,
+            `Total $\\sigma = ${H} + ${n - 1} = ${sigma}$. The multiple bond adds $${pi}$ $\\pi$ bond${pi === 1 ? "" : "s"}.`
+          ]
+        };
+      }
+    },
+    {
+      id: "hsc-peptide",
+      label: "Molar mass of a peptide",
+      lesson: "hsc-05",
+      make() {
+        const pool = [["glycine", 75], ["alanine", 89], ["serine", 105], ["valine", 117], ["leucine", 131], ["phenylalanine", 165]];
+        const k = 2 + Math.floor(Math.random() * 4);
+        const chosen = [];
+        while (chosen.length < k) {
+          const aa = pool[Math.floor(Math.random() * pool.length)];
+          if (!chosen.includes(aa)) chosen.push(aa);
+        }
+        const total = chosen.reduce((t, a) => t + a[1], 0);
+        const M = total - 18 * (k - 1);
+        return {
+          q: `A linear peptide is made from one molecule each of ${chosen.map((a) => `${a[0]} $(M = ${a[1]}\\text{ g mol}^{-1})$`).join(", ")}. Calculate the molar mass of the peptide. (Take the molar mass of water as $18\\text{ g mol}^{-1}$.)`,
+          a: `$${M}\\text{ g mol}^{-1}$`,
+          steps: [
+            `Sum of the amino acids: $${chosen.map((a) => a[1]).join(" + ")} = ${total}$.`,
+            `${k} residues are joined by $${k - 1}$ peptide bond${k === 2 ? "" : "s"}, each releasing one water.`,
+            `$M = ${total} - ${k - 1}\\times18 = ${M}\\text{ g mol}^{-1}$.`
+          ]
+        };
+      }
     }
   ];
 

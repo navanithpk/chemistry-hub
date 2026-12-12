@@ -17,7 +17,7 @@ window.LESSONS = [
   { id: "qchem-05", module: 1, n: "05", title: "Approximation methods: variation & perturbation", file: "quantum-chemistry/05-approximation-methods.html", ready: true },
   { id: "qchem-06", module: 1, n: "06", title: "Chemical bonding: MO, VB & Hückel theory", file: "quantum-chemistry/06-chemical-bonding.html", ready: true },
   { id: "spec-01", module: 2, n: "01", title: "Symmetry, point groups & character tables", file: "spectroscopy/01-group-theory.html", ready: true },
-  { id: "spec-02", module: 2, n: "02", title: "Solid state & X-ray diffraction", file: "spectroscopy/02-solid-state.html" },
+  { id: "spec-02", module: 2, n: "02", title: "Solid state & X-ray diffraction", file: "spectroscopy/02-solid-state.html", ready: true },
   { id: "spec-03", module: 2, n: "03", title: "Rotational, vibrational & Raman spectroscopy", file: "spectroscopy/03-molecular-spectroscopy.html", ready: true },
   { id: "inorg-01", module: 3, n: "01", title: "VSEPR, s- & p-block elements", file: "main-group/01-vsepr-main-group.html", ready: true },
   { id: "inorg-02", module: 3, n: "02", title: "Boranes, Wade's rules, silicates & clusters", file: "main-group/02-boranes-clusters.html", ready: true },
@@ -29,9 +29,9 @@ window.LESSONS = [
   { id: "ospec-02", module: 6, n: "02", title: "Pericyclic reactions & photochemistry", file: "organic-spec/02-pericyclic-photochem.html", ready: true },
   { id: "hsc-01", module: 7, n: "01", title: "Atoms, molecules & mole concept", file: "higher-secondary/01-atoms-mole-concept.html", ready: true },
   { id: "hsc-02", module: 7, n: "02", title: "Chemical energetics & equilibrium", file: "higher-secondary/02-chemical-energetics-equilibrium.html", ready: true },
-  { id: "hsc-03", module: 7, n: "03", title: "Coordination compounds & metallurgy", file: "higher-secondary/03-coordination-metallurgy.html" },
-  { id: "hsc-04", module: 7, n: "04", title: "General organic chemistry & hydrocarbons", file: "higher-secondary/04-goc-hydrocarbons.html" },
-  { id: "hsc-05", module: 7, n: "05", title: "Biomolecules, polymers & chemistry in everyday life", file: "higher-secondary/05-biomolecules-everyday.html" },
+  { id: "hsc-03", module: 7, n: "03", title: "Coordination compounds & metallurgy", file: "higher-secondary/03-coordination-metallurgy.html", ready: true },
+  { id: "hsc-04", module: 7, n: "04", title: "General organic chemistry & hydrocarbons", file: "higher-secondary/04-goc-hydrocarbons.html", ready: true },
+  { id: "hsc-05", module: 7, n: "05", title: "Biomolecules, polymers & chemistry in everyday life", file: "higher-secondary/05-biomolecules-everyday.html", ready: true },
   { id: "hsc-jee", module: 7, n: "★", title: "JEE Chemistry problem suite (Main & Advanced)", file: "higher-secondary/jee-chemistry-suite.html", ready: true }
 ];
 window.MODULES = [

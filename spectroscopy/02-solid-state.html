@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Solid state &amp; X-ray diffraction · Chemistry Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="spec-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚗️ Chemistry Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Solid state &amp; X-ray diffraction</h1>
+  <p class="meta">Module 2 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Seeing where the atoms are</h2>
+    <p>The structures of table salt, of diamond and of DNA were all found the same way: by shining X-rays on a crystal and measuring the angles at which they come out strongly.</p>
+    <div class="idea">A crystal is one small box, the <b>unit cell</b>, repeated in three directions. Know the box and you know the whole solid.</div>
+    <p>CSIR asks Miller indices, spacing of planes, Bragg angles, missing reflections, densities and formulas from voids. Most need one line of arithmetic.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) What is the volume of a cube of edge $a$? <br>
+      (2) What is the length of the body diagonal of a cube of edge $a$? <br>
+      (3) What is the value of $\sin30^\circ$? <br>
+      (4) How many $\text{cm}$ are there in $1$ pm? <br>
+      (5) How many atoms are there in one mole?
+      <div class="walk">
+        <div class="ln">(1) $a^3$.</div>
+        <div class="ln">(2) $\sqrt3\,a$.</div>
+        <div class="ln">(3) $0.5$.</div>
+        <div class="ln">(4) $10^{-10}$ cm.</div>
+        <div class="ln">(5) $6.022\times10^{23}$.</div>
+      </div>
+    </div>
+    <div class="remember">The smallest repeating box (with the full symmetry of the lattice) that builds the crystal by translation.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Crystal systems">
+    <h2>Step 3 · Seven shapes of box</h2>
+    <table><tr><th>System</th><th>Edges</th><th>Angles</th></tr><tr><td>cubic</td><td>a = b = c</td><td>α = β = γ = 90°</td></tr><tr><td>tetragonal</td><td>a = b ≠ c</td><td>all 90°</td></tr><tr><td>orthorhombic</td><td>a ≠ b ≠ c</td><td>all 90°</td></tr><tr><td>hexagonal</td><td>a = b ≠ c</td><td>α = β = 90°, γ = 120°</td></tr><tr><td>rhombohedral</td><td>a = b = c</td><td>α = β = γ ≠ 90°</td></tr><tr><td>monoclinic</td><td>a ≠ b ≠ c</td><td>α = γ = 90°, β ≠ 90°</td></tr><tr><td>triclinic</td><td>a ≠ b ≠ c</td><td>all different</td></tr></table>
+    <div class="idea">Adding centring points to these seven boxes gives the <b>14 Bravais lattices</b>. Cubic has three: primitive (P), body centred (I) and face centred (F).</div>
+    <div class="example"><span class="tagline">Worked example: how many rotation axes does a triclinic crystal have? (CSIR June 2014.)</span>
+      <div class="walk">
+        <div class="ln">Triclinic has no equal edges and no special angles.</div>
+        <div class="ln">Its only possible symmetry is inversion: <b>zero</b> rotation axes.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A crystal has $a\neq b\neq c$ and $\alpha=\beta=\gamma=90^\circ$. Name the system.
+      <div class="walk">
+        <div class="ln"><b>Orthorhombic</b>.</div>
+      </div>
+    </div>
+    <div class="remember">7 systems, 14 lattices; cubic P, I and F.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Counting atoms in a cell">
+    <h2>Step 4 · Shares of corners, edges and faces</h2>
+    <table><tr><th>Position</th><th>Share belonging to the cell</th></tr><tr><td>corner</td><td>1/8</td></tr><tr><td>edge</td><td>1/4</td></tr><tr><td>face</td><td>1/2</td></tr><tr><td>inside</td><td>1</td></tr></table>
+    <div class="idea">$Z$ = atoms per cell: simple cubic $1$, body centred cubic $2$, face centred cubic $4$.</div>
+    <div class="example"><span class="tagline">Worked example: M atoms are at the corners and the body centre, and X atoms are at the face centres. Find the formula. (CSIR December 2013.)</span>
+      <div class="walk">
+        <div class="ln">M: $8\times\tfrac18 + 1 = 2$.</div>
+        <div class="ln">X: $6\times\tfrac12 = 3$.</div>
+        <div class="ln">Formula: <b>M$_2$X$_3$</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a cubic unit cell, A atoms are at all corners and face centres, and B atoms fill four tetrahedral voids. Find the formula. (CSIR June 2014.)
+      <div class="walk">
+        <div class="ln">A: $1 + 3 = 4$. B: $4$.</div>
+        <div class="ln">$x = 4$, $y = 4$, that is AB.</div>
+      </div>
+    </div>
+    <div class="remember">1/8, 1/4, 1/2 and 1.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Packing and voids">
+    <h2>Step 5 · How full is the box?</h2>
+    <p>Atoms are treated as hard spheres that touch. Find the touching direction, write $a$ in terms of $r$, then divide the sphere volume by $a^3$.</p>
+    <table><tr><th>Lattice</th><th>Touching along</th><th>Relation</th><th>Packing fraction</th></tr><tr><td>simple cubic</td><td>edge</td><td>a = 2r</td><td>π/6 = 0.52</td></tr><tr><td>bcc</td><td>body diagonal</td><td>√3a = 4r</td><td>√3π/8 = 0.68</td></tr><tr><td>fcc (ccp)</td><td>face diagonal</td><td>√2a = 4r</td><td>√2π/6 = 0.74</td></tr></table>
+    <div class="idea">A close packing of $N$ atoms has $N$ octahedral voids and $2N$ tetrahedral voids.</div>
+    <div class="example"><span class="tagline">Worked example: B atoms form a cubic close packing, and A atoms fill half of the octahedral and half of the tetrahedral voids. Find the formula. (CSIR November 2020.)</span>
+      <div class="walk">
+        <div class="ln">Take 4 B: 4 octahedral and 8 tetrahedral voids.</div>
+        <div class="ln">A $= 2 + 4 = 6$.</div>
+        <div class="ln">A$_6$B$_4$ = <b>A$_3$B$_2$</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      All tetrahedral voids of an fcc lattice of Ca$^{2+}$ are filled by F$^-$. What structure type and formula result? (CSIR June 2012.)
+      <div class="walk">
+        <div class="ln">4 Ca and 8 F per cell: CaF$_2$.</div>
+        <div class="ln">This is the <b>fluorite</b> structure.</div>
+      </div>
+    </div>
+    <div class="remember">0.52, 0.68 and 0.74.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Miller indices">
+    <h2>Step 6 · Naming a set of planes</h2>
+    <ul><li>Read the intercepts of the plane on the three axes, in units of a, b and c.</li><li>Take reciprocals.</li><li>Multiply to clear fractions. The result is (hkl).</li><li>A plane parallel to an axis has intercept ∞ and index 0.</li></ul>
+    <div class="idea">In a <b>cubic</b> crystal the direction $[hkl]$ is perpendicular to the plane $(hkl)$. So the angle between planes is the angle between their index vectors.</div>
+    <div class="example"><span class="tagline">Worked example: find the Miller indices of a plane that cuts the axes at $a$, $2b$ and parallel to $c$.</span>
+      <div class="walk">
+        <div class="ln">Intercepts: $1, 2, \infty$.</div>
+        <div class="ln">Reciprocals: $1, \tfrac12, 0$.</div>
+        <div class="ln">Clear the fraction: $(210)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a simple cubic lattice, find the angle between the plane (201) and the $xy$ plane. (CSIR December 2015.)
+      <div class="hint">Use the two normal vectors.</div>
+      <div class="walk">
+        <div class="ln">The $xy$ plane is (001).</div>
+        <div class="ln">$\cos\theta = \dfrac{(2,0,1)\cdot(0,0,1)}{\sqrt5} = \dfrac{1}{\sqrt5} = 0.447$.</div>
+        <div class="ln">$\theta = 63.4^\circ$, which is <b>greater than $60^\circ$</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Take reciprocals of the intercepts (in units of $a,b,c$) and clear fractions; parallel to an axis gives 0.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Spacing of planes">
+    <h2>Step 7 · The d formula</h2>
+    <div class="idea">Cubic: $d_{hkl} = \dfrac{a}{\sqrt{h^2+k^2+l^2}}$. Orthorhombic: $\dfrac{1}{d^2} = \dfrac{h^2}{a^2}+\dfrac{k^2}{b^2}+\dfrac{l^2}{c^2}$.</div>
+    <p>Multiplying all three indices by $n$ divides the spacing by $n$, in every crystal system.</p>
+    <div class="example"><span class="tagline">Worked example: $d_{111}$ of a cubic crystal is $325.6$ pm. Find $d_{333}$. (CSIR December 2011.)</span>
+      <div class="walk">
+        <div class="ln">All indices are multiplied by 3.</div>
+        <div class="ln">$d_{333} = 325.6/3 = 108.5$ pm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The (123) planes of an orthorhombic cell are $3.12$ nm apart. Find the spacings of (246) and (369). (CSIR December 2017.)
+      <div class="walk">
+        <div class="ln">(246) is $2\times(123)$: $1.56$ nm.</div>
+        <div class="ln">(369) is $3\times(123)$: $1.04$ nm.</div>
+      </div>
+    </div>
+    <div class="remember">$d_{hkl} = a/\sqrt{h^2+k^2+l^2}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Bragg's law">
+    <h2>Step 8 · When reflections add up</h2>
+    <p>X-rays reflected from two neighbouring planes travel paths that differ by $2d\sin\theta$. They reinforce when this is a whole number of wavelengths.</p>
+    <div class="idea"><b>Bragg\'s law:</b> $n\lambda = 2d\sin\theta$. It is usual to put $n$ into the indices and write $\lambda = 2d_{hkl}\sin\theta$.</div>
+    <div class="example"><span class="tagline">Worked example: find the first-order angle for the (110) planes of a simple cubic cell with $a = 3.238$ Å, using $\lambda = 2.29$ Å. (CSIR December 2013.)</span>
+      <div class="walk">
+        <div class="ln">$d_{110} = 3.238/\sqrt2 = 2.29$ Å.</div>
+        <div class="ln">$\sin\theta = \lambda/2d = 2.29/4.58 = 0.5$.</div>
+        <div class="ln">$\theta = 30^\circ$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      X-rays of 173 pm are reflected by the (111) planes of a primitive cubic crystal at $\theta = 30^\circ$. Find $a$. (CSIR December 2019.)
+      <div class="walk">
+        <div class="ln">$d = \lambda/(2\sin30^\circ) = 173$ pm.</div>
+        <div class="ln">$a = d\sqrt3 = 173\times1.732 = 300$ pm.</div>
+      </div>
+    </div>
+    <div class="remember">$n\lambda = 2d\sin\theta$; $\sin^2\theta = \lambda^2(h^2+k^2+l^2)/4a^2$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Missing reflections">
+    <h2>Step 9 · Reading the lattice type</h2>
+    <table><tr><th>Lattice</th><th>A reflection appears when</th><th>Allowed h²+k²+l²</th></tr><tr><td>primitive cubic</td><td>always</td><td>1, 2, 3, 4, 5, 6, 8</td></tr><tr><td>bcc</td><td>h + k + l is even</td><td>2, 4, 6, 8, 10, 12, 14</td></tr><tr><td>fcc</td><td>h, k, l all odd or all even</td><td>3, 4, 8, 11, 12</td></tr></table>
+    <div class="idea">Write $\sin^2\theta$ for every line, divide by the common factor, and compare the integers with the table.</div>
+    <p>Primitive and bcc patterns both start in the ratio 1 : 2 : 3 : 4 : 5 : 6. The seventh line decides: it is 7 times the first for bcc, and 8 times for primitive, because 7 is not a sum of three squares.</p>
+    <div class="example"><span class="tagline">Worked example: a powder pattern has $\sin^2\theta = 2x, 4x, 6x, 8x$ with $x = 0.06$ and $\lambda = 1.54$ Å. Find the lattice and $a$. (CSIR December 2016.)</span>
+      <div class="walk">
+        <div class="ln">The integers $2,4,6,8$ fit bcc.</div>
+        <div class="ln">$x = \lambda^2/4a^2$, so $a = \lambda/(2\sqrt x)$.</div>
+        <div class="ln">$a = 1.54/(2\times0.245) = 3.14$ Å.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A cubic crystal shows (111) and (222) reflections but not (001). Which Bravais lattice is it? (CSIR December 2018.)
+      <div class="walk">
+        <div class="ln">(111) has $h+k+l = 3$, which bcc forbids.</div>
+        <div class="ln">(001) is mixed odd and even, which fcc forbids.</div>
+        <div class="ln">The lattice is <b>face centred cubic</b>.</div>
+      </div>
+    </div>
+    <div class="remember">bcc: present only if $h+k+l$ is even. fcc: present only if $h,k,l$ are all odd or all even.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Density">
+    <h2>Step 10 · From the cell to a measurable number</h2>
+    <div class="idea">$\rho = \dfrac{ZM}{N_Aa^3}$. Use $a$ in cm to get g cm$^{-3}$.</div>
+    <div class="example"><span class="tagline">Worked example: an fcc metal has $a = 500$ pm and density $1.33$ g cm$^{-3}$. Find its molar mass. (CSIR December 2012.)</span>
+      <div class="walk">
+        <div class="ln">$a^3 = (5\times10^{-8})^3 = 1.25\times10^{-22}$ cm$^3$.</div>
+        <div class="ln">$M = \rho N_Aa^3/Z = 1.33\times6.022\times10^{23}\times1.25\times10^{-22}/4$.</div>
+        <div class="ln">$M = 100.1/4 = 25$ g mol$^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Polonium is simple cubic with density $10.0$ g cm$^{-3}$ and atomic mass $2.7\times10^{-22}$ g (value given in the question). Find the atomic radius. (CSIR June 2017.)
+      <div class="hint">One atom per cell.</div>
+      <div class="walk">
+        <div class="ln">$a^3 = m/\rho = 2.7\times10^{-23}$ cm$^3$.</div>
+        <div class="ln">$a = 3.0\times10^{-8}$ cm $= 3.0$ Å.</div>
+        <div class="ln">$r = a/2 = 1.5$ Å.</div>
+      </div>
+    </div>
+    <div class="remember">$\rho = ZM/(N_Aa^3)$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Defects and ionic structures">
+    <h2>Step 11 · What is missing or misplaced</h2>
+    <ul><li><b>Schottky:</b> a cation and an anion are both missing. The density falls.</li><li><b>Frenkel:</b> an ion (usually the small cation) moves to an interstitial site. The density is unchanged.</li></ul>
+    <table><tr><th>Structure</th><th>Arrangement</th><th>Coordination</th></tr><tr><td>NaCl</td><td>fcc anions, all octahedral voids</td><td>6 : 6</td></tr><tr><td>CsCl</td><td>simple cubic anions, cation at centre</td><td>8 : 8</td></tr><tr><td>zinc blende</td><td>ccp S, half tetrahedral voids</td><td>4 : 4</td></tr><tr><td>wurtzite</td><td>hcp S, half tetrahedral voids</td><td>4 : 4</td></tr><tr><td>fluorite</td><td>fcc Ca, all tetrahedral voids</td><td>8 : 4</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: what happens to the density when Frenkel defects form? (CSIR December 2013.)</span>
+      <div class="walk">
+        <div class="ln">No ion leaves the crystal.</div>
+        <div class="ln">The density <b>remains the same</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does the X-ray powder pattern of KCl look simple cubic although it has the NaCl structure? (CSIR December 2013.)
+      <div class="walk">
+        <div class="ln">K$^+$ and Cl$^-$ both have 18 electrons.</div>
+        <div class="ln">X-rays scatter from electrons, so the two look alike and the repeat seems half as long.</div>
+      </div>
+    </div>
+    <div class="remember">Schottky lowers it; Frenkel leaves it unchanged.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice: warm-up, exam level and deep dive</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the atomic radius of an fcc metal with $a = 4.04$ Å. (CSIR June 2012.)
+      <div class="walk">
+        <div class="ln">$r = a\sqrt2/4 = 4.04\times0.3536 = 1.43$ Å.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (2) Find $d_{110}$ for $a = 4.242$ Å.
+      <div class="walk">
+        <div class="ln">$4.242/1.414 = 3.00$ Å.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) For a simple cubic crystal find $\sin\theta_1/\sin\theta_2$ for the (101) and (111) reflections. (CSIR December 2015.)
+      <div class="walk">
+        <div class="ln">$\sin\theta\propto\sqrt{h^2+k^2+l^2}$.</div>
+        <div class="ln">$\sqrt2/\sqrt3 = 0.82$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) The (002) planes of an fcc element reflect X-rays of $0.154$ nm at $90^\circ$. The density is $4\times10^4$ kg m$^{-3}$. Find the atomic mass. (CSIR June 2018.)
+      <div class="walk">
+        <div class="ln">$d_{002} = \lambda/2 = 0.077$ nm, so $a = 2d = 0.154$ nm.</div>
+        <div class="ln">$M = \rho N_Aa^3/4 = 4\times10^4\times6.022\times10^{23}\times3.65\times10^{-30}/4$ kg.</div>
+        <div class="ln">$M = 0.022$ kg mol$^{-1}$, that is <b>22</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Derive the bcc packing fraction.
+      <div class="walk">
+        <div class="ln">Spheres touch along the body diagonal: $4r = \sqrt3a$.</div>
+        <div class="ln">$Z = 2$: occupied volume $= 2\times\tfrac43\pi r^3$.</div>
+        <div class="ln">Fraction $= \dfrac{8\pi r^3/3}{64r^3/3\sqrt3} = \dfrac{\sqrt3\pi}{8} = 0.68$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it in your own words</h2>
+    <p>Close the lesson and answer aloud or on paper.</p>
+    <div class="try"><span class="tagline">🗣 Explain it back</span>
+      (1) Why are some reflections missing in a centred lattice? (2) Why are X-rays, and not visible light, used?
+      <div class="walk">
+        <div class="ln">(1) The extra atoms lie on planes halfway between, and their waves cancel those of the corner atoms.</div>
+        <div class="ln">(2) The wavelength must be comparable with the spacing of the planes, about $10^{-10}$ m.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson complete ✓</h2>
+    <p>The cards from this lesson are now in your <a href="../review.html">Review deck</a>. Try the matching problems in the <a href="../gym.html">Gym</a>.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

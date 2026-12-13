@@ -193,6 +193,32 @@
     <li><b>Green:</b> atom economy = M(product)/ΣM(reactants); E-factor = waste/product</li>
     <li><b>Drugs:</b> Lipinski 500, 5, 5, 10; therapeutic index LD₅₀/ED₅₀</li>
   </ul>
+  <h2 id="cal-all">11 · Calculus: differentiation</h2>
+  <table>
+    <tr><td>Basic</td><td>$(x^n)' = nx^{n-1}$; $(e^x)' = e^x$; $(a^x)' = a^x\log a$; $(\log x)' = 1/x$</td></tr>
+    <tr><td>Trigonometric</td><td>$(\sin x)' = \cos x$; $(\cos x)' = -\sin x$; $(\tan x)' = \sec^2 x$; $(\sec x)' = \sec x\tan x$</td></tr>
+    <tr><td>Inverse</td><td>$(\sin^{-1}x)' = 1/\sqrt{1-x^2}$; $(\tan^{-1}x)' = 1/(1+x^2)$; $(\sec^{-1}x)' = 1/(|x|\sqrt{x^2-1})$</td></tr>
+    <tr><td>Rules</td><td>$(uv)' = u'v + uv'$; $(u/v)' = (u'v - uv')/v^2$; $dy/dx = (dy/du)(du/dx)$</td></tr>
+    <tr><td>Methods</td><td>Implicit: solve for $y'$; $(u^v)' = u^v(v'\log u + vu'/u)$; parametric $y' = \dot y/\dot x$</td></tr>
+  </table>
+  <h2>11 · Calculus: indefinite integrals</h2>
+  <table>
+    <tr><td>Basic</td><td>$\int x^n = \dfrac{x^{n+1}}{n+1}$; $\int \dfrac{dx}{x} = \log|x|$; $\int \tan = \log|\sec x|$; $\int \sec = \log|\sec x + \tan x|$</td></tr>
+    <tr><td>Quadratics</td><td>$\int\dfrac{dx}{x^2+a^2} = \dfrac1a\tan^{-1}\dfrac xa$; $\int\dfrac{dx}{x^2-a^2} = \dfrac1{2a}\log\left|\dfrac{x-a}{x+a}\right|$; $\int\dfrac{dx}{\sqrt{a^2-x^2}} = \sin^{-1}\dfrac xa$; $\int\dfrac{dx}{\sqrt{x^2\pm a^2}} = \log|x+\sqrt{x^2\pm a^2}|$</td></tr>
+    <tr><td>Methods</td><td>By parts (ILATE); $\int e^x(f+f') = e^xf$; $t = \tan\frac x2$; partial fractions after division</td></tr>
+  </table>
+  <h2>11 · Calculus: definite integrals</h2>
+  <table>
+    <tr><td>Evaluation</td><td>$\int_a^b f = F(b)-F(a)$; change limits with the variable; $\dfrac{d}{dx}\int_u^v f = f(v)v' - f(u)u'$</td></tr>
+    <tr><td>Symmetry</td><td>$\int_a^b f(x) = \int_a^b f(a+b-x)$; even gives $2\int_0^a f$, odd gives $0$; period $T$: $\int_0^{nT} f = n\int_0^T f$</td></tr>
+    <tr><td>Results</td><td>$\int_0^{\pi/2}\log\sin x = -\dfrac\pi2\log2$; $\int_0^\infty x^ne^{-x} = n!$; $\lim\dfrac1n\sum f(r/n) = \int_0^1 f$</td></tr>
+  </table>
+  <h2>11 · Calculus: differential equations</h2>
+  <table>
+    <tr><td>Separable</td><td>$y' = f(x)g(y)$: $\int \dfrac{dy}{g} = \int f\,dx + C$; for $f(ax+by+c)$ put $v = ax+by+c$</td></tr>
+    <tr><td>Homogeneous</td><td>$y' = F(y/x)$: put $y = vx$, so $xv' = F(v) - v$</td></tr>
+    <tr><td>Linear</td><td>$y' + Py = Q$: $\mu = e^{\int P}$, $\mu y = \int\mu Q + C$; relaxation $y = y_\infty + (y_0-y_\infty)e^{-t/\tau}$</td></tr>
+  </table>
 </main>
 </div>
 </body>

@@ -125,6 +125,9 @@ window.LIBRARY = {
       5: [{ book: "atkins_pc", where: "§A2.4 Integration, by parts & partial fractions", pages: [966, 967] }],
       6: [{ book: "atkins_pc", where: "§A2.4 Definite integrals & area under a curve", pages: [966, 967] }]
     },
+    "cal-11b": {
+      4: [{ book: "atkins_pc", where: "§A2.4 Rules of differentiation (product, quotient, chain)", pages: [966, 966] }]
+    },
     "math-05": {
       2:  [{ book: "atkins_pc", where: "§A2.9(a) Ordinary differential equations (direct integration)", pages: [971, 971] }],
       3:  [{ book: "atkins_pc", where: "§A2.9(a) First-order linear ODEs (integrating factor)", pages: [971, 972] }],

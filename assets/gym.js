@@ -2990,6 +2990,100 @@
   // A few texts mark emphasis as **word** or *cis*; turn those into HTML (math such as \pi^* is left alone).
   const md = (t) => t.replace(/\*\*([A-Za-z -]+)\*\*/g, "<b>$1</b>").replace(/(^|[^\^\\_A-Za-z{])\*(cis|trans|meso|endo|exo|syn|anti)\*/g, "$1<i>$2</i>");
   for (const g of LIST) GEN[g.id] = { lesson: g.lesson, name: g.label, make: () => { const r = g.make(); return { prompt: md(r.q), steps: [...r.steps, `Answer: ${r.a}`].map(md), ans: md(r.a) }; } };
+  // ---------- Calculus & Differential Equations (module 11, shared from Physics) ----------
+  {
+  const sig = (x) => {
+    if (x === 0) return "0";
+    const ax = Math.abs(x);
+    if (ax >= 0.01 && ax < 1e4) return `${Number(x.toPrecision(3))}`;
+    let e = Math.floor(Math.log10(ax)), m = Number((ax / 10 ** e).toPrecision(3));
+    if (m >= 10) { m = Number((m / 10).toPrecision(3)); e += 1; }
+    return `${x < 0 ? "-" : ""}${m}\\times10^{${e}}`;
+  };
+  const sigEq = (x) => (Number(x.toPrecision(3)) === x ? `= ${sig(x)}` : `\\approx ${sig(x)}`);
+  const W = (lesson, key, name, make) => { GEN[key] = { lesson, name, make }; };
+  const out = (v, prompt, ...steps) => ({ v, prompt, steps: steps.filter(Boolean) });
+  const n3 = (x) => sig(x);
+  const eq = (x) => sigEq(x);
+  // Calculus, chapter 11
+  W("cal-11b", "chainpow", "Chain rule at a point", () => {
+    const a = R(1, 4), b = R(1, 5), n = R(3, 5), ans = n * (a + b) ** (n - 1) * 2 * a;
+    return out({ a, b, n, ans }, `Given $y = (${a === 1 ? "" : a}x^2 + ${b})^{${n}}$, find $\\dfrac{dy}{dx}$ at $x = 1$.`,
+      `$y' = ${n}(${a === 1 ? "" : a}x^2 + ${b})^{${n - 1}}\\cdot ${2 * a}x$.`, `At $x = 1$: $${n}\\cdot ${a + b}^{${n - 1}}\\cdot ${2 * a}$.`, `Answer: $${ans}$.`);
+  });
+  W("cal-11b", "prodzero", "Product rule at x = 0", () => {
+    const k = R(2, 9), c = R(1, 9), m = R(1, 9), ans = k * c + m;
+    return out({ k, c, m, ans }, `Given $y = e^{${k}x}(${m}x + ${c})$, find $\\dfrac{dy}{dx}$ at $x = 0$.`,
+      `$y' = ${k}e^{${k}x}(${m}x + ${c}) + ${m}e^{${k}x}$.`, `At $x = 0$: $${k}\\cdot${c} + ${m}$.`, `Answer: $${ans}$.`);
+  });
+  W("cal-11d", "implicitslope", "Slope of an implicit curve", () => {
+    const x = R(1, 5), y = R(1, 5), a = R(1, 5), c = x * x + a * x * y + y * y, ans = -(2 * x + a * y) / (a * x + 2 * y);
+    return out({ x, y, a, ans }, `The curve $x^2 + ${a === 1 ? "" : a}xy + y^2 = ${c}$ passes through the point $(${x}, ${y})$. Find $\\dfrac{dy}{dx}$ there.`,
+      `$2x + ${a === 1 ? "" : a}(y + xy') + 2yy' = 0$.`, `$y' = -\\dfrac{2x + ${a === 1 ? "" : a}y}{${a === 1 ? "" : a}x + 2y}$.`, `Answer: $y' = -\\dfrac{${2 * x + a * y}}{${a * x + 2 * y}} ${eq(ans)}$.`);
+  });
+  W("cal-11d", "paramslope", "Parametric derivative", () => {
+    const m = R(2, 5), n = R(2, 5), t = R(1, 3), ans = (n * t ** (n - 1)) / (m * t ** (m - 1));
+    return out({ m, n, t, ans }, `A curve is given by $x = t^{${m}} + 1$ and $y = t^{${n}} - 2$. Find $\\dfrac{dy}{dx}$ at $t = ${t}$.`,
+      `$dx/dt = ${m}t^{${m - 1}}$ and $dy/dt = ${n}t^{${n - 1}}$.`, `At $t = ${t}$: $\\dfrac{${n * t ** (n - 1)}}{${m * t ** (m - 1)}}$.`, `Answer: $\\dfrac{dy}{dx} ${eq(ans)}$.`);
+  });
+
+  // Calculus, chapter 19
+  W("cal-19a", "linpower", "Integral of a linear power", () => {
+    const a = R(2, 6), b = R(1, 9), n = R(2, 6), ans = a * (n + 1);
+    return out({ a, b, n, ans }, `Given $\\displaystyle\\int (${a}x + ${b})^{${n}}\\,dx = \\dfrac{(${a}x + ${b})^{${n + 1}}}{k} + C$, find $k$.`,
+      `$\\int f(ax+b)\\,dx = F(ax+b)/a$.`, `$k = ${a}\\times${n + 1}$.`, `Answer: $k = ${ans}$.`);
+  });
+  W("cal-19c", "atanform", "Inverse tangent form", () => {
+    const p = R(2, 6), q = R(1, 7), ans = 1 / (p * q);
+    return out({ p, q, ans }, `Given $\\displaystyle\\int \\dfrac{dx}{${p * p}x^2 + ${q * q}} = k\\tan^{-1}\\left(\\dfrac{${p}x}{${q}}\\right) + C$, find $k$.`,
+      `Put $t = ${p}x$, so $dx = dt/${p}$.`, `$\\dfrac1{${p}}\\int\\dfrac{dt}{t^2 + ${q * q}} = \\dfrac{1}{${p}\\times${q}}\\tan^{-1}\\dfrac{t}{${q}}$.`, `Answer: $k = \\dfrac{1}{${p * q}}$.`);
+  });
+  W("cal-19d", "byparts", "By parts with an exponential", () => {
+    const k = R(2, 6), ans = 1 / (k * k);
+    return out({ k, ans }, `Given $\\displaystyle\\int x e^{${k}x}\\,dx = m\\,(${k}x - 1)e^{${k}x} + C$, find $m$.`,
+      `$\\int xe^{${k}x}dx = \\dfrac{x e^{${k}x}}{${k}} - \\dfrac{e^{${k}x}}{${k * k}}$.`, `Answer: $m = \\dfrac{1}{${k * k}}$.`);
+  });
+  W("cal-19e", "coverup", "Partial fractions by cover-up", () => {
+    const a = R(1, 5), b = R(1, 5) + 5, p = R(1, 6), q = R(1, 9), ans = (p * a + q) / (a - b);
+    return out({ a, b, p, q, ans }, `Given $\\dfrac{${p === 1 ? "" : p}x + ${q}}{(x - ${a})(x - ${b})} = \\dfrac{A}{x - ${a}} + \\dfrac{B}{x - ${b}}$, find $A$.`,
+      `Cover $(x - ${a})$ and put $x = ${a}$.`, `$A = \\dfrac{${p * a + q}}{${a} - ${b}}$.`, `Answer: $A = -\\dfrac{${p * a + q}}{${b - a}} ${eq(ans)}$.`);
+  });
+
+  // Calculus, chapter 20
+  W("cal-20a", "defpoly", "Definite integral of a polynomial", () => {
+    const p = R(1, 5), q = R(1, 9), b = R(2, 6), ans = p * b * b * b + q * b;
+    return out({ p, q, b, ans }, `Evaluate $\\displaystyle\\int_0^{${b}} (${3 * p}x^2 + ${q})\\,dx$.`,
+      `$F = ${p === 1 ? "" : p}x^3 + ${q}x$.`, `$F(${b}) - F(0) = ${p}\\times${b * b * b} + ${q}\\times${b}$.`, `Answer: $${ans}$.`);
+  });
+  W("cal-20c", "splitmod", "Integral of a modulus", () => {
+    const c = R(1, 6), b = c + R(1, 6), ans = (c * c + (b - c) * (b - c)) / 2;
+    return out({ c, b, ans }, `Evaluate $\\displaystyle\\int_0^{${b}} |x - ${c}|\\,dx$.`,
+      `The sign changes at $x = ${c}$, giving two triangles.`, `$\\tfrac12(${c})^2 + \\tfrac12(${b - c})^2$.`, `Answer: $${n3(ans)}$.`);
+  });
+  W("cal-20d", "seriesint", "A series as an integral", () => {
+    const k = R(2, 8), ans = 1 / (k + 1);
+    return out({ k, ans }, `Find $\\displaystyle\\lim_{n\\to\\infty} \\dfrac{1^{${k}} + 2^{${k}} + \\dots + n^{${k}}}{n^{${k + 1}}}$.`,
+      `This is $\\dfrac1n\\sum (r/n)^{${k}}$.`, `$\\int_0^1 x^{${k}}\\,dx$.`, `Answer: $\\dfrac{1}{${k + 1}}$.`);
+  });
+
+  // Calculus, chapter 22
+  W("cal-22b", "sepcircle", "Separable equation with a condition", () => {
+    const [p, q, r] = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [9, 12, 15]][R(0, 5)];
+    return out({ p, q, r, ans: q }, `The function $y \\gt 0$ satisfies $\\dfrac{dy}{dx} = -\\dfrac{x}{y}$ with $y(0) = ${r}$. Find $y(${p})$.`,
+      `$y\\,dy = -x\\,dx$, so $x^2 + y^2 = ${r * r}$.`, `$y^2 = ${r * r} - ${p * p} = ${q * q}$.`, `Answer: $${q}$.`);
+  });
+  W("cal-22d", "linpart", "Particular part of a linear equation", () => {
+    const n = R(1, 5), m = R(1, 5), ans = 1 / (m + n);
+    return out({ n, m, ans }, `The equation $x\\dfrac{dy}{dx} + ${n === 1 ? "" : n}y = x^{${m}}$ has solution $y = k x^{${m}} + C x^{-${n}}$ for $x \\gt 0$. Find $k$.`,
+      `Standard form: $y' + \\dfrac{${n}}{x}y = x^{${m - 1}}$, with $\\mu = x^{${n}}$.`, `$x^{${n}}y = \\int x^{${m + n - 1}}dx + C$.`, `Answer: $k = \\dfrac{1}{${m + n}}$.`);
+  });
+  W("cal-22e", "cooling", "Newton's law of cooling", () => {
+    const s = R(2, 6) * 5, D = 16 * R(2, 6), T = R(2, 10), n = R(2, 4), ans = s + D / Math.pow(2, n);
+    return out({ s, D, T, n, ans }, `A body at $${s + D}^\\circ$C is placed in surroundings at $${s}^\\circ$C. It cools to $${s + D / 2}^\\circ$C in $${T}$ minutes. Find its temperature after $${n * T}$ minutes.`,
+      `The excess $${D}$ halves every $${T}$ minutes.`, `After $${n}$ halvings the excess is $${D}/${Math.pow(2, n)} = ${D / Math.pow(2, n)}$.`, `Answer: $${n3(ans)}^\\circ$C.`);
+  });
+
+  }
   window.GYM_GEN = GEN; // exposed for testing
   const defaultLesson = LIST[0].lesson;
   const started = () => {

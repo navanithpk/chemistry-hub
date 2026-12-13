@@ -27,11 +27,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const c = queue[done];
     const isNew = !HUB.cardState(c.id);
+    // Chemistry cards use q/a and carry no deck name; shared cards use front/back/deck.
+    const lesson = (window.LESSONS || []).find((l) => l.id === c.lesson);
+    const deck = c.deck || (lesson && lesson.title) || "Review";
     box.innerHTML = `
       <div class="flash">
-        <div class="deck">${c.deck}${isNew ? " · new" : ""}</div>
-        <div>${c.front}</div>
-        <div class="back" style="display:none">${c.back}</div>
+        <div class="deck">${deck}${isNew ? " · new" : ""}</div>
+        <div>${c.front || c.q}</div>
+        <div class="back" style="display:none">${c.back || c.a}</div>
       </div>
       <div class="walkctl" style="justify-content:center;margin-top:1rem">
         <button class="btn primary" id="flip">✍️ I've written my answer: flip</button>
